@@ -19,27 +19,29 @@
   --brand-border: #D5DBE3;
   --brand-muted: #5C6775;
 
-  /* Vaktechnische / statuskleuren (gescheiden van merkkleuren) */
+  /* Vaktechnische / operationele statuskleuren (scherp gescheiden van merkrood #E4002B) */
   --tech-ok: #15803D;
   --tech-ok-bg: #DCFCE7;
-  --tech-ok-border: #86EFAC;
+  --tech-ok-border: #4ADE80;
   --tech-info: #0369A1;
   --tech-info-bg: #E0F2FE;
-  --tech-info-border: #7DD3FC;
-  --tech-warn: #B45309;
-  --tech-warn-bg: #FEF3C7;
-  --tech-warn-border: #FCD34D;
-  --tech-alarm: #991B1B;
-  --tech-alarm-bg: #FEE2E2;
-  --tech-alarm-border: #FCA5A5;
+  --tech-info-border: #38BDF8;
+  --tech-warn: #A16207;
+  --tech-warn-bg: #FEF9C3;
+  --tech-warn-border: #FACC15;
+  /* Operationeel veiligheidssignaal: diep signaaloranje (visueel los van merkrood) */
+  --tech-alarm: #C2410C;
+  --tech-alarm-dark: #9A3412;
+  --tech-alarm-bg: #FFEDD5;
+  --tech-alarm-border: #F97316;
+  /* Privacy / AVG-signaal: diep paars */
   --tech-privacy: #6D28D9;
-  --tech-privacy-bg: #EDE9FE;
-  --tech-privacy-border: #C4B5FD;
+  --tech-privacy-bg: #F3E8FF;
+  --tech-privacy-border: #A855F7;
 
   --radius: 12px;
   --radius-sm: 8px;
   --shadow: 0 2px 10px rgba(54, 64, 77, 0.08);
-  --focus-ring: 0 0 0 3px rgba(3, 105, 161, 0.45);
 }
 
 *, *::before, *::after {
@@ -94,21 +96,90 @@ button, input, select, textarea {
   border: 0;
 }
 
+/* Uniforme inline SVG-iconen */
+.ui-ico {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: -3px;
+  flex-shrink: 0;
+}
+
+.ui-ico-sm {
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+}
+
+/* Subtiele functionele animaties (ZONDER opacity:0 fade-flits op interactieve kaarten!) */
+@keyframes subtlePop {
+  from { transform: translateY(4px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+  85% { transform: translateX(2px); }
+}
+
+@keyframes pulseBeacon {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.14); }
+}
+
+@keyframes certStamp {
+  from { transform: scale(0.985); }
+  to { transform: scale(1); }
+}
+
+.anim-in {
+  animation: subtlePop 0.18s ease-out both;
+}
+
+.anim-shake {
+  animation: shakeX 0.34s ease-in-out both;
+}
+
+.anim-cert {
+  animation: certStamp 0.25s ease-out both;
+}
+
+.svg-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseBeacon 1.4s ease-in-out infinite;
+}
+
+.svg-bar-anim {
+  transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
 /* Header met ongewijzigd collegelogo linksboven op wit met vrije ruimte */
 .site-header {
   background: var(--brand-surface);
   border-bottom: 1px solid var(--brand-border);
-  padding: 12px 20px;
+  padding: 10px 20px;
 }
 
 .header-inner {
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
 }
 
 .brand-lockup {
@@ -126,7 +197,7 @@ button, input, select, textarea {
 }
 
 .college-logo {
-  height: 46px;
+  height: 44px;
   width: auto;
   aspect-ratio: 1140 / 510;
   object-fit: contain;
@@ -137,7 +208,7 @@ button, input, select, textarea {
 }
 
 .header-kicker {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -146,7 +217,7 @@ button, input, select, textarea {
 }
 
 .header-title {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
   margin: 0;
   line-height: 1.25;
@@ -165,13 +236,13 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 9px 15px;
   border-radius: var(--radius-sm);
   border: 2px solid transparent;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   line-height: 1.2;
   cursor: pointer;
   text-decoration: none;
@@ -224,15 +295,51 @@ button, input, select, textarea {
 .btn-sm {
   min-height: 44px;
   padding: 8px 12px;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
+}
+
+/* Team Delta Personeelskaarten referentie-paneel (globaal toegankelijk) */
+.roster-drawer {
+  background: #FFFFFF;
+  border-bottom: 2px solid var(--tech-info);
+  box-shadow: 0 6px 20px rgba(54, 64, 77, 0.12);
+  padding: 14px 20px;
+}
+
+.roster-drawer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.roster-drawer-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.roster-drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.roster-ref-card {
+  background: #F8FAFC;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 0.83rem;
 }
 
 /* Main container */
 .app-main {
-  max-width: 1180px;
+  max-width: 1200px;
   width: 100%;
   margin: 0 auto;
-  padding: 20px;
+  padding: 14px 20px;
   flex: 1 0 auto;
 }
 
@@ -241,22 +348,22 @@ button, input, select, textarea {
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 20px;
-  margin-bottom: 18px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
 }
 
-/* Statusbalk per oefening: voortgang, foutenteller, Opnieuw */
+/* Statusbalk per oefening: strak op één regel op desktop */
 .exercise-hud {
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
-  padding: 14px 18px;
-  margin-bottom: 16px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   box-shadow: var(--shadow);
 }
 
@@ -264,16 +371,16 @@ button, input, select, textarea {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   padding: 5px 10px;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 700;
   line-height: 1.2;
   border: 1px solid transparent;
@@ -283,25 +390,25 @@ button, input, select, textarea {
 .badge-info { background: var(--tech-info-bg); color: var(--tech-info); border-color: var(--tech-info-border); }
 .badge-ok { background: var(--tech-ok-bg); color: var(--tech-ok); border-color: var(--tech-ok-border); }
 .badge-warn { background: var(--tech-warn-bg); color: var(--tech-warn); border-color: var(--tech-warn-border); }
-.badge-alarm { background: var(--tech-alarm-bg); color: var(--tech-alarm); border-color: var(--tech-alarm-border); }
+.badge-alarm { background: var(--tech-alarm-bg); color: var(--tech-alarm-dark); border-color: var(--tech-alarm-border); }
 .badge-privacy { background: var(--tech-privacy-bg); color: var(--tech-privacy); border-color: var(--tech-privacy-border); }
 
 .hud-progress-wrap {
-  flex: 1 1 220px;
-  max-width: 340px;
+  flex: 1 1 200px;
+  max-width: 310px;
 }
 
 .hud-progress-label {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .progress-track {
-  height: 10px;
+  height: 9px;
   background: #E2E8F0;
   border-radius: 999px;
   overflow: hidden;
@@ -311,7 +418,7 @@ button, input, select, textarea {
   height: 100%;
   background: var(--tech-info);
   border-radius: 999px;
-  transition: width 0.25s ease;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
 }
 
 .progress-fill.done {
@@ -322,74 +429,108 @@ button, input, select, textarea {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* Feedback alerts: ALTIJD tekst + symbool */
-.feedback-box {
-  border-radius: var(--radius-sm);
-  padding: 14px 16px;
-  margin: 14px 0;
-  border: 2px solid transparent;
+/* Compacte kopregel + 1-regelige kernregels-chipstrip */
+.ex-heading-row {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
 }
 
-.feedback-icon {
-  font-size: 1.35rem;
-  line-height: 1.2;
-  flex-shrink: 0;
-  font-weight: 800;
-}
-
-.feedback-body {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.feedback-title {
-  font-weight: 800;
-  margin: 0 0 4px;
-  font-size: 0.98rem;
-}
-
-.feedback-text {
+.ex-heading-row h2 {
   margin: 0;
+  font-size: 1.22rem;
+}
+
+.ex-lead {
+  margin: 0 0 8px;
   font-size: 0.93rem;
+  color: var(--brand-muted);
 }
 
-.fb-ok { background: var(--tech-ok-bg); border-color: var(--tech-ok); color: #14532D; }
-.fb-info { background: var(--tech-info-bg); border-color: var(--tech-info); color: #0C4A6E; }
-.fb-warn { background: var(--tech-warn-bg); border-color: var(--tech-warn); color: #78350F; }
-.fb-alarm { background: var(--tech-alarm-bg); border-color: var(--tech-alarm); color: #7F1D1D; }
-.fb-privacy { background: var(--tech-privacy-bg); border-color: var(--tech-privacy); color: #4C1D95; }
-
-/* Huisregels & wettelijke normen strip */
-.rules-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 12px;
-  margin: 14px 0;
+.core-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 8px;
 }
 
-.rule-box {
-  background: #F8FAFC;
+.core-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #F0F9FF;
+  border: 1px solid #BAE6FD;
+  color: #0C4A6E;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.79rem;
+  font-weight: 700;
+}
+
+/* Compact uitklapbare Huisregels & Wettelijke normen balk */
+.rules-accordion {
   border: 1px solid var(--brand-border);
   border-left: 4px solid var(--tech-info);
   border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  font-size: 0.89rem;
+  background: #F8FAFC;
+  margin: 8px 0 10px;
+}
+
+.rules-accordion summary {
+  padding: 8px 13px;
+  min-height: 44px;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.87rem;
+  list-style: none;
+}
+
+.rules-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.rules-summary-hint {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--tech-info);
+}
+
+.rules-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 12px;
+  padding: 0 14px 14px;
+}
+
+.rule-box {
+  background: #FFFFFF;
+  border: 1px solid var(--brand-border);
+  border-left: 4px solid var(--tech-info);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  font-size: 0.87rem;
 }
 
 .rule-box.legal {
   border-left-color: var(--tech-warn);
-  background: #FFFBEB;
+  background: #FFFDF0;
 }
 
 .rule-box h3 {
-  margin: 0 0 6px;
-  font-size: 0.92rem;
+  margin: 0 0 5px;
+  font-size: 0.89rem;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -405,17 +546,124 @@ button, input, select, textarea {
   margin-bottom: 3px;
 }
 
-/* Vakbegrippen uitleg (altijd klikbaar, geen hover-only) */
+/* Optionele neutrale Tip-box (scaffolding zonder spoiler) */
+.tip-panel {
+  border: 1px solid #BAE6FD;
+  background: #F0F9FF;
+  border-radius: var(--radius-sm);
+  margin: 8px 0;
+}
+
+.tip-panel summary {
+  padding: 8px 12px;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--tech-info);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  list-style: none;
+}
+
+.tip-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+.tip-body {
+  padding: 0 12px 10px;
+  font-size: 0.88rem;
+  color: #0C4A6E;
+}
+
+/* Feedback alerts: ALTIJD tekst + symbool + scherp los van merkrood */
+.feedback-box {
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  margin: 10px 0;
+  border: 2px solid transparent;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.feedback-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.feedback-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.feedback-title {
+  font-weight: 800;
+  margin: 0 0 3px;
+  font-size: 0.95rem;
+}
+
+.feedback-text {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.fb-ok { background: var(--tech-ok-bg); border-color: var(--tech-ok); color: #14532D; }
+.fb-ok .feedback-icon { background: #BBF7D0; color: var(--tech-ok); }
+.fb-info { background: var(--tech-info-bg); border-color: var(--tech-info); color: #0C4A6E; }
+.fb-info .feedback-icon { background: #BAE6FD; color: var(--tech-info); }
+.fb-warn { background: var(--tech-warn-bg); border-color: var(--tech-warn); color: #713F12; }
+.fb-warn .feedback-icon { background: #FEF08A; color: var(--tech-warn); }
+.fb-alarm { background: var(--tech-alarm-bg); border-color: var(--tech-alarm); border-style: dashed; color: #7C2D12; }
+.fb-alarm .feedback-icon { background: #FED7AA; color: var(--tech-alarm); }
+.fb-privacy { background: var(--tech-privacy-bg); border-color: var(--tech-privacy); border-style: dashed; color: #4C1D95; }
+.fb-privacy .feedback-icon { background: #E9D5FF; color: var(--tech-privacy); }
+
+.step-prompt {
+  margin: 10px 0 6px;
+  font-size: 0.99rem;
+  font-weight: 800;
+  color: var(--brand-text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.step-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--tech-info);
+  background: var(--tech-info-bg);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+/* Vakbegrippen uitleg */
 .glossary-panel {
-  margin-top: 14px;
+  margin-top: 12px;
   border: 1px solid var(--brand-border);
   border-radius: var(--radius-sm);
   background: #F8FAFC;
 }
 
 .glossary-panel summary {
-  padding: 12px 14px;
+  padding: 9px 14px;
   font-weight: 700;
+  font-size: 0.89rem;
   cursor: pointer;
   min-height: 44px;
   display: flex;
@@ -440,7 +688,7 @@ button, input, select, textarea {
   border: 1px solid var(--brand-border);
   border-radius: 6px;
   padding: 9px 11px;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
 }
 
 .glossary-item strong {
@@ -454,8 +702,8 @@ button, input, select, textarea {
   background: #F8FAFC;
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
-  padding: 12px;
-  margin: 14px 0;
+  padding: 10px;
+  margin: 8px 0;
   overflow-x: auto;
 }
 
@@ -470,25 +718,32 @@ button, input, select, textarea {
   cursor: pointer;
 }
 
-.svg-clickable:hover rect.slot-bg,
-.svg-clickable:focus rect.slot-bg {
-  stroke-width: 3;
-  filter: brightness(0.97);
+.svg-clickable:hover .slot-bg,
+.svg-clickable:focus .slot-bg {
+  stroke-width: 3.2;
+  filter: brightness(0.95);
 }
 
-/* Grids & keuzekaarten */
-.two-col {
+/* Oefening 1: 2-koloms werktafel op brede schermen (plattegrond links, personeelskaarten rechts) */
+.ex1-workbench {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 18px;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 14px;
   align-items: start;
 }
 
+.ex1-staff-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Keuzekaarten (neutraal, zonder spoilers, altijd 100% contrastrijk) */
 .choice-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 12px;
-  margin: 12px 0;
+  gap: 11px;
+  margin: 10px 0;
 }
 
 .choice-card {
@@ -497,18 +752,19 @@ button, input, select, textarea {
   background: var(--brand-surface);
   border: 2px solid var(--brand-border);
   border-radius: var(--radius-sm);
-  padding: 13px 15px;
-  min-height: 48px;
+  padding: 12px 14px;
+  min-height: 52px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
 }
 
 .choice-card:hover:not(:disabled) {
   border-color: var(--tech-info);
   background: #F0F9FF;
+  transform: translateY(-1px);
 }
 
 .choice-card.selected {
@@ -532,36 +788,44 @@ button, input, select, textarea {
 }
 
 .choice-card .card-head {
-  font-weight: 800;
-  font-size: 0.95rem;
+  font-weight: 700;
+  font-size: 0.93rem;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-start;
   gap: 8px;
+  color: var(--brand-text);
 }
 
 .choice-card .card-sub {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--brand-muted);
 }
 
-/* Personeelskaarten (fictieve oefendata) */
-.staff-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 10px;
-  margin: 12px 0;
+.choice-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #EDF0F4;
+  color: var(--brand-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  flex-shrink: 0;
 }
 
+/* Personeelskaarten (fictieve oefendata) */
 .staff-card {
   background: var(--brand-surface);
   border: 2px solid var(--brand-border);
   border-radius: var(--radius-sm);
-  padding: 11px 12px;
+  padding: 8px 11px;
   text-align: left;
   cursor: pointer;
-  min-height: 48px;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  min-height: 46px;
+  width: 100%;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.08s ease;
 }
 
 .staff-card:hover:not(:disabled) {
@@ -571,7 +835,7 @@ button, input, select, textarea {
 
 .staff-card.selected {
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 2px rgba(228, 0, 43, 0.2);
+  box-shadow: 0 0 0 2px rgba(228, 0, 43, 0.22);
 }
 
 .staff-card.assigned {
@@ -582,25 +846,26 @@ button, input, select, textarea {
 .staff-card.sick {
   background: var(--tech-alarm-bg);
   border-color: var(--tech-alarm);
-  opacity: 0.85;
+  border-style: dashed;
+  opacity: 0.88;
 }
 
 .staff-card.rest-warn {
   border-style: dashed;
   border-color: var(--tech-warn);
-  background: #FFFBEB;
+  background: #FFFDF0;
 }
 
 .staff-name {
   font-weight: 800;
-  font-size: 0.94rem;
-  margin-bottom: 2px;
+  font-size: 0.89rem;
+  margin-bottom: 1px;
 }
 
 .staff-role {
-  font-size: 0.8rem;
+  font-size: 0.77rem;
   color: var(--brand-muted);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .tag-row {
@@ -610,10 +875,12 @@ button, input, select, textarea {
 }
 
 .mini-tag {
-  display: inline-block;
-  padding: 2px 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
   border-radius: 4px;
-  font-size: 0.74rem;
+  font-size: 0.71rem;
   font-weight: 700;
   background: #EDF0F4;
   color: var(--brand-text);
@@ -622,26 +889,27 @@ button, input, select, textarea {
 .mini-tag.ok { background: var(--tech-ok-bg); color: var(--tech-ok); }
 .mini-tag.info { background: var(--tech-info-bg); color: var(--tech-info); }
 .mini-tag.warn { background: var(--tech-warn-bg); color: var(--tech-warn); }
-.mini-tag.alarm { background: var(--tech-alarm-bg); color: var(--tech-alarm); }
+.mini-tag.alarm { background: var(--tech-alarm-bg); color: var(--tech-alarm-dark); }
 
-/* Post-selectie knoppen onder SVG (toegankelijk op tablet + toetsenbord) */
+/* Post-selectie knoppen onder SVG */
 .post-controls {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
   gap: 10px;
-  margin: 12px 0;
+  margin: 10px 0;
 }
 
 .post-control-card {
   background: #FFFFFF;
   border: 2px solid var(--brand-border);
   border-radius: var(--radius-sm);
-  padding: 12px;
+  padding: 10px;
 }
 
 .post-control-card.alarm {
   border-color: var(--tech-alarm);
-  background: #FFF5F5;
+  border-style: dashed;
+  background: #FFF7ED;
 }
 
 .post-control-card.ok {
@@ -651,14 +919,14 @@ button, input, select, textarea {
 .post-control-card label {
   display: block;
   font-weight: 800;
-  font-size: 0.9rem;
-  margin-bottom: 4px;
+  font-size: 0.87rem;
+  margin-bottom: 3px;
 }
 
 .post-control-card .req-note {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--brand-muted);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .post-control-card select {
@@ -670,75 +938,40 @@ button, input, select, textarea {
   background: #FFFFFF;
 }
 
-/* Meters */
-.meter-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 10px;
-  margin: 12px 0;
-}
-
-.meter-box {
-  background: #F8FAFC;
-  border: 1px solid var(--brand-border);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-}
-
-.meter-label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--brand-muted);
-}
-
-.meter-val {
-  font-size: 1.15rem;
-  font-weight: 800;
-  margin: 2px 0 6px;
-}
-
-.meter-bar {
-  height: 8px;
-  background: #E2E8F0;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.meter-bar > span {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  transition: width 0.25s ease;
-}
-
 /* Menu kaarten op index.html */
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 16px;
-  margin-top: 16px;
+  gap: 15px;
+  margin-top: 14px;
 }
 
 .menu-card {
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 16px 18px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(54, 64, 77, 0.11);
 }
 
 .menu-card h2 {
   margin: 4px 0 6px;
-  font-size: 1.08rem;
+  font-size: 1.06rem;
 }
 
 .menu-card p {
   margin: 0;
-  font-size: 0.91rem;
+  font-size: 0.9rem;
   color: var(--brand-muted);
 }
 
@@ -747,16 +980,16 @@ button, input, select, textarea {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin: 12px 0 16px;
+  margin: 8px 0 10px;
 }
 
 .p1-pill {
   background: #F8FAFC;
   border: 2px solid var(--brand-border);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  padding: 8px 10px;
   text-align: center;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
 }
 
 .p1-pill.active {
@@ -771,7 +1004,28 @@ button, input, select, textarea {
 
 .p1-pill strong {
   display: block;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+}
+
+/* Werkproces-uitsplitsing tabel (Oefening 6) */
+.breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.87rem;
+}
+
+.breakdown-table th,
+.breakdown-table td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--brand-border);
+}
+
+.breakdown-table th {
+  background: #F8FAFC;
+  font-weight: 800;
+  color: var(--brand-text);
 }
 
 /* Certificaat */
@@ -779,8 +1033,8 @@ button, input, select, textarea {
   background: #FFFFFF;
   border: 3px solid var(--brand-text);
   border-radius: var(--radius);
-  padding: 28px;
-  margin: 18px 0;
+  padding: 26px;
+  margin: 16px 0;
   box-shadow: var(--shadow);
   position: relative;
 }
@@ -792,18 +1046,18 @@ button, input, select, textarea {
   justify-content: space-between;
   gap: 16px;
   border-bottom: 2px solid var(--brand-border);
-  padding-bottom: 16px;
-  margin-bottom: 18px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .cert-logo {
-  height: 54px;
+  height: 52px;
   width: auto;
   aspect-ratio: 1140 / 510;
 }
 
 .cert-title {
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   font-weight: 800;
   margin: 0 0 6px;
   color: var(--brand-text);
@@ -811,14 +1065,14 @@ button, input, select, textarea {
 
 .cert-form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 12px;
-  margin: 16px 0;
+  margin: 14px 0;
 }
 
 .cert-form label {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 700;
   margin-bottom: 4px;
 }
@@ -835,24 +1089,30 @@ button, input, select, textarea {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 10px;
-  margin: 16px 0;
-  padding: 14px;
+  margin: 14px 0;
+  padding: 13px;
   background: #F8FAFC;
   border-radius: var(--radius-sm);
   border: 1px solid var(--brand-border);
+}
+
+.meter-label {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--brand-muted);
 }
 
 /* Footer */
 .site-footer {
   background: var(--brand-surface);
   border-top: 1px solid var(--brand-border);
-  padding: 14px 20px;
-  font-size: 0.84rem;
+  padding: 12px 20px;
+  font-size: 0.83rem;
   color: var(--brand-muted);
 }
 
 .footer-inner {
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -867,32 +1127,87 @@ body.embed-mode .non-embed-only {
 }
 
 body.embed-mode .site-header {
-  padding: 8px 14px;
+  padding: 5px 12px;
+}
+
+body.embed-mode .header-inner {
+  flex-wrap: nowrap;
 }
 
 body.embed-mode .college-logo {
-  height: 40px;
+  height: 34px;
+}
+
+body.embed-mode .header-kicker {
+  display: none;
+}
+
+body.embed-mode .header-title {
+  font-size: 0.96rem;
+}
+
+body.embed-mode .header-controls .btn-sm {
+  padding: 6px 10px;
+  font-size: 0.82rem;
 }
 
 body.embed-mode .app-main {
-  padding: 12px 14px;
+  padding: 7px 12px;
+}
+
+body.embed-mode .exercise-hud {
+  padding: 6px 12px;
+  margin-bottom: 8px;
+}
+
+body.embed-mode .surface-card {
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+body.embed-mode .ex-heading-row h2 {
+  font-size: 1.04rem;
+}
+
+body.embed-mode .ex-lead {
+  margin-bottom: 5px;
+  font-size: 0.89rem;
+}
+
+body.embed-mode .core-chips-row {
+  margin: 4px 0 6px;
+}
+
+body.embed-mode .rules-accordion {
+  margin: 4px 0 6px;
+}
+
+body.embed-mode .rules-accordion summary {
+  padding: 6px 11px;
 }
 
 /* Responsive (tablet & mobiel) */
-@media (max-width: 900px) {
-  .two-col {
+@media (max-width: 1020px) {
+  .ex1-workbench {
     grid-template-columns: 1fr;
   }
+  .ex1-staff-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
   .p1-weight-bar {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 600px) {
-  .app-main { padding: 12px; }
-  .surface-card { padding: 14px; }
-  .header-title { font-size: 1.02rem; }
-  .college-logo { height: 38px; }
+  .app-main { padding: 10px; }
+  .surface-card { padding: 13px; }
+  .header-title { font-size: 1rem; }
+  .college-logo { height: 36px; }
 }
 
 /* Print / Opslaan als PDF (oefencertificaat schoon op A4) */
@@ -904,9 +1219,12 @@ body.embed-mode .app-main {
   .no-print,
   .site-header,
   .site-footer,
+  .roster-drawer,
   .exercise-hud,
   .glossary-panel,
-  .rules-strip {
+  .rules-accordion,
+  .core-chips-row,
+  .tip-panel {
     display: none !important;
   }
   .app-main {
@@ -952,10 +1270,16 @@ body.embed-mode .app-main {
       </div>
       <div class="header-controls">
         
-        <button type="button" class="btn btn-secondary btn-sm" data-sound-toggle aria-pressed="true">🔊 Geluid aan</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="roster-toggle-btn" aria-expanded="false" aria-controls="team-delta-drawer">
+          <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Team Delta-kaarten
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" data-sound-toggle aria-pressed="true">Geluid aan</button>
       </div>
     </div>
   </header>
+
+  <section class="roster-drawer" id="team-delta-drawer" aria-label="Fictieve personeelskaarten Team Delta" hidden></section>
 
   <main class="app-main" id="app-main">
     <div id="standalone-root"></div>
@@ -982,7 +1306,7 @@ body.embed-mode .app-main {
     document.body.classList.add('embed-mode');
   }
 
-  // Veilige opslag (werkt ook in strenge iframe-sandboxes)
+  // Veilige opslag
   const storage = {
     get(key, fallback) {
       try {
@@ -995,9 +1319,87 @@ body.embed-mode .app-main {
     set(key, val) {
       try {
         window.localStorage.setItem(key, JSON.stringify(val));
-      } catch (e) { /* genegeerd in sandbox */ }
+      } catch (e) { /* sandbox */ }
     }
   };
+
+  // Uniforme inline SVG-iconen
+  const ICONS = {
+    check: '<path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    info: '<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5m0-8h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    warn: '<path d="M10.3 3.9L2.4 17.5a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v4.5m0 3h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    alarm: '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v5m0 3.5h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V7.5a4 4 0 018 0V11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    soundOn: '<path d="M11 5L6 9H3v6h3l5 4V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    soundOff: '<path d="M11 5L6 9H3v6h3l5 4V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 9l-6 6m0-6l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    reset: '<path d="M3 12a9 9 0 103-6.7L3 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    clipboard: '<rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    scale: '<path d="M12 3v18M5 7h14M6 7l-2.5 6h5L6 7zm12 0l-2.5 6h5L18 7zM8 21h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    book: '<path d="M4 5.5A2.5 2.5 0 016.5 3H20v17H6.5A2.5 2.5 0 014 17.5v-12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 17.5A2.5 2.5 0 016.5 15H20" fill="none" stroke="currentColor" stroke-width="2"/>',
+    printer: '<path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="14" width="12" height="7" fill="none" stroke="currentColor" stroke-width="2"/>',
+    wrench: '<path d="M14.7 6.3a4.5 4.5 0 00-6 6l-5.2 5.2a1.6 1.6 0 002.3 2.3l5.2-5.2a4.5 4.5 0 006-6l-2.6 2.6-2.3-2.3 2.6-2.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    arrowRight: '<path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    doc: '<path d="M6 2h9l5 5v15H6V2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    users: '<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.3-1.6 1-2.1A6 6 0 0012 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    close: '<path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+  };
+
+  function icon(name, cls) {
+    const body = ICONS[name] || ICONS.info;
+    return '<svg class="ui-ico ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + body + '</svg>';
+  }
+
+  function shuffle(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  // Vloeiende voortgangs- en meteranimatie over renders heen (zonder flits)
+  const prevWidths = {};
+  function animateProgress(root, key, targetPct) {
+    const bar = root.querySelector('.progress-fill');
+    if (!bar) return;
+    const prev = typeof prevWidths[key] === 'number' ? prevWidths[key] : targetPct;
+    prevWidths[key] = targetPct;
+    if (prev === targetPct) {
+      bar.style.width = targetPct + '%';
+      return;
+    }
+    bar.style.transition = 'none';
+    bar.style.width = prev + '%';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        bar.style.transition = '';
+        bar.style.width = targetPct + '%';
+      });
+    });
+  }
+
+  function animateSvgBar(root, selector, key, targetW) {
+    const rect = root.querySelector(selector);
+    if (!rect) return;
+    const prev = typeof prevWidths[key] === 'number' ? prevWidths[key] : targetW;
+    prevWidths[key] = targetW;
+    if (prev === targetW) {
+      rect.setAttribute('width', String(targetW));
+      return;
+    }
+    rect.style.transition = 'none';
+    rect.setAttribute('width', String(prev));
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        rect.style.transition = 'width 0.42s cubic-bezier(0.22, 1, 0.36, 1)';
+        rect.setAttribute('width', String(targetW));
+      });
+    });
+  }
 
   // Subtiel, uitschakelbaar geluid via Web Audio API
   let soundEnabled = storage.get('kd23422_sound', true);
@@ -1033,30 +1435,36 @@ body.embed-mode .app-main {
     } catch (e) { /* geen audio */ }
   }
 
+  function renderSoundLabel(btn) {
+    btn.setAttribute('aria-pressed', String(soundEnabled));
+    btn.innerHTML = icon(soundEnabled ? 'soundOn' : 'soundOff', 'ui-ico-sm') +
+      (soundEnabled ? '<span>Geluid aan</span>' : '<span>Geluid uit</span>');
+  }
+
   function bindSoundButtons() {
     document.querySelectorAll('[data-sound-toggle]').forEach((btn) => {
-      const sync = () => {
-        btn.setAttribute('aria-pressed', String(soundEnabled));
-        btn.textContent = soundEnabled ? '🔊 Geluid aan' : '🔇 Geluid uit';
-      };
-      sync();
+      renderSoundLabel(btn);
       btn.addEventListener('click', () => {
         soundEnabled = !soundEnabled;
         storage.set('kd23422_sound', soundEnabled);
-        document.querySelectorAll('[data-sound-toggle]').forEach((b) => {
-          b.setAttribute('aria-pressed', String(soundEnabled));
-          b.textContent = soundEnabled ? '🔊 Geluid aan' : '🔇 Geluid uit';
-        });
+        document.querySelectorAll('[data-sound-toggle]').forEach(renderSoundLabel);
         if (soundEnabled) playTone('ok');
       });
     });
   }
 
-  // Gedeelde fictieve personeelskaarten: Team Delta — ArenaPark Zuidoost (100% fictief)
+  function focusSection(root, selector) {
+    const el = root.querySelector(selector);
+    if (el) {
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+      el.focus({ preventScroll: true });
+    }
+  }
+
+  // Fictieve personeelskaarten Team Delta (100% fictief)
   const TEAM_DELTA = [
     {
-      id: 'TD-01',
-      name: 'Sanne de Vries',
+      id: 'TD-01', name: 'Sanne de Vries', initials: 'SV',
       role: 'Senior beveiliger (fictief)',
       bhv: true, ehbo: true, meldkamer: true, experienced: true,
       onboarding: false, restOk: true, availableStart: 14,
@@ -1064,8 +1472,7 @@ body.embed-mode .app-main {
       note: 'Ervaren aanspreekpunt en praktijkmaatje; volledig bevoegd voor meldkamer en escalaties.'
     },
     {
-      id: 'TD-02',
-      name: 'Bilal El Amrani',
+      id: 'TD-02', name: 'Bilal El Amrani', initials: 'BA',
       role: 'Beveiliger (fictief)',
       bhv: true, ehbo: true, meldkamer: true, experienced: true,
       onboarding: false, restOk: true, availableStart: 14,
@@ -1073,8 +1480,7 @@ body.embed-mode .app-main {
       note: 'Sterk in meldkameroverdracht en toegangstechniek; BHV + EHBO actueel.'
     },
     {
-      id: 'TD-03',
-      name: 'Tessa Bakker',
+      id: 'TD-03', name: 'Tessa Bakker', initials: 'TB',
       role: 'Beveiliger (fictief)',
       bhv: true, ehbo: false, meldkamer: false, experienced: true,
       onboarding: false, restOk: true, availableStart: 14,
@@ -1082,35 +1488,31 @@ body.embed-mode .app-main {
       note: 'BHV-gecertificeerd en nauwkeurig; deze week al vier drukke diensten gedraaid.'
     },
     {
-      id: 'TD-04',
-      name: 'Nadia Ouali',
+      id: 'TD-04', name: 'Nadia Ouali', initials: 'NO',
       role: 'Beveiliger flex (fictief)',
       bhv: false, ehbo: true, meldkamer: false, experienced: true,
       onboarding: false, restOk: true, availableStart: 14,
       hourlyCost: 30, contractHours: 24,
-      note: 'EHBO-gecertificeerd, sterk in bezoekersbegeleiding; wil doorgroeien naar meldkamer.'
+      note: 'EHBO-gecertificeerd, sterk in publieksbegeleiding; wil doorgroeien naar meldkamer.'
     },
     {
-      id: 'TD-05',
-      name: 'Jayden Koster',
+      id: 'TD-05', name: 'Jayden Koster', initials: 'JK',
       role: 'Junior beveiliger · onboarding week 3 (fictief)',
       bhv: false, ehbo: false, meldkamer: false, experienced: false,
       onboarding: true, restOk: true, availableStart: 14,
       hourlyCost: 26, contractHours: 24,
-      note: 'Nieuw in Team Delta (week 3). Leert het best praktisch met een ervaren maatje; geen solitaire meldkamer of zelfstandige escalatie.'
+      note: 'Nieuw in Team Delta (week 3). Leert praktisch met een maatje; geen solitaire meldkamer of zelfstandige escalatie.'
     },
     {
-      id: 'TD-06',
-      name: 'Karim Haddad',
+      id: 'TD-06', name: 'Karim Haddad', initials: 'KH',
       role: 'Beveiliger (fictief · ochtenddienst gedraaid)',
       bhv: true, ehbo: false, meldkamer: true, experienced: true,
       onboarding: false, restOk: false, availableStart: 14,
       hourlyCost: 32, contractHours: 36,
-      note: 'Werkte vandaag 06:00–14:00 (ochtenddienst). Onvoldoende rusttijd voor avonddienst 14:00–22:00 volgens huisregel.'
+      note: 'Werkte vandaag 06:00–14:00 (ochtenddienst). Onvoldoende rusttijd voor avonddienst 14:00–22:00.'
     },
     {
-      id: 'TD-07',
-      name: 'Loes Vermeer',
+      id: 'TD-07', name: 'Loes Vermeer', initials: 'LV',
       role: 'Interne oproepkracht · reserve vanaf 16:00 (fictief)',
       bhv: true, ehbo: true, meldkamer: false, experienced: true,
       onboarding: false, restOk: true, availableStart: 16,
@@ -1127,12 +1529,51 @@ body.embed-mode .app-main {
       .replace(/"/g, '&quot;');
   }
 
-  function feedbackHTML(kind, title, text, extraHtml) {
-    const icons = { ok: '✓', info: 'ℹ', warn: '⚠', alarm: '⛔', privacy: '🔒' };
+  function bindRosterDrawer() {
+    const toggleBtn = document.getElementById('roster-toggle-btn');
+    const drawer = document.getElementById('team-delta-drawer');
+    if (!toggleBtn || !drawer) return;
+    drawer.innerHTML =
+      '<div class="roster-drawer-inner">' +
+        '<div class="roster-drawer-head">' +
+          '<div><strong>' + icon('users', 'ui-ico-sm') + ' Team Delta — Fictieve personeelskaarten (100% oefendata)</strong></div>' +
+          '<button type="button" class="btn btn-secondary btn-sm" id="roster-close-btn">' + icon('close', 'ui-ico-sm') + ' Sluiten</button>' +
+        '</div>' +
+        '<div class="roster-drawer-grid">' +
+          TEAM_DELTA.map((st) =>
+            '<div class="roster-ref-card">' +
+              '<div class="staff-name">' + esc(st.name) + ' (' + st.id + ')</div>' +
+              '<div class="staff-role">' + esc(st.role) + ' · €' + st.hourlyCost + '/u</div>' +
+              '<div class="tag-row" style="margin-bottom:5px;">' +
+                (st.bhv ? '<span class="mini-tag ok">BHV</span>' : '') +
+                (st.ehbo ? '<span class="mini-tag info">EHBO</span>' : '') +
+                (st.meldkamer ? '<span class="mini-tag info">Meldkamer</span>' : '') +
+                (st.onboarding ? '<span class="mini-tag warn">Onboarding wk 3</span>' : '') +
+                (!st.restOk ? '<span class="mini-tag alarm">Ochtenddienst</span>' : '') +
+                (st.availableStart === 16 ? '<span class="mini-tag ok">Reserve 16:00</span>' : '') +
+              '</div>' +
+              '<div style="color:#475569;font-size:0.79rem;">' + esc(st.note) + '</div>' +
+            '</div>'
+          ).join('') +
+        '</div>' +
+      '</div>';
+
+    const closeBtn = document.getElementById('roster-close-btn');
+    const setOpen = (open) => {
+      drawer.hidden = !open;
+      toggleBtn.setAttribute('aria-expanded', String(open));
+    };
+    toggleBtn.addEventListener('click', () => setOpen(drawer.hidden));
+    if (closeBtn) closeBtn.addEventListener('click', () => { setOpen(false); toggleBtn.focus(); });
+  }
+
+  function feedbackHTML(kind, title, text, extraHtml, animate) {
+    const iconName = { ok: 'check', info: 'info', warn: 'warn', alarm: 'alarm', privacy: 'lock' }[kind] || 'info';
     const cls = { ok: 'fb-ok', info: 'fb-info', warn: 'fb-warn', alarm: 'fb-alarm', privacy: 'fb-privacy' }[kind] || 'fb-info';
+    const animCls = animate === 'shake' ? ' anim-shake' : (animate === 'in' ? ' anim-in' : '');
     return (
-      '<div class="feedback-box ' + cls + '" role="status" aria-live="polite">' +
-        '<span class="feedback-icon" aria-hidden="true">' + (icons[kind] || 'ℹ') + '</span>' +
+      '<div class="feedback-box ' + cls + animCls + '" role="status" aria-live="polite" data-feedback-box>' +
+        '<span class="feedback-icon" aria-hidden="true">' + icon(iconName, 'ui-ico-sm') + '</span>' +
         '<div class="feedback-body">' +
           '<p class="feedback-title">' + esc(title) + '</p>' +
           '<p class="feedback-text">' + esc(text) + '</p>' +
@@ -1142,25 +1583,52 @@ body.embed-mode .app-main {
     );
   }
 
-  function rulesStripHTML(houseRules, legalChecks) {
+  // Altijd zichtbare 1-regelige kernregels-chipstrip (voorkomt onnodige fouten door verborgen regels)
+  function coreRulesChipsHTML(chips) {
     return (
-      '<div class="rules-strip">' +
-        '<div class="rule-box">' +
-          '<h3>📋 Fictieve huisregels ArenaPark Zuidoost (oefenregels)</h3>' +
-          '<ul>' + houseRules.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
-        '</div>' +
-        '<div class="rule-box legal">' +
-          '<h3>⚖️ Wettelijke normen — altijd controleren</h3>' +
-          '<ul>' + legalChecks.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
-        '</div>' +
+      '<div class="core-chips-row" aria-label="Kernregels voor deze oefening">' +
+        chips.map((c) => '<span class="core-chip">' + esc(c) + '</span>').join('') +
       '</div>'
+    );
+  }
+
+  // Optionele neutrale Tip (scaffolding zonder antwoord te verklappen)
+  function tipBoxHTML(tipText) {
+    if (!tipText) return '';
+    return (
+      '<details class="tip-panel" data-tip-panel>' +
+        '<summary>' + icon('bulb', 'ui-ico-sm') + ' Tip nodig? Klik voor een denkrichting (zonder antwoord te verklappen)</summary>' +
+        '<div class="tip-body">' + esc(tipText) + '</div>' +
+      '</details>'
+    );
+  }
+
+  function rulesStripHTML(houseRules, legalChecks, defaultOpen) {
+    const openAttr = defaultOpen ? ' open' : '';
+    return (
+      '<details class="rules-accordion"' + openAttr + '>' +
+        '<summary>' +
+          '<span>' + icon('clipboard', 'ui-ico-sm') + ' Volledige huisregels ArenaPark (' + houseRules.length + ') &amp; ' + icon('scale', 'ui-ico-sm') + ' Wettelijke normen — altijd controleren</span>' +
+          '<span class="rules-summary-hint">Toon / verberg details</span>' +
+        '</summary>' +
+        '<div class="rules-strip">' +
+          '<div class="rule-box">' +
+            '<h3>' + icon('clipboard', 'ui-ico-sm') + ' Fictieve huisregels ArenaPark Zuidoost (oefenregels)</h3>' +
+            '<ul>' + houseRules.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
+          '</div>' +
+          '<div class="rule-box legal">' +
+            '<h3>' + icon('scale', 'ui-ico-sm') + ' Wettelijke normen — altijd controleren</h3>' +
+            '<ul>' + legalChecks.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
+          '</div>' +
+        '</div>' +
+      '</details>'
     );
   }
 
   function glossaryHTML(terms) {
     return (
       '<details class="glossary-panel">' +
-        '<summary>📖 Vaktaal & begrippen (klik of druk op Enter om te openen)</summary>' +
+        '<summary>' + icon('book', 'ui-ico-sm') + ' Vaktaal &amp; begrippen (klik of druk op Enter om te openen)</summary>' +
         '<div class="glossary-grid">' +
           terms.map(([k, v]) =>
             '<div class="glossary-item"><strong>' + esc(k) + '</strong>' + esc(v) + '</div>'
@@ -1175,10 +1643,10 @@ body.embed-mode .app-main {
     return (
       '<div class="exercise-hud" data-hud="' + esc(idPrefix) + '">' +
         '<div class="hud-meta">' +
-          '<span class="badge badge-info">Werkproces: ' + esc(wpText) + '</span>' +
+          '<span class="badge badge-info">' + esc(wpText) + '</span>' +
           '<span class="badge badge-neutral">KD 23422 · ' + esc(pdfPage) + '</span>' +
           '<span class="badge ' + (errors > 0 ? 'badge-warn' : 'badge-ok') + '" data-error-count>' +
-            (errors > 0 ? '⚠ Fouten: ' : '✓ Fouten: ') + errors +
+            icon(errors > 0 ? 'warn' : 'check', 'ui-ico-sm') + ' Fouten: ' + errors +
           '</span>' +
         '</div>' +
         '<div class="hud-progress-wrap">' +
@@ -1188,7 +1656,7 @@ body.embed-mode .app-main {
           '</div>' +
         '</div>' +
         '<div class="hud-actions">' +
-          '<button type="button" class="btn btn-secondary btn-sm" data-reset-btn>↺ Opnieuw</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-reset-btn>' + icon('reset', 'ui-ico-sm') + ' Opnieuw</button>' +
         '</div>' +
       '</div>'
     );
@@ -1208,18 +1676,28 @@ body.embed-mode .app-main {
   window.KD23422 = {
     isEmbed,
     storage,
+    icon,
+    shuffle,
+    animateProgress,
+    animateSvgBar,
     playTone,
     bindSoundButtons,
+    focusSection,
     TEAM_DELTA,
     esc,
     feedbackHTML,
+    coreRulesChipsHTML,
+    tipBoxHTML,
     rulesStripHTML,
     glossaryHTML,
     makeHudHTML,
     markExerciseDone
   };
 
-  document.addEventListener('DOMContentLoaded', bindSoundButtons);
+  document.addEventListener('DOMContentLoaded', () => {
+    bindSoundButtons();
+    bindRosterDrawer();
+  });
 })();
 </script>
   <script>
@@ -1234,101 +1712,57 @@ body.embed-mode .app-main {
       {
         id: 'jayden',
         staffName: 'Jayden Koster (TD-05)',
+        shortName: 'Jayden',
         context: 'Onboarding · week 3 · Post 2 (Hoofdentree)',
         signals: [
           { id: 's1', label: 'Aarzelt bij digitale bezoekersregistratie', relevant: true },
           { id: 's2', label: 'Gebruikt portofoon niet bij korte rijvorming', relevant: true },
           { id: 's3', label: 'Draagt netjes zijn uniform en bezoekerspas', relevant: false }
         ],
-        lsdPrompt: 'Je spreekt Jayden rustig apart op een rustig moment. Welke openingsvraag past bij actief luisteren zonder oordeel (LSD)?',
+        tips: {
+          1: 'Zoek naar de twee observaties waaruit blijkt dat Jayden ondersteuning of extra instructie nodig heeft (niet wat al goed gaat).',
+          2: 'LSD begint met een feitelijke observatie zonder verwijt en een open, belangstellende vraag.',
+          3: 'Jayden leert praktisch door samen te oefenen — stem je begeleiding af op zijn leerstijl.'
+        },
+        lsdPrompt: 'Je spreekt Jayden op een rustig moment 1-op-1. Welke openingsvraag kies je?',
         lsdOptions: [
-          {
-            id: 'a', ok: false, deltaTrust: -15,
-            label: '“Waarom lukt die registratie na drie weken nog steeds niet? Dit kost te veel tijd.”',
-            sub: 'Direct oordelende vraag met focus op fouten.',
-            err: 'Een verwijtende vraag zorgt voor stress en dichtklappen. Herstel door eerst open en belangstellend door te vragen (LSD).'
-          },
-          {
-            id: 'b', ok: true, deltaTrust: 25,
-            label: '✓ “Ik zag dat het bij de registratie en portofoon net even zoeken was. Hoe ervaar je de eerste weken en waar loop je tegenaan?”',
-            sub: 'Feitelijke observatie zonder oordeel + open vraag (Luisteren, Samenvatten, Doorvragen).'
-          },
-          {
-            id: 'c', ok: false, deltaTrust: -10,
-            label: '“Geen zorgen, ik neem de balie wel over tot de drukte voorbij is.”',
-            sub: 'Taak overnemen zonder gesprek of uitleg.',
-            err: 'Door het werk over te nemen zonder gesprek leert Jayden niets en blijft de onzekerheid bestaan. Stel eerst een open coachingsvraag.'
-          }
+          { id: 'a', ok: false, deltaTrust: -15, label: '“Waarom lukt die registratie na drie weken nog steeds niet? Dit houdt de rij op.”', sub: 'Direct benoemen wat fout gaat en vragen om uitleg over de vertraging.', err: 'Een verwijtende vraag zorgt voor stress en dichtklappen. Herstel door eerst open en belangstellend door te vragen (LSD).' },
+          { id: 'b', ok: true, deltaTrust: 25, label: '“Ik zag dat het bij de registratie en portofoon even zoeken was. Hoe ervaar je de eerste weken en waar loop je tegenaan?”', sub: 'Feitelijke observatie delen en met een open vraag aansluiten bij zijn ervaring.' },
+          { id: 'c', ok: false, deltaTrust: -10, label: '“Geen probleem, ik neem de balie wel even van je over tot de drukte voorbij is.”', sub: 'De balie direct zelf overnemen zodat de wachtrij snel oplost.', err: 'Door het werk over te nemen zonder gesprek leert Jayden niets en blijft de onzekerheid bestaan. Stel eerst een open coachingsvraag.' }
         ],
-        coachPrompt: 'Jayden geeft aan dat hij de handleiding lastig vindt onder druk, maar wel snel leert door het samen te doen. Welke begeleiding (feed-up/feedback/feedforward) stem je af op zijn leerstijl?',
+        coachPrompt: 'Jayden vertelt dat hij de lange handleiding lastig vindt onder druk, maar snel leert door het samen te doen. Welke begeleiding spreek je af?',
         coachOptions: [
-          {
-            id: 'a', ok: true, deltaVit: 25, action: 'Maatje Sanne (30 min. oefenronde) + korte visuele postkaart',
-            label: '✓ Complimenteer zijn klantvriendelijkheid, koppel hem 30 min. aan maatje Sanne (TD-01) en geef een korte stap-voor-stap postkaart (feedforward)',
-            sub: 'Sluit aan bij zijn praktische leerstijl, geeft heldere doelen (feed-up) en concrete vervolgstap.'
-          },
-          {
-            id: 'b', ok: false, deltaVit: -10,
-            label: 'Stuur hem de volledige 40 pagina’s tellende PDF-handleiding om thuis te lezen',
-            sub: 'Standaardaanpak zonder rekening te houden met zijn leerstijl.',
-            err: 'Jayden gaf net aan praktisch te leren. Een dikke handleiding zonder begeleiding sluit niet aan op zijn leerstijl en behoefte.'
-          },
-          {
-            id: 'c', ok: false, deltaVit: -15,
-            label: 'Zet hem de rest van de maand alleen op een stille achterpost zonder publiek',
-            sub: 'Vermijden in plaats van ontwikkelen.',
-            err: 'Wegstoppen op een stille post remt zijn onboarding en zelfvertrouwen. Bied gerichte praktijkbegeleiding op maat.'
-          }
+          { id: 'a', ok: true, deltaVit: 25, action: 'Maatje Sanne (30 min. oefenronde) + korte visuele postkaart', label: 'Complimenteer zijn klantvriendelijkheid, koppel hem 30 min. aan maatje Sanne (TD-01) en geef een korte stap-voor-stap postkaart', sub: 'Sluit aan bij samen oefenen in de praktijk met heldere vervolgstap.' },
+          { id: 'b', ok: false, deltaVit: -10, label: 'Stuur hem de volledige 40 pagina’s tellende PDF-handleiding om thuis rustig door te nemen', sub: 'Volledige documentatie meegeven zodat hij elk detail zelf kan nalezen.', err: 'Jayden gaf net aan praktisch te leren. Een dikke handleiding zonder begeleiding sluit niet aan op zijn leerstijl en behoefte.' },
+          { id: 'c', ok: false, deltaVit: -15, label: 'Plaats hem de rest van de maand op een rustige achterpost zonder bezoekersbalie', sub: 'Haalt de directe tijdsdruk weg door de balie voorlopig te vermijden.', err: 'Wegstoppen op een stille post remt zijn onboarding en zelfvertrouwen. Bied gerichte praktijkbegeleiding op maat.' }
         ]
       },
       {
         id: 'tessa',
         staffName: 'Tessa Bakker (TD-03)',
+        shortName: 'Tessa',
         context: 'Vitaliteit & duurzame inzetbaarheid · ervaren beveiliger (BHV)',
         signals: [
-          { id: 's1', label: 'Twee keer fout gemaakt bij sleuteluitgifte vandaag', relevant: true },
+          { id: 's1', label: 'Twee fouten gemaakt bij sleuteluitgifte vandaag', relevant: true },
           { id: 's2', label: 'Teruggetrokken tijdens pauze na 4 drukke diensten op rij', relevant: true },
           { id: 's3', label: 'BHV-certificaat is volledig up-to-date', relevant: false }
         ],
-        lsdPrompt: 'Tessa werkt normaal zeer nauwkeurig. Hoe open je een belangstellend gesprek over haar welzijn, vitaliteit en de sleutelfouten?',
+        tips: {
+          1: 'Let op afwijkingen in zowel werkuitvoering (sleutelbeheer) als welzijn/gedrag na vier drukke diensten.',
+          2: 'Toon oprechte belangstelling voor werkdruk en vitaliteit zonder over professionele privacygrenzen heen te gaan.',
+          3: 'Combineer duidelijke feedback op het protocol met tijdelijke verlichting voor duurzame inzetbaarheid.'
+        },
+        lsdPrompt: 'Tessa werkt normaal zeer nauwkeurig. Hoe open je het 1-op-1 gesprek met haar?',
         lsdOptions: [
-          {
-            id: 'a', ok: false, deltaTrust: -15,
-            label: '“Tessa, twee fouten bij de sleutels is onder jouw niveau. Dat mag morgen echt niet meer gebeuren.”',
-            sub: 'Alleen corrigeren op resultaat zonder oog voor welzijn.',
-            err: 'Je mist het achterliggende vitaliteitssignaal. Volgens B1-K1-W2 toon je eerst aandacht en begrip voor welzijn en werkbelasting.'
-          },
-          {
-            id: 'b', ok: true, deltaTrust: 25,
-            label: '✓ “Ik merk dat je na vier drukke diensten wat stiller bent en dat er twee foutjes bij de sleutels slopen. Hoe gaat het met je en wat merk je van de werkdruk?”',
-            sub: 'Observeert feitelijk, toont oprechte belangstelling voor vitaliteit en luistert zonder oordeel.'
-          },
-          {
-            id: 'c', ok: false, deltaTrust: -10,
-            label: '“Heb je privéproblemen of slecht geslapen? Vertel eens precies wat er thuis speelt.”',
-            sub: 'Te diep doorvragen op privézaken zonder professionele grens.',
-            err: 'Toon belangstelling voor werkdruk en vitaliteit, maar respecteer privacygrenzen (ethisch en integer handelen).'
-          }
+          { id: 'a', ok: false, deltaTrust: -15, label: '“Tessa, twee fouten bij de sleutels is onder jouw niveau. Dat mag morgen niet meer gebeuren.”', sub: 'Direct scherp sturen op foutloze uitvoering van het sleutelprotocol.', err: 'Je mist het achterliggende vitaliteitssignaal. Volgens B1-K1-W2 toon je eerst aandacht en begrip voor welzijn en werkbelasting.' },
+          { id: 'b', ok: true, deltaTrust: 25, label: '“Ik merk dat je na vier drukke diensten wat stiller bent en dat er twee foutjes bij de sleutels slopen. Hoe gaat het met je en hoe ervaar je de werkdruk?”', sub: 'Feitelijke observatie combineren met belangstelling voor welzijn en werkbelasting.' },
+          { id: 'c', ok: false, deltaTrust: -10, label: '“Heb je privéproblemen of slecht geslapen? Vertel eens precies wat er thuis speelt.”', sub: 'Doorvragen naar de privésituatie om de oorzaak van de vermoeidheid te vinden.', err: 'Toon belangstelling voor werkdruk en vitaliteit, maar respecteer privacygrenzen (ethisch en integer handelen).' }
         ],
-        coachPrompt: 'Tessa vertelt dat de piekdrukte aan de sleutelbalie na vier zware diensten te veel werd. Welke constructieve afspraak maak je?',
+        coachPrompt: 'Tessa geeft aan dat de piekdrukte aan de sleutelbalie na vier zware diensten te veel werd. Welke afspraak maak je?',
         coachOptions: [
-          {
-            id: 'a', ok: true, deltaVit: 25, action: 'Tijdelijke taakverlichting piekbalie + herstelcheck volgende week',
-            label: '✓ Geef constructieve feedback op het sleutelprotocol, wissel haar tijdens het piekuur af met Bilal en plan een vitaliteitscheck voor volgende week',
-            sub: 'Beschermt zowel kwaliteit/veiligheid als duurzame inzetbaarheid.'
-          },
-          {
-            id: 'b', ok: false, deltaVit: -15,
-            label: 'Laat het rooster ongewijzigd: “Iedereen heeft het druk, even doorzetten.”',
-            sub: 'Geen aanpassing ondanks duidelijk overbelastingssignaal.',
-            err: 'Overbelasting negeren vergroot het risico op verzuim én nieuwe veiligheidsfouten. Pas de ondersteuning of taakverdeling tijdelijk aan.'
-          },
-          {
-            id: 'c', ok: false, deltaVit: -10,
-            label: 'Zet zonder overleg met Tessa een officiële waarschuwing in haar personeelsdossier',
-            sub: 'Sanctie zonder coachend gesprek of herstelkans.',
-            err: 'Een eenzijdige sanctie schaadt vertrouwen en sociale veiligheid. Geef constructieve feedback en ondersteun gericht.'
-          }
+          { id: 'a', ok: true, deltaVit: 25, action: 'Piekbalie afwisselen met Bilal + vitaliteitscheck volgende week', label: 'Geef feitelijke feedback op het sleutelprotocol, wissel haar tijdens het piekuur af met Bilal en plan een vitaliteitscheck voor volgende week', sub: 'Borgt zowel kwaliteit van sleutelbeheer als herstel en inzetbaarheid.' },
+          { id: 'b', ok: false, deltaVit: -15, label: 'Laat de postverdeling ongewijzigd en vraag haar deze week nog even vol te houden', sub: 'Behoudt de oorspronkelijke planning zodat andere collega’s niet hoeven te schuiven.', err: 'Overbelasting negeren vergroot het risico op verzuim én nieuwe veiligheidsfouten. Pas de ondersteuning of taakverdeling tijdelijk aan.' },
+          { id: 'c', ok: false, deltaVit: -10, label: 'Noteer zonder verder overleg een officiële waarschuwing voor de sleutelfouten in haar dossier', sub: 'Maakt direct formeel duidelijk dat het sleutelprotocol strikt nageleefd moet worden.', err: 'Een eenzijdige sanctie schaadt vertrouwen en sociale veiligheid. Geef constructieve feedback en ondersteun gericht.' }
         ]
       }
     ];
@@ -1336,63 +1770,122 @@ body.embed-mode .app-main {
     let state = null;
 
     function initState() {
+      const shuffles = CASES.map((c) => ({
+        signals: K.shuffle(c.signals),
+        lsd: K.shuffle(c.lsdOptions),
+        coach: K.shuffle(c.coachOptions)
+      }));
       state = {
         caseIdx: 0,
-        step: 1, // 1 = signalen observeren, 2 = LSD gesprek, 3 = feedback & begeleiding op maat
+        step: 1,
         pickedSignals: [],
         trust: 50,
         vitality: 50,
         actions: [],
         errors: 0,
         done: false,
-        feedback: {
-          kind: 'info',
-          title: 'Casus 1 van 2 · Onboarding Jayden Koster (TD-05)',
-          text: 'Klik eerst de 2 relevante observatiesignalen op de SVG-werkvloer (of de knoppen eronder) die wijzen op extra ondersteuningsbehoefte.'
-        }
+        shuffles,
+        feedback: null,
+        fbAnim: ''
       };
+    }
+
+    function renderAvatar(moodScore) {
+      const mouth = moodScore >= 70
+        ? 'M684 103 Q694 113 704 103'
+        : (moodScore < 42 ? 'M684 109 Q694 100 704 109' : 'M685 105 L703 105');
+      const ringCol = moodScore >= 70 ? '#15803D' : (moodScore < 42 ? '#C2410C' : '#0369A1');
+      const label = moodScore >= 70 ? 'Open & energiek' : (moodScore < 42 ? 'Gespannen' : 'Afwachtend');
+      return (
+        '<circle cx="694" cy="95" r="24" fill="#F8FAFC" stroke="' + ringCol + '" stroke-width="3"/>' +
+        '<circle cx="686" cy="90" r="2.6" fill="#36404D"/>' +
+        '<circle cx="702" cy="90" r="2.6" fill="#36404D"/>' +
+        '<path d="' + mouth + '" fill="none" stroke="#36404D" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<text x="694" y="133" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + ringCol + '">' + label + '</text>'
+      );
+    }
+
+    function renderWorkplaceVignette() {
+      if (state.caseIdx === 0) {
+        return (
+          '<rect x="26" y="64" width="128" height="162" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+          '<text x="90" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369A1">BEZOEKERSBALIE</text>' +
+          '<rect x="38" y="148" width="104" height="32" rx="5" fill="#CBD5E1"/>' +
+          '<rect x="66" y="132" width="32" height="18" rx="3" fill="#1E293B"/>' +
+          '<rect x="70" y="135" width="24" height="11" rx="1.5" fill="#38BDF8"/>' +
+          '<circle cx="88" cy="108" r="11" fill="#36404D"/>' +
+          '<path d="M72 132 Q88 119 104 132" fill="#0369A1"/>' +
+          '<rect x="112" y="128" width="9" height="16" rx="2" fill="#475569"/>' +
+          '<text x="90" y="198" text-anchor="middle" font-size="9" font-weight="700" fill="#36404D">Jayden (wk 3)</text>' +
+          '<text x="90" y="212" text-anchor="middle" font-size="8.4" fill="#5C6775">Rijvorming bij inloop</text>'
+        );
+      }
+      return (
+        '<rect x="26" y="64" width="128" height="162" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+        '<text x="90" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369A1">SLEUTELBEHEER</text>' +
+        '<rect x="44" y="92" width="42" height="48" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>' +
+        '<circle cx="55" cy="104" r="3" fill="#15803D"/><circle cx="72" cy="104" r="3" fill="#C2410C"/>' +
+        '<circle cx="55" cy="118" r="3" fill="#15803D"/><circle cx="72" cy="118" r="3" fill="#C2410C"/>' +
+        '<circle cx="55" cy="131" r="3" fill="#15803D"/>' +
+        '<circle cx="116" cy="112" r="11" fill="#36404D"/>' +
+        '<path d="M100 138 Q116 124 132 138" fill="#0369A1"/>' +
+        '<text x="90" y="198" text-anchor="middle" font-size="9" font-weight="700" fill="#36404D">Tessa (4e dienst)</text>' +
+        '<text x="90" y="212" text-anchor="middle" font-size="8.4" fill="#5C6775">2 sleutelfouten vandaag</text>'
+      );
     }
 
     function renderSVG() {
       const c = CASES[state.caseIdx];
-      const trustW = Math.max(0, Math.min(200, Math.round(state.trust * 2)));
-      const vitW = Math.max(0, Math.min(200, Math.round(state.vitality * 2)));
-      const sigBoxes = c.signals.map((s, idx) => {
-        const y = 62 + idx * 46;
+      const sigList = state.shuffles[state.caseIdx].signals;
+      const trustW = Math.max(0, Math.min(170, Math.round(state.trust * 1.7)));
+      const vitW = Math.max(0, Math.min(170, Math.round(state.vitality * 1.7)));
+      const avgMood = Math.round((state.trust + state.vitality) / 2);
+
+      // Directe SVG-interactie (geen dubbele knoppenrij onder de SVG meer!)
+      const sigBoxes = sigList.map((s, idx) => {
+        const y = 78 + idx * 50;
         const picked = state.pickedSignals.includes(s.id);
+        const clickable = state.step === 1 && !state.done;
         const fill = picked ? '#DCFCE7' : '#FFFFFF';
-        const stroke = picked ? '#15803D' : '#94A3B8';
+        const stroke = picked ? '#15803D' : (clickable ? '#0369A1' : '#94A3B8');
+        const badgeSvg = picked
+          ? '<path d="M182 ' + (y + 20) + ' l3 3 5-6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+          : '<text x="186" y="' + (y + 23.5) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369A1">' + (idx + 1) + '</text>';
+
         return (
-          '<g class="svg-clickable" tabindex="0" role="button" data-sig="' + s.id + '" aria-label="Observatiesignaal: ' + K.esc(s.label) + '">' +
-            '<rect class="slot-bg" x="26" y="' + y + '" width="375" height="36" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"></rect>' +
-            '<text x="40" y="' + (y + 22) + '" font-size="11.5" font-weight="700" fill="#36404D">' + (picked ? '✓ ' : '👁 ') + K.esc(s.label) + '</text>' +
+          '<g class="' + (clickable ? 'svg-clickable' : '') + '" ' + (clickable ? 'tabindex="0" role="button"' : '') + ' data-sig="' + s.id + '" aria-label="Observatiesignaal: ' + K.esc(s.label) + (picked ? ' (geselecteerd)' : '') + '">' +
+            '<rect class="slot-bg" x="168" y="' + y + '" width="294" height="42" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (clickable ? 2.2 : 1.5) + '"></rect>' +
+            '<circle cx="186" cy="' + (y + 21) + '" r="9" fill="' + (picked ? '#15803D' : '#E0F2FE') + '"/>' +
+            badgeSvg +
+            '<text x="202" y="' + (y + 24.5) + '" font-size="10.2" font-weight="700" fill="#36404D">' + K.esc(s.label) + '</text>' +
+            (clickable && !picked ? '<rect x="418" y="' + (y + 11) + '" width="36" height="18" rx="4" fill="#E0F2FE"/><text x="436" y="' + (y + 23) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0369A1">KLIK</text>' : '') +
           '</g>'
         );
       }).join('');
 
       const actionLines = state.actions.length
-        ? state.actions.map((a, i) => '<text x="435" y="' + (192 + i * 20) + '" font-size="10.8" font-weight="700" fill="#15803D">✓ ' + K.esc(a) + '</text>').join('')
-        : '<text x="435" y="192" font-size="10.8" fill="#5C6775">Nog geen begeleidingsacties vastgelegd.</text>';
+        ? state.actions.map((a, i) => '<text x="486" y="' + (193 + i * 19) + '" font-size="10" font-weight="700" fill="#15803D">● ' + K.esc(a) + '</text>').join('')
+        : '<text x="486" y="193" font-size="10.2" fill="#5C6775">Nog geen begeleidingsafspraken vastgelegd.</text>';
 
       return (
-        '<svg viewBox="0 0 850 245" role="img" aria-label="Coachingspaneel en werkvloerobservatie Team Delta">' +
-          '<rect x="0" y="0" width="850" height="245" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"></rect>' +
+        '<svg viewBox="0 0 850 245" role="img" aria-label="Werkvloerscène en coachingspaneel Team Delta">' +
+          '<rect x="0" y="0" width="850" height="245" rx="12" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.5"></rect>' +
           '<rect x="14" y="12" width="822" height="34" rx="8" fill="#36404D"></rect>' +
-          '<text x="28" y="34" font-size="13.5" font-weight="800" fill="#FFFFFF">COACHINGSPANEEL · ' + K.esc(c.staffName.toUpperCase()) + ' (' + K.esc(c.context) + ')</text>' +
-          '<text x="28" y="56" font-size="11" font-weight="800" fill="#36404D">WERKVLOEROBSERVATIES (KLIK RELEVANTE SIGNALEN)</text>' +
+          '<text x="28" y="34" font-size="13.2" font-weight="800" fill="#FFFFFF">WERKVLOER &amp; COACHINGSPANEEL · ' + K.esc(c.staffName.toUpperCase()) + '</text>' +
+          '<text x="680" y="34" font-size="11.2" font-weight="700" fill="#BAE6FD">CASUS ' + (state.caseIdx + 1) + ' VAN 2 · STAP ' + state.step + '/3</text>' +
+          renderWorkplaceVignette() +
+          '<text x="168" y="68" font-size="10.4" font-weight="800" fill="#36404D">' + (state.step === 1 ? 'KLIK DIRECT DE 2 ONDERSTEUNINGSSIGNALEN' : 'GEOBSERVEERDE WERKVLOERSIGNALEN') + '</text>' +
           sigBoxes +
-          // Rechts: live meters + actiebord
-          '<rect x="422" y="56" width="404" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>' +
-          '<text x="436" y="78" font-size="11.5" font-weight="800" fill="#36404D">Vertrouwen & sociale veiligheid: ' + state.trust + '%</text>' +
-          '<rect x="436" y="84" width="200" height="12" rx="6" fill="#E2E8F0"></rect>' +
-          '<rect x="436" y="84" width="' + trustW + '" height="12" rx="6" fill="' + (state.trust >= 70 ? '#15803D' : (state.trust < 40 ? '#DC2626' : '#0369A1')) + '"></rect>' +
-          '<text x="436" y="118" font-size="11.5" font-weight="800" fill="#36404D">Vitaliteit & leerruimte: ' + state.vitality + '%</text>' +
-          '<rect x="436" y="124" width="200" height="12" rx="6" fill="#E2E8F0"></rect>' +
-          '<rect x="436" y="124" width="' + vitW + '" height="12" rx="6" fill="' + (state.vitality >= 70 ? '#15803D' : (state.vitality < 40 ? '#DC2626' : '#0369A1')) + '"></rect>' +
-          '<text x="665" y="96" font-size="11" font-weight="800" fill="#0369A1">Casus ' + (state.caseIdx + 1) + ' van 2</text>' +
-          '<text x="665" y="116" font-size="11" fill="#5C6775">Stap ' + state.step + ' van 3</text>' +
-          '<rect x="422" y="160" width="404" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>' +
-          '<text x="435" y="176" font-size="11" font-weight="800" fill="#36404D">ACTIEBORD BEGELEIDING & ONBOARDING</text>' +
+          '<rect x="476" y="64" width="350" height="90" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>' +
+          '<text x="488" y="84" font-size="10.8" font-weight="800" fill="#36404D">Vertrouwen: ' + state.trust + '%</text>' +
+          '<rect x="488" y="90" width="170" height="11" rx="5.5" fill="#E2E8F0"></rect>' +
+          '<rect data-bar-trust class="svg-bar-anim" x="488" y="90" width="' + trustW + '" height="11" rx="5.5" fill="' + (state.trust >= 70 ? '#15803D' : (state.trust < 42 ? '#C2410C' : '#0369A1')) + '"></rect>' +
+          '<text x="488" y="122" font-size="10.8" font-weight="800" fill="#36404D">Vitaliteit &amp; leerruimte: ' + state.vitality + '%</text>' +
+          '<rect x="488" y="128" width="170" height="11" rx="5.5" fill="#E2E8F0"></rect>' +
+          '<rect data-bar-vit class="svg-bar-anim" x="488" y="128" width="' + vitW + '" height="11" rx="5.5" fill="' + (state.vitality >= 70 ? '#15803D' : (state.vitality < 42 ? '#C2410C' : '#0369A1')) + '"></rect>' +
+          renderAvatar(avgMood) +
+          '<rect x="476" y="164" width="350" height="62" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>' +
+          '<text x="488" y="178" font-size="10.2" font-weight="800" fill="#36404D">ACTIEBORD BEGELEIDING &amp; ONBOARDING</text>' +
           actionLines +
         '</svg>'
       );
@@ -1403,32 +1896,23 @@ body.embed-mode .app-main {
       const completedSteps = state.done ? 6 : (state.caseIdx * 3 + (state.step - 1));
       const pct = Math.round((completedSteps / totalSteps) * 100);
       const c = CASES[state.caseIdx];
+      const sh = state.shuffles[state.caseIdx];
+      const letters = ['A', 'B', 'C'];
+
+      const nowDo = state.done
+        ? 'Beide coaching- en onboardinggesprekken zijn afgerond.'
+        : (state.step === 1
+          ? 'Klik direct op het werkvloerpaneel de 2 observatiesignalen bij ' + c.staffName + ' aan die om extra ondersteuning vragen (ook via Tab + Enter).'
+          : (state.step === 2 ? c.lsdPrompt : c.coachPrompt));
 
       let stepUI = '';
       if (!state.done) {
-        if (state.step === 1) {
+        if (state.step === 2) {
           stepUI = (
-            '<h3>Stap 1 van 3 (' + K.esc(c.staffName) + '): Selecteer de 2 signalen die extra ondersteuning vragen</h3>' +
             '<div class="choice-grid">' +
-              c.signals.map((s) => {
-                const picked = state.pickedSignals.includes(s.id);
-                return (
-                  '<button type="button" class="choice-card ' + (picked ? 'correct' : '') + '" data-sig="' + s.id + '">' +
-                    '<span class="card-head">' + (picked ? '✓ Geselecteerd' : '👁 Observeer signaal') + '</span>' +
-                    '<span class="card-sub">' + K.esc(s.label) + '</span>' +
-                  '</button>'
-                );
-              }).join('') +
-            '</div>'
-          );
-        } else if (state.step === 2) {
-          stepUI = (
-            '<h3>Stap 2 van 3 (' + K.esc(c.staffName) + '): Gesprek openen met LSD & aandacht voor welzijn</h3>' +
-            '<p>' + K.esc(c.lsdPrompt) + '</p>' +
-            '<div class="choice-grid">' +
-              c.lsdOptions.map((o) =>
+              sh.lsd.map((o, idx) =>
                 '<button type="button" class="choice-card" data-lsd="' + o.id + '">' +
-                  '<span class="card-head">' + K.esc(o.label) + '</span>' +
+                  '<span class="card-head"><span class="choice-letter">' + letters[idx] + '</span><span>' + K.esc(o.label) + '</span></span>' +
                   '<span class="card-sub">' + K.esc(o.sub) + '</span>' +
                 '</button>'
               ).join('') +
@@ -1436,12 +1920,10 @@ body.embed-mode .app-main {
           );
         } else if (state.step === 3) {
           stepUI = (
-            '<h3>Stap 3 van 3 (' + K.esc(c.staffName) + '): Constructieve feedback & begeleiding op maat</h3>' +
-            '<p>' + K.esc(c.coachPrompt) + '</p>' +
             '<div class="choice-grid">' +
-              c.coachOptions.map((o) =>
+              sh.coach.map((o, idx) =>
                 '<button type="button" class="choice-card" data-coach="' + o.id + '">' +
-                  '<span class="card-head">' + K.esc(o.label) + '</span>' +
+                  '<span class="card-head"><span class="choice-letter">' + letters[idx] + '</span><span>' + K.esc(o.label) + '</span></span>' +
                   '<span class="card-sub">' + K.esc(o.sub) + '</span>' +
                 '</button>'
               ).join('') +
@@ -1451,32 +1933,37 @@ body.embed-mode .app-main {
       }
 
       root.innerHTML =
-        K.makeHudHTML('ex4', 'B1-K1-W2 · Begeleidt en stuurt medewerkers aan', 'PDF p. 8', 'Casus ' + (state.caseIdx + 1) + '/2 · Stap ' + (state.done ? 3 : state.step) + '/3', pct, state.errors) +
+        K.makeHudHTML('ex4', 'B1-K1-W2 · Medewerkers coachen', 'PDF p. 8', 'Casus ' + (state.caseIdx + 1) + '/2 · Stap ' + (state.done ? 3 : state.step) + '/3', pct, state.errors) +
         '<section class="surface-card">' +
-          '<h2 style="margin-top:0">Oefening 4 · Medewerkers coachen op de werkvloer</h2>' +
-          '<p>Als teamleider observeer je medewerkers op de werkvloer, signaleer je wie extra ondersteuning nodig heeft en voer je effectieve coaching- en onboardinggesprekken met aandacht voor <strong>leerstijl, welzijn en vitaliteit</strong> (fictieve personeelskaarten).</p>' +
+          '<div class="ex-heading-row"><h2>Oefening 4 · Medewerkers coachen op de werkvloer</h2></div>' +
+          '<p class="ex-lead"><strong>Nu doen:</strong> ' + K.esc(nowDo) + '</p>' +
+          K.coreRulesChipsHTML(['Onboarding wk 1–4: praktijkmaatje', '1-op-1 op rustig moment', 'LSD zonder oordeel', 'Respecteer privacygrens']) +
           K.rulesStripHTML(
             [
-              'Nieuwe medewerkers in onboarding (week 1–4) krijgen een vast praktijkmaatje en korte visuele instructies.',
+              'Nieuwe medewerkers in onboarding (week 1–4) krijgen een praktijkmaatje en korte visuele instructies.',
               'Coaching en feedback vinden 1-op-1 op een rustig moment plaats (sociaal veilige werkomgeving).',
               'Gebruik LSD (Luisteren–Samenvatten–Doorvragen) en feed-up/feedback/feedforward.'
             ],
             [
               'Controleer de Arbowet (psychosociale arbeidsbelasting / werkdruk) en privacygrenzen bij welzijnsgesprekken.',
-              'Leg geen medische klachten vast in werkverslagen; verwijs bij gezondheidsklachten zo nodig naar de bedrijfsarts.'
+              'Leg geen medische klachten vast in werkverslagen; verwijs bij gezondheidsklachten naar de bedrijfsarts.'
             ]
           ) +
           '<div class="svg-stage">' + renderSVG() + '</div>' +
-          (state.feedback ? K.feedbackHTML(state.feedback.kind, state.feedback.title, state.feedback.text) : '') +
+          (state.feedback ? K.feedbackHTML(state.feedback.kind, state.feedback.title, state.feedback.text, '', state.fbAnim) : '') +
           stepUI +
+          (!state.done ? K.tipBoxHTML(c.tips[state.step]) : '') +
           K.glossaryHTML([
-            ['Onboarding', 'Het gestructureerd inwerken en begeleiden van een nieuwe medewerker in team, taken en werkafspraken.'],
-            ['LSD-gesprekstechniek', 'Luisteren, Samenvatten en Doorvragen: zonder oordeel verhelderen wat een medewerker ervaart en nodig heeft.'],
+            ['Onboarding', 'Gestructureerd inwerken en begeleiden van een nieuwe medewerker in team, taken en werkafspraken.'],
+            ['LSD-gesprekstechniek', 'Luisteren, Samenvatten en Doorvragen: zonder oordeel verhelderen wat een medewerker ervaart.'],
             ['Feed-up / Feedback / Feedforward', 'Waar werken we naartoe (feed-up), hoe gaat het nu (feedback) en wat is de concrete vervolgstap (feedforward).'],
             ['Duurzame inzetbaarheid & vitaliteit', 'Zorgen dat medewerkers gezond, gemotiveerd en energiek hun werk kunnen blijven doen.']
           ]) +
         '</section>';
 
+      K.animateProgress(root, 'ex4_prog', pct);
+      K.animateSvgBar(root, '[data-bar-trust]', 'ex4_trust', Math.max(0, Math.min(170, Math.round(state.trust * 1.7))));
+      K.animateSvgBar(root, '[data-bar-vit]', 'ex4_vit', Math.max(0, Math.min(170, Math.round(state.vitality * 1.7))));
       bindEvents();
     }
 
@@ -1495,34 +1982,28 @@ body.embed-mode .app-main {
             state.feedback = {
               kind: 'warn',
               title: 'Dit is een positief basispunt, geen ondersteuningssignaal',
-              text: '“' + sigObj.label + '” gaat juist goed. Kies de twee signalen waaruit blijkt dat extra instructie of vitaliteitsondersteuning nodig is.'
+              text: '“' + sigObj.label + '” gaat juist goed. Klik de twee signalen aan die om extra instructie of vitaliteitssteun vragen.'
             };
+            state.fbAnim = 'shake';
             K.playTone('err');
             render();
+            K.focusSection(root, '[data-feedback-box]');
             return;
           }
           if (!state.pickedSignals.includes(sid)) state.pickedSignals.push(sid);
           K.playTone('ok');
           if (state.pickedSignals.length === 2) {
             state.step = 2;
-            state.feedback = {
-              kind: 'ok',
-              title: '✓ Beide ondersteuningssignalen herkend!',
-              text: 'Open nu het 1-op-1 gesprek op een open, belangstellende manier (LSD).'
-            };
+            state.feedback = { kind: 'ok', title: 'Beide ondersteuningssignalen herkend!', text: 'Kies nu de juiste LSD-openingsvraag voor het 1-op-1 gesprek.' };
           } else {
-            state.feedback = {
-              kind: 'info',
-              title: '✓ Eerste signaal herkend (1/2)',
-              text: 'Klik nu het tweede ondersteuningssignaal aan.'
-            };
+            state.feedback = { kind: 'info', title: 'Eerste signaal herkend (1/2)', text: 'Klik nu het tweede ondersteuningssignaal aan op het paneel.' };
           }
+          state.fbAnim = 'in';
           render();
+          K.focusSection(root, '[data-feedback-box]');
         };
         el.addEventListener('click', handleSig);
-        el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleSig(); }
-        });
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleSig(); } });
       });
 
       root.querySelectorAll('[data-lsd]').forEach((btn) => {
@@ -1532,18 +2013,18 @@ body.embed-mode .app-main {
           if (!opt.ok) {
             state.errors += 1;
             state.feedback = { kind: 'alarm', title: 'Gespreksaanpak schaadt vertrouwen of leerkans', text: opt.err };
+            state.fbAnim = 'shake';
             K.playTone('err');
             render();
+            K.focusSection(root, '[data-feedback-box]');
             return;
           }
           state.step = 3;
-          state.feedback = {
-            kind: 'ok',
-            title: '✓ Sterke LSD-opening! Vertrouwen stijgt zichtbaar',
-            text: 'Kies nu de best passende feedback en begeleiding op maat.'
-          };
+          state.feedback = { kind: 'ok', title: 'Sterke LSD-opening — vertrouwen stijgt zichtbaar', text: 'Stem nu de feedback en begeleiding af op leerstijl en vitaliteit.' };
+          state.fbAnim = 'in';
           K.playTone('ok');
           render();
+          K.focusSection(root, '[data-feedback-box]');
         });
       });
 
@@ -1553,33 +2034,29 @@ body.embed-mode .app-main {
           state.vitality = Math.max(10, Math.min(100, state.vitality + opt.deltaVit));
           if (!opt.ok) {
             state.errors += 1;
-            state.feedback = { kind: 'alarm', title: 'Begeleiding sluit niet aan op behoefte/vitaliteit', text: opt.err };
+            state.feedback = { kind: 'alarm', title: 'Begeleiding sluit niet aan op behoefte of vitaliteit', text: opt.err };
+            state.fbAnim = 'shake';
             K.playTone('err');
             render();
+            K.focusSection(root, '[data-feedback-box]');
             return;
           }
-          state.actions.push(c.staffName.split(' ')[0] + ': ' + opt.action);
+          state.actions.push(c.shortName + ': ' + opt.action);
           if (state.caseIdx === 0) {
             state.caseIdx = 1;
             state.step = 1;
             state.pickedSignals = [];
-            state.feedback = {
-              kind: 'ok',
-              title: '✓ Casus 1 (Jayden · onboarding) geslaagd! Door naar Casus 2: Tessa Bakker',
-              text: 'Observeer nu de 2 signalen bij Tessa Bakker (TD-03) rond werkdruk en duurzame inzetbaarheid.'
-            };
+            state.feedback = { kind: 'ok', title: 'Casus 1 (Jayden · onboarding) afgerond — door naar Casus 2: Tessa Bakker', text: 'Klik direct op het paneel de 2 signalen bij Tessa Bakker (TD-03) aan.' };
             K.playTone('ok');
           } else {
             state.done = true;
-            state.feedback = {
-              kind: 'ok',
-              title: '✓ Oefening 4 voltooid! Beide coaching- en onboardinggesprekken effectief gevoerd',
-              text: 'Je hebt signalen tijdig herkend, actief geluisterd met LSD, constructieve feedback gegeven en begeleiding afgestemd op leerstijl en vitaliteit.'
-            };
+            state.feedback = { kind: 'ok', title: 'Oefening 4 voltooid! Beide coaching- en onboardinggesprekken effectief gevoerd', text: 'Je hebt signalen tijdig herkend, actief geluisterd met LSD, constructieve feedback gegeven en begeleiding afgestemd op leerstijl en vitaliteit.' };
             K.markExerciseDone(4, Math.max(70, 100 - state.errors * 5));
             K.playTone('win');
           }
+          state.fbAnim = 'in';
           render();
+          K.focusSection(root, '[data-feedback-box]');
         });
       });
     }

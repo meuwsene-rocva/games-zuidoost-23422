@@ -19,27 +19,29 @@
   --brand-border: #D5DBE3;
   --brand-muted: #5C6775;
 
-  /* Vaktechnische / statuskleuren (gescheiden van merkkleuren) */
+  /* Vaktechnische / operationele statuskleuren (scherp gescheiden van merkrood #E4002B) */
   --tech-ok: #15803D;
   --tech-ok-bg: #DCFCE7;
-  --tech-ok-border: #86EFAC;
+  --tech-ok-border: #4ADE80;
   --tech-info: #0369A1;
   --tech-info-bg: #E0F2FE;
-  --tech-info-border: #7DD3FC;
-  --tech-warn: #B45309;
-  --tech-warn-bg: #FEF3C7;
-  --tech-warn-border: #FCD34D;
-  --tech-alarm: #991B1B;
-  --tech-alarm-bg: #FEE2E2;
-  --tech-alarm-border: #FCA5A5;
+  --tech-info-border: #38BDF8;
+  --tech-warn: #A16207;
+  --tech-warn-bg: #FEF9C3;
+  --tech-warn-border: #FACC15;
+  /* Operationeel veiligheidssignaal: diep signaaloranje (visueel los van merkrood) */
+  --tech-alarm: #C2410C;
+  --tech-alarm-dark: #9A3412;
+  --tech-alarm-bg: #FFEDD5;
+  --tech-alarm-border: #F97316;
+  /* Privacy / AVG-signaal: diep paars */
   --tech-privacy: #6D28D9;
-  --tech-privacy-bg: #EDE9FE;
-  --tech-privacy-border: #C4B5FD;
+  --tech-privacy-bg: #F3E8FF;
+  --tech-privacy-border: #A855F7;
 
   --radius: 12px;
   --radius-sm: 8px;
   --shadow: 0 2px 10px rgba(54, 64, 77, 0.08);
-  --focus-ring: 0 0 0 3px rgba(3, 105, 161, 0.45);
 }
 
 *, *::before, *::after {
@@ -94,21 +96,90 @@ button, input, select, textarea {
   border: 0;
 }
 
+/* Uniforme inline SVG-iconen */
+.ui-ico {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: -3px;
+  flex-shrink: 0;
+}
+
+.ui-ico-sm {
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+}
+
+/* Subtiele functionele animaties (ZONDER opacity:0 fade-flits op interactieve kaarten!) */
+@keyframes subtlePop {
+  from { transform: translateY(4px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+  85% { transform: translateX(2px); }
+}
+
+@keyframes pulseBeacon {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.14); }
+}
+
+@keyframes certStamp {
+  from { transform: scale(0.985); }
+  to { transform: scale(1); }
+}
+
+.anim-in {
+  animation: subtlePop 0.18s ease-out both;
+}
+
+.anim-shake {
+  animation: shakeX 0.34s ease-in-out both;
+}
+
+.anim-cert {
+  animation: certStamp 0.25s ease-out both;
+}
+
+.svg-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseBeacon 1.4s ease-in-out infinite;
+}
+
+.svg-bar-anim {
+  transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
 /* Header met ongewijzigd collegelogo linksboven op wit met vrije ruimte */
 .site-header {
   background: var(--brand-surface);
   border-bottom: 1px solid var(--brand-border);
-  padding: 12px 20px;
+  padding: 10px 20px;
 }
 
 .header-inner {
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
 }
 
 .brand-lockup {
@@ -126,7 +197,7 @@ button, input, select, textarea {
 }
 
 .college-logo {
-  height: 46px;
+  height: 44px;
   width: auto;
   aspect-ratio: 1140 / 510;
   object-fit: contain;
@@ -137,7 +208,7 @@ button, input, select, textarea {
 }
 
 .header-kicker {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -146,7 +217,7 @@ button, input, select, textarea {
 }
 
 .header-title {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
   margin: 0;
   line-height: 1.25;
@@ -165,13 +236,13 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 9px 15px;
   border-radius: var(--radius-sm);
   border: 2px solid transparent;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   line-height: 1.2;
   cursor: pointer;
   text-decoration: none;
@@ -224,15 +295,51 @@ button, input, select, textarea {
 .btn-sm {
   min-height: 44px;
   padding: 8px 12px;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
+}
+
+/* Team Delta Personeelskaarten referentie-paneel (globaal toegankelijk) */
+.roster-drawer {
+  background: #FFFFFF;
+  border-bottom: 2px solid var(--tech-info);
+  box-shadow: 0 6px 20px rgba(54, 64, 77, 0.12);
+  padding: 14px 20px;
+}
+
+.roster-drawer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.roster-drawer-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.roster-drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.roster-ref-card {
+  background: #F8FAFC;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 0.83rem;
 }
 
 /* Main container */
 .app-main {
-  max-width: 1180px;
+  max-width: 1200px;
   width: 100%;
   margin: 0 auto;
-  padding: 20px;
+  padding: 14px 20px;
   flex: 1 0 auto;
 }
 
@@ -241,22 +348,22 @@ button, input, select, textarea {
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 20px;
-  margin-bottom: 18px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
 }
 
-/* Statusbalk per oefening: voortgang, foutenteller, Opnieuw */
+/* Statusbalk per oefening: strak op één regel op desktop */
 .exercise-hud {
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
-  padding: 14px 18px;
-  margin-bottom: 16px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   box-shadow: var(--shadow);
 }
 
@@ -264,16 +371,16 @@ button, input, select, textarea {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   padding: 5px 10px;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 700;
   line-height: 1.2;
   border: 1px solid transparent;
@@ -283,25 +390,25 @@ button, input, select, textarea {
 .badge-info { background: var(--tech-info-bg); color: var(--tech-info); border-color: var(--tech-info-border); }
 .badge-ok { background: var(--tech-ok-bg); color: var(--tech-ok); border-color: var(--tech-ok-border); }
 .badge-warn { background: var(--tech-warn-bg); color: var(--tech-warn); border-color: var(--tech-warn-border); }
-.badge-alarm { background: var(--tech-alarm-bg); color: var(--tech-alarm); border-color: var(--tech-alarm-border); }
+.badge-alarm { background: var(--tech-alarm-bg); color: var(--tech-alarm-dark); border-color: var(--tech-alarm-border); }
 .badge-privacy { background: var(--tech-privacy-bg); color: var(--tech-privacy); border-color: var(--tech-privacy-border); }
 
 .hud-progress-wrap {
-  flex: 1 1 220px;
-  max-width: 340px;
+  flex: 1 1 200px;
+  max-width: 310px;
 }
 
 .hud-progress-label {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .progress-track {
-  height: 10px;
+  height: 9px;
   background: #E2E8F0;
   border-radius: 999px;
   overflow: hidden;
@@ -311,7 +418,7 @@ button, input, select, textarea {
   height: 100%;
   background: var(--tech-info);
   border-radius: 999px;
-  transition: width 0.25s ease;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
 }
 
 .progress-fill.done {
@@ -322,74 +429,108 @@ button, input, select, textarea {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* Feedback alerts: ALTIJD tekst + symbool */
-.feedback-box {
-  border-radius: var(--radius-sm);
-  padding: 14px 16px;
-  margin: 14px 0;
-  border: 2px solid transparent;
+/* Compacte kopregel + 1-regelige kernregels-chipstrip */
+.ex-heading-row {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
 }
 
-.feedback-icon {
-  font-size: 1.35rem;
-  line-height: 1.2;
-  flex-shrink: 0;
-  font-weight: 800;
-}
-
-.feedback-body {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.feedback-title {
-  font-weight: 800;
-  margin: 0 0 4px;
-  font-size: 0.98rem;
-}
-
-.feedback-text {
+.ex-heading-row h2 {
   margin: 0;
+  font-size: 1.22rem;
+}
+
+.ex-lead {
+  margin: 0 0 8px;
   font-size: 0.93rem;
+  color: var(--brand-muted);
 }
 
-.fb-ok { background: var(--tech-ok-bg); border-color: var(--tech-ok); color: #14532D; }
-.fb-info { background: var(--tech-info-bg); border-color: var(--tech-info); color: #0C4A6E; }
-.fb-warn { background: var(--tech-warn-bg); border-color: var(--tech-warn); color: #78350F; }
-.fb-alarm { background: var(--tech-alarm-bg); border-color: var(--tech-alarm); color: #7F1D1D; }
-.fb-privacy { background: var(--tech-privacy-bg); border-color: var(--tech-privacy); color: #4C1D95; }
-
-/* Huisregels & wettelijke normen strip */
-.rules-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 12px;
-  margin: 14px 0;
+.core-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 8px;
 }
 
-.rule-box {
-  background: #F8FAFC;
+.core-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #F0F9FF;
+  border: 1px solid #BAE6FD;
+  color: #0C4A6E;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.79rem;
+  font-weight: 700;
+}
+
+/* Compact uitklapbare Huisregels & Wettelijke normen balk */
+.rules-accordion {
   border: 1px solid var(--brand-border);
   border-left: 4px solid var(--tech-info);
   border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  font-size: 0.89rem;
+  background: #F8FAFC;
+  margin: 8px 0 10px;
+}
+
+.rules-accordion summary {
+  padding: 8px 13px;
+  min-height: 44px;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.87rem;
+  list-style: none;
+}
+
+.rules-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.rules-summary-hint {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--tech-info);
+}
+
+.rules-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 12px;
+  padding: 0 14px 14px;
+}
+
+.rule-box {
+  background: #FFFFFF;
+  border: 1px solid var(--brand-border);
+  border-left: 4px solid var(--tech-info);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  font-size: 0.87rem;
 }
 
 .rule-box.legal {
   border-left-color: var(--tech-warn);
-  background: #FFFBEB;
+  background: #FFFDF0;
 }
 
 .rule-box h3 {
-  margin: 0 0 6px;
-  font-size: 0.92rem;
+  margin: 0 0 5px;
+  font-size: 0.89rem;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -405,17 +546,124 @@ button, input, select, textarea {
   margin-bottom: 3px;
 }
 
-/* Vakbegrippen uitleg (altijd klikbaar, geen hover-only) */
+/* Optionele neutrale Tip-box (scaffolding zonder spoiler) */
+.tip-panel {
+  border: 1px solid #BAE6FD;
+  background: #F0F9FF;
+  border-radius: var(--radius-sm);
+  margin: 8px 0;
+}
+
+.tip-panel summary {
+  padding: 8px 12px;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--tech-info);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  list-style: none;
+}
+
+.tip-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+.tip-body {
+  padding: 0 12px 10px;
+  font-size: 0.88rem;
+  color: #0C4A6E;
+}
+
+/* Feedback alerts: ALTIJD tekst + symbool + scherp los van merkrood */
+.feedback-box {
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  margin: 10px 0;
+  border: 2px solid transparent;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.feedback-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.feedback-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.feedback-title {
+  font-weight: 800;
+  margin: 0 0 3px;
+  font-size: 0.95rem;
+}
+
+.feedback-text {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.fb-ok { background: var(--tech-ok-bg); border-color: var(--tech-ok); color: #14532D; }
+.fb-ok .feedback-icon { background: #BBF7D0; color: var(--tech-ok); }
+.fb-info { background: var(--tech-info-bg); border-color: var(--tech-info); color: #0C4A6E; }
+.fb-info .feedback-icon { background: #BAE6FD; color: var(--tech-info); }
+.fb-warn { background: var(--tech-warn-bg); border-color: var(--tech-warn); color: #713F12; }
+.fb-warn .feedback-icon { background: #FEF08A; color: var(--tech-warn); }
+.fb-alarm { background: var(--tech-alarm-bg); border-color: var(--tech-alarm); border-style: dashed; color: #7C2D12; }
+.fb-alarm .feedback-icon { background: #FED7AA; color: var(--tech-alarm); }
+.fb-privacy { background: var(--tech-privacy-bg); border-color: var(--tech-privacy); border-style: dashed; color: #4C1D95; }
+.fb-privacy .feedback-icon { background: #E9D5FF; color: var(--tech-privacy); }
+
+.step-prompt {
+  margin: 10px 0 6px;
+  font-size: 0.99rem;
+  font-weight: 800;
+  color: var(--brand-text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.step-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--tech-info);
+  background: var(--tech-info-bg);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+/* Vakbegrippen uitleg */
 .glossary-panel {
-  margin-top: 14px;
+  margin-top: 12px;
   border: 1px solid var(--brand-border);
   border-radius: var(--radius-sm);
   background: #F8FAFC;
 }
 
 .glossary-panel summary {
-  padding: 12px 14px;
+  padding: 9px 14px;
   font-weight: 700;
+  font-size: 0.89rem;
   cursor: pointer;
   min-height: 44px;
   display: flex;
@@ -440,7 +688,7 @@ button, input, select, textarea {
   border: 1px solid var(--brand-border);
   border-radius: 6px;
   padding: 9px 11px;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
 }
 
 .glossary-item strong {
@@ -454,8 +702,8 @@ button, input, select, textarea {
   background: #F8FAFC;
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
-  padding: 12px;
-  margin: 14px 0;
+  padding: 10px;
+  margin: 8px 0;
   overflow-x: auto;
 }
 
@@ -470,25 +718,32 @@ button, input, select, textarea {
   cursor: pointer;
 }
 
-.svg-clickable:hover rect.slot-bg,
-.svg-clickable:focus rect.slot-bg {
-  stroke-width: 3;
-  filter: brightness(0.97);
+.svg-clickable:hover .slot-bg,
+.svg-clickable:focus .slot-bg {
+  stroke-width: 3.2;
+  filter: brightness(0.95);
 }
 
-/* Grids & keuzekaarten */
-.two-col {
+/* Oefening 1: 2-koloms werktafel op brede schermen (plattegrond links, personeelskaarten rechts) */
+.ex1-workbench {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 18px;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 14px;
   align-items: start;
 }
 
+.ex1-staff-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Keuzekaarten (neutraal, zonder spoilers, altijd 100% contrastrijk) */
 .choice-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 12px;
-  margin: 12px 0;
+  gap: 11px;
+  margin: 10px 0;
 }
 
 .choice-card {
@@ -497,18 +752,19 @@ button, input, select, textarea {
   background: var(--brand-surface);
   border: 2px solid var(--brand-border);
   border-radius: var(--radius-sm);
-  padding: 13px 15px;
-  min-height: 48px;
+  padding: 12px 14px;
+  min-height: 52px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
 }
 
 .choice-card:hover:not(:disabled) {
   border-color: var(--tech-info);
   background: #F0F9FF;
+  transform: translateY(-1px);
 }
 
 .choice-card.selected {
@@ -532,36 +788,44 @@ button, input, select, textarea {
 }
 
 .choice-card .card-head {
-  font-weight: 800;
-  font-size: 0.95rem;
+  font-weight: 700;
+  font-size: 0.93rem;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-start;
   gap: 8px;
+  color: var(--brand-text);
 }
 
 .choice-card .card-sub {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--brand-muted);
 }
 
-/* Personeelskaarten (fictieve oefendata) */
-.staff-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 10px;
-  margin: 12px 0;
+.choice-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #EDF0F4;
+  color: var(--brand-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  flex-shrink: 0;
 }
 
+/* Personeelskaarten (fictieve oefendata) */
 .staff-card {
   background: var(--brand-surface);
   border: 2px solid var(--brand-border);
   border-radius: var(--radius-sm);
-  padding: 11px 12px;
+  padding: 8px 11px;
   text-align: left;
   cursor: pointer;
-  min-height: 48px;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  min-height: 46px;
+  width: 100%;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.08s ease;
 }
 
 .staff-card:hover:not(:disabled) {
@@ -571,7 +835,7 @@ button, input, select, textarea {
 
 .staff-card.selected {
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 2px rgba(228, 0, 43, 0.2);
+  box-shadow: 0 0 0 2px rgba(228, 0, 43, 0.22);
 }
 
 .staff-card.assigned {
@@ -582,25 +846,26 @@ button, input, select, textarea {
 .staff-card.sick {
   background: var(--tech-alarm-bg);
   border-color: var(--tech-alarm);
-  opacity: 0.85;
+  border-style: dashed;
+  opacity: 0.88;
 }
 
 .staff-card.rest-warn {
   border-style: dashed;
   border-color: var(--tech-warn);
-  background: #FFFBEB;
+  background: #FFFDF0;
 }
 
 .staff-name {
   font-weight: 800;
-  font-size: 0.94rem;
-  margin-bottom: 2px;
+  font-size: 0.89rem;
+  margin-bottom: 1px;
 }
 
 .staff-role {
-  font-size: 0.8rem;
+  font-size: 0.77rem;
   color: var(--brand-muted);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .tag-row {
@@ -610,10 +875,12 @@ button, input, select, textarea {
 }
 
 .mini-tag {
-  display: inline-block;
-  padding: 2px 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
   border-radius: 4px;
-  font-size: 0.74rem;
+  font-size: 0.71rem;
   font-weight: 700;
   background: #EDF0F4;
   color: var(--brand-text);
@@ -622,26 +889,27 @@ button, input, select, textarea {
 .mini-tag.ok { background: var(--tech-ok-bg); color: var(--tech-ok); }
 .mini-tag.info { background: var(--tech-info-bg); color: var(--tech-info); }
 .mini-tag.warn { background: var(--tech-warn-bg); color: var(--tech-warn); }
-.mini-tag.alarm { background: var(--tech-alarm-bg); color: var(--tech-alarm); }
+.mini-tag.alarm { background: var(--tech-alarm-bg); color: var(--tech-alarm-dark); }
 
-/* Post-selectie knoppen onder SVG (toegankelijk op tablet + toetsenbord) */
+/* Post-selectie knoppen onder SVG */
 .post-controls {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
   gap: 10px;
-  margin: 12px 0;
+  margin: 10px 0;
 }
 
 .post-control-card {
   background: #FFFFFF;
   border: 2px solid var(--brand-border);
   border-radius: var(--radius-sm);
-  padding: 12px;
+  padding: 10px;
 }
 
 .post-control-card.alarm {
   border-color: var(--tech-alarm);
-  background: #FFF5F5;
+  border-style: dashed;
+  background: #FFF7ED;
 }
 
 .post-control-card.ok {
@@ -651,14 +919,14 @@ button, input, select, textarea {
 .post-control-card label {
   display: block;
   font-weight: 800;
-  font-size: 0.9rem;
-  margin-bottom: 4px;
+  font-size: 0.87rem;
+  margin-bottom: 3px;
 }
 
 .post-control-card .req-note {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--brand-muted);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .post-control-card select {
@@ -670,75 +938,40 @@ button, input, select, textarea {
   background: #FFFFFF;
 }
 
-/* Meters */
-.meter-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 10px;
-  margin: 12px 0;
-}
-
-.meter-box {
-  background: #F8FAFC;
-  border: 1px solid var(--brand-border);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-}
-
-.meter-label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--brand-muted);
-}
-
-.meter-val {
-  font-size: 1.15rem;
-  font-weight: 800;
-  margin: 2px 0 6px;
-}
-
-.meter-bar {
-  height: 8px;
-  background: #E2E8F0;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.meter-bar > span {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  transition: width 0.25s ease;
-}
-
 /* Menu kaarten op index.html */
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 16px;
-  margin-top: 16px;
+  gap: 15px;
+  margin-top: 14px;
 }
 
 .menu-card {
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 16px 18px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(54, 64, 77, 0.11);
 }
 
 .menu-card h2 {
   margin: 4px 0 6px;
-  font-size: 1.08rem;
+  font-size: 1.06rem;
 }
 
 .menu-card p {
   margin: 0;
-  font-size: 0.91rem;
+  font-size: 0.9rem;
   color: var(--brand-muted);
 }
 
@@ -747,16 +980,16 @@ button, input, select, textarea {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin: 12px 0 16px;
+  margin: 8px 0 10px;
 }
 
 .p1-pill {
   background: #F8FAFC;
   border: 2px solid var(--brand-border);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  padding: 8px 10px;
   text-align: center;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
 }
 
 .p1-pill.active {
@@ -771,7 +1004,28 @@ button, input, select, textarea {
 
 .p1-pill strong {
   display: block;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+}
+
+/* Werkproces-uitsplitsing tabel (Oefening 6) */
+.breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.87rem;
+}
+
+.breakdown-table th,
+.breakdown-table td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--brand-border);
+}
+
+.breakdown-table th {
+  background: #F8FAFC;
+  font-weight: 800;
+  color: var(--brand-text);
 }
 
 /* Certificaat */
@@ -779,8 +1033,8 @@ button, input, select, textarea {
   background: #FFFFFF;
   border: 3px solid var(--brand-text);
   border-radius: var(--radius);
-  padding: 28px;
-  margin: 18px 0;
+  padding: 26px;
+  margin: 16px 0;
   box-shadow: var(--shadow);
   position: relative;
 }
@@ -792,18 +1046,18 @@ button, input, select, textarea {
   justify-content: space-between;
   gap: 16px;
   border-bottom: 2px solid var(--brand-border);
-  padding-bottom: 16px;
-  margin-bottom: 18px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .cert-logo {
-  height: 54px;
+  height: 52px;
   width: auto;
   aspect-ratio: 1140 / 510;
 }
 
 .cert-title {
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   font-weight: 800;
   margin: 0 0 6px;
   color: var(--brand-text);
@@ -811,14 +1065,14 @@ button, input, select, textarea {
 
 .cert-form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 12px;
-  margin: 16px 0;
+  margin: 14px 0;
 }
 
 .cert-form label {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 700;
   margin-bottom: 4px;
 }
@@ -835,24 +1089,30 @@ button, input, select, textarea {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 10px;
-  margin: 16px 0;
-  padding: 14px;
+  margin: 14px 0;
+  padding: 13px;
   background: #F8FAFC;
   border-radius: var(--radius-sm);
   border: 1px solid var(--brand-border);
+}
+
+.meter-label {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--brand-muted);
 }
 
 /* Footer */
 .site-footer {
   background: var(--brand-surface);
   border-top: 1px solid var(--brand-border);
-  padding: 14px 20px;
-  font-size: 0.84rem;
+  padding: 12px 20px;
+  font-size: 0.83rem;
   color: var(--brand-muted);
 }
 
 .footer-inner {
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -867,32 +1127,87 @@ body.embed-mode .non-embed-only {
 }
 
 body.embed-mode .site-header {
-  padding: 8px 14px;
+  padding: 5px 12px;
+}
+
+body.embed-mode .header-inner {
+  flex-wrap: nowrap;
 }
 
 body.embed-mode .college-logo {
-  height: 40px;
+  height: 34px;
+}
+
+body.embed-mode .header-kicker {
+  display: none;
+}
+
+body.embed-mode .header-title {
+  font-size: 0.96rem;
+}
+
+body.embed-mode .header-controls .btn-sm {
+  padding: 6px 10px;
+  font-size: 0.82rem;
 }
 
 body.embed-mode .app-main {
-  padding: 12px 14px;
+  padding: 7px 12px;
+}
+
+body.embed-mode .exercise-hud {
+  padding: 6px 12px;
+  margin-bottom: 8px;
+}
+
+body.embed-mode .surface-card {
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+body.embed-mode .ex-heading-row h2 {
+  font-size: 1.04rem;
+}
+
+body.embed-mode .ex-lead {
+  margin-bottom: 5px;
+  font-size: 0.89rem;
+}
+
+body.embed-mode .core-chips-row {
+  margin: 4px 0 6px;
+}
+
+body.embed-mode .rules-accordion {
+  margin: 4px 0 6px;
+}
+
+body.embed-mode .rules-accordion summary {
+  padding: 6px 11px;
 }
 
 /* Responsive (tablet & mobiel) */
-@media (max-width: 900px) {
-  .two-col {
+@media (max-width: 1020px) {
+  .ex1-workbench {
     grid-template-columns: 1fr;
   }
+  .ex1-staff-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
   .p1-weight-bar {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 600px) {
-  .app-main { padding: 12px; }
-  .surface-card { padding: 14px; }
-  .header-title { font-size: 1.02rem; }
-  .college-logo { height: 38px; }
+  .app-main { padding: 10px; }
+  .surface-card { padding: 13px; }
+  .header-title { font-size: 1rem; }
+  .college-logo { height: 36px; }
 }
 
 /* Print / Opslaan als PDF (oefencertificaat schoon op A4) */
@@ -904,9 +1219,12 @@ body.embed-mode .app-main {
   .no-print,
   .site-header,
   .site-footer,
+  .roster-drawer,
   .exercise-hud,
   .glossary-panel,
-  .rules-strip {
+  .rules-accordion,
+  .core-chips-row,
+  .tip-panel {
     display: none !important;
   }
   .app-main {
@@ -952,10 +1270,16 @@ body.embed-mode .app-main {
       </div>
       <div class="header-controls">
         
-        <button type="button" class="btn btn-secondary btn-sm" data-sound-toggle aria-pressed="true">🔊 Geluid aan</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="roster-toggle-btn" aria-expanded="false" aria-controls="team-delta-drawer">
+          <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Team Delta-kaarten
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" data-sound-toggle aria-pressed="true">Geluid aan</button>
       </div>
     </div>
   </header>
+
+  <section class="roster-drawer" id="team-delta-drawer" aria-label="Fictieve personeelskaarten Team Delta" hidden></section>
 
   <main class="app-main" id="app-main">
     <div id="standalone-root"></div>
@@ -982,7 +1306,7 @@ body.embed-mode .app-main {
     document.body.classList.add('embed-mode');
   }
 
-  // Veilige opslag (werkt ook in strenge iframe-sandboxes)
+  // Veilige opslag
   const storage = {
     get(key, fallback) {
       try {
@@ -995,9 +1319,87 @@ body.embed-mode .app-main {
     set(key, val) {
       try {
         window.localStorage.setItem(key, JSON.stringify(val));
-      } catch (e) { /* genegeerd in sandbox */ }
+      } catch (e) { /* sandbox */ }
     }
   };
+
+  // Uniforme inline SVG-iconen
+  const ICONS = {
+    check: '<path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    info: '<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5m0-8h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    warn: '<path d="M10.3 3.9L2.4 17.5a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v4.5m0 3h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    alarm: '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v5m0 3.5h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V7.5a4 4 0 018 0V11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    soundOn: '<path d="M11 5L6 9H3v6h3l5 4V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    soundOff: '<path d="M11 5L6 9H3v6h3l5 4V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 9l-6 6m0-6l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    reset: '<path d="M3 12a9 9 0 103-6.7L3 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    clipboard: '<rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    scale: '<path d="M12 3v18M5 7h14M6 7l-2.5 6h5L6 7zm12 0l-2.5 6h5L18 7zM8 21h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    book: '<path d="M4 5.5A2.5 2.5 0 016.5 3H20v17H6.5A2.5 2.5 0 014 17.5v-12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 17.5A2.5 2.5 0 016.5 15H20" fill="none" stroke="currentColor" stroke-width="2"/>',
+    printer: '<path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="14" width="12" height="7" fill="none" stroke="currentColor" stroke-width="2"/>',
+    wrench: '<path d="M14.7 6.3a4.5 4.5 0 00-6 6l-5.2 5.2a1.6 1.6 0 002.3 2.3l5.2-5.2a4.5 4.5 0 006-6l-2.6 2.6-2.3-2.3 2.6-2.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    arrowRight: '<path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    doc: '<path d="M6 2h9l5 5v15H6V2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    users: '<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.3-1.6 1-2.1A6 6 0 0012 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    close: '<path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+  };
+
+  function icon(name, cls) {
+    const body = ICONS[name] || ICONS.info;
+    return '<svg class="ui-ico ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + body + '</svg>';
+  }
+
+  function shuffle(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  // Vloeiende voortgangs- en meteranimatie over renders heen (zonder flits)
+  const prevWidths = {};
+  function animateProgress(root, key, targetPct) {
+    const bar = root.querySelector('.progress-fill');
+    if (!bar) return;
+    const prev = typeof prevWidths[key] === 'number' ? prevWidths[key] : targetPct;
+    prevWidths[key] = targetPct;
+    if (prev === targetPct) {
+      bar.style.width = targetPct + '%';
+      return;
+    }
+    bar.style.transition = 'none';
+    bar.style.width = prev + '%';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        bar.style.transition = '';
+        bar.style.width = targetPct + '%';
+      });
+    });
+  }
+
+  function animateSvgBar(root, selector, key, targetW) {
+    const rect = root.querySelector(selector);
+    if (!rect) return;
+    const prev = typeof prevWidths[key] === 'number' ? prevWidths[key] : targetW;
+    prevWidths[key] = targetW;
+    if (prev === targetW) {
+      rect.setAttribute('width', String(targetW));
+      return;
+    }
+    rect.style.transition = 'none';
+    rect.setAttribute('width', String(prev));
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        rect.style.transition = 'width 0.42s cubic-bezier(0.22, 1, 0.36, 1)';
+        rect.setAttribute('width', String(targetW));
+      });
+    });
+  }
 
   // Subtiel, uitschakelbaar geluid via Web Audio API
   let soundEnabled = storage.get('kd23422_sound', true);
@@ -1033,30 +1435,36 @@ body.embed-mode .app-main {
     } catch (e) { /* geen audio */ }
   }
 
+  function renderSoundLabel(btn) {
+    btn.setAttribute('aria-pressed', String(soundEnabled));
+    btn.innerHTML = icon(soundEnabled ? 'soundOn' : 'soundOff', 'ui-ico-sm') +
+      (soundEnabled ? '<span>Geluid aan</span>' : '<span>Geluid uit</span>');
+  }
+
   function bindSoundButtons() {
     document.querySelectorAll('[data-sound-toggle]').forEach((btn) => {
-      const sync = () => {
-        btn.setAttribute('aria-pressed', String(soundEnabled));
-        btn.textContent = soundEnabled ? '🔊 Geluid aan' : '🔇 Geluid uit';
-      };
-      sync();
+      renderSoundLabel(btn);
       btn.addEventListener('click', () => {
         soundEnabled = !soundEnabled;
         storage.set('kd23422_sound', soundEnabled);
-        document.querySelectorAll('[data-sound-toggle]').forEach((b) => {
-          b.setAttribute('aria-pressed', String(soundEnabled));
-          b.textContent = soundEnabled ? '🔊 Geluid aan' : '🔇 Geluid uit';
-        });
+        document.querySelectorAll('[data-sound-toggle]').forEach(renderSoundLabel);
         if (soundEnabled) playTone('ok');
       });
     });
   }
 
-  // Gedeelde fictieve personeelskaarten: Team Delta — ArenaPark Zuidoost (100% fictief)
+  function focusSection(root, selector) {
+    const el = root.querySelector(selector);
+    if (el) {
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+      el.focus({ preventScroll: true });
+    }
+  }
+
+  // Fictieve personeelskaarten Team Delta (100% fictief)
   const TEAM_DELTA = [
     {
-      id: 'TD-01',
-      name: 'Sanne de Vries',
+      id: 'TD-01', name: 'Sanne de Vries', initials: 'SV',
       role: 'Senior beveiliger (fictief)',
       bhv: true, ehbo: true, meldkamer: true, experienced: true,
       onboarding: false, restOk: true, availableStart: 14,
@@ -1064,8 +1472,7 @@ body.embed-mode .app-main {
       note: 'Ervaren aanspreekpunt en praktijkmaatje; volledig bevoegd voor meldkamer en escalaties.'
     },
     {
-      id: 'TD-02',
-      name: 'Bilal El Amrani',
+      id: 'TD-02', name: 'Bilal El Amrani', initials: 'BA',
       role: 'Beveiliger (fictief)',
       bhv: true, ehbo: true, meldkamer: true, experienced: true,
       onboarding: false, restOk: true, availableStart: 14,
@@ -1073,8 +1480,7 @@ body.embed-mode .app-main {
       note: 'Sterk in meldkameroverdracht en toegangstechniek; BHV + EHBO actueel.'
     },
     {
-      id: 'TD-03',
-      name: 'Tessa Bakker',
+      id: 'TD-03', name: 'Tessa Bakker', initials: 'TB',
       role: 'Beveiliger (fictief)',
       bhv: true, ehbo: false, meldkamer: false, experienced: true,
       onboarding: false, restOk: true, availableStart: 14,
@@ -1082,35 +1488,31 @@ body.embed-mode .app-main {
       note: 'BHV-gecertificeerd en nauwkeurig; deze week al vier drukke diensten gedraaid.'
     },
     {
-      id: 'TD-04',
-      name: 'Nadia Ouali',
+      id: 'TD-04', name: 'Nadia Ouali', initials: 'NO',
       role: 'Beveiliger flex (fictief)',
       bhv: false, ehbo: true, meldkamer: false, experienced: true,
       onboarding: false, restOk: true, availableStart: 14,
       hourlyCost: 30, contractHours: 24,
-      note: 'EHBO-gecertificeerd, sterk in bezoekersbegeleiding; wil doorgroeien naar meldkamer.'
+      note: 'EHBO-gecertificeerd, sterk in publieksbegeleiding; wil doorgroeien naar meldkamer.'
     },
     {
-      id: 'TD-05',
-      name: 'Jayden Koster',
+      id: 'TD-05', name: 'Jayden Koster', initials: 'JK',
       role: 'Junior beveiliger · onboarding week 3 (fictief)',
       bhv: false, ehbo: false, meldkamer: false, experienced: false,
       onboarding: true, restOk: true, availableStart: 14,
       hourlyCost: 26, contractHours: 24,
-      note: 'Nieuw in Team Delta (week 3). Leert het best praktisch met een ervaren maatje; geen solitaire meldkamer of zelfstandige escalatie.'
+      note: 'Nieuw in Team Delta (week 3). Leert praktisch met een maatje; geen solitaire meldkamer of zelfstandige escalatie.'
     },
     {
-      id: 'TD-06',
-      name: 'Karim Haddad',
+      id: 'TD-06', name: 'Karim Haddad', initials: 'KH',
       role: 'Beveiliger (fictief · ochtenddienst gedraaid)',
       bhv: true, ehbo: false, meldkamer: true, experienced: true,
       onboarding: false, restOk: false, availableStart: 14,
       hourlyCost: 32, contractHours: 36,
-      note: 'Werkte vandaag 06:00–14:00 (ochtenddienst). Onvoldoende rusttijd voor avonddienst 14:00–22:00 volgens huisregel.'
+      note: 'Werkte vandaag 06:00–14:00 (ochtenddienst). Onvoldoende rusttijd voor avonddienst 14:00–22:00.'
     },
     {
-      id: 'TD-07',
-      name: 'Loes Vermeer',
+      id: 'TD-07', name: 'Loes Vermeer', initials: 'LV',
       role: 'Interne oproepkracht · reserve vanaf 16:00 (fictief)',
       bhv: true, ehbo: true, meldkamer: false, experienced: true,
       onboarding: false, restOk: true, availableStart: 16,
@@ -1127,12 +1529,51 @@ body.embed-mode .app-main {
       .replace(/"/g, '&quot;');
   }
 
-  function feedbackHTML(kind, title, text, extraHtml) {
-    const icons = { ok: '✓', info: 'ℹ', warn: '⚠', alarm: '⛔', privacy: '🔒' };
+  function bindRosterDrawer() {
+    const toggleBtn = document.getElementById('roster-toggle-btn');
+    const drawer = document.getElementById('team-delta-drawer');
+    if (!toggleBtn || !drawer) return;
+    drawer.innerHTML =
+      '<div class="roster-drawer-inner">' +
+        '<div class="roster-drawer-head">' +
+          '<div><strong>' + icon('users', 'ui-ico-sm') + ' Team Delta — Fictieve personeelskaarten (100% oefendata)</strong></div>' +
+          '<button type="button" class="btn btn-secondary btn-sm" id="roster-close-btn">' + icon('close', 'ui-ico-sm') + ' Sluiten</button>' +
+        '</div>' +
+        '<div class="roster-drawer-grid">' +
+          TEAM_DELTA.map((st) =>
+            '<div class="roster-ref-card">' +
+              '<div class="staff-name">' + esc(st.name) + ' (' + st.id + ')</div>' +
+              '<div class="staff-role">' + esc(st.role) + ' · €' + st.hourlyCost + '/u</div>' +
+              '<div class="tag-row" style="margin-bottom:5px;">' +
+                (st.bhv ? '<span class="mini-tag ok">BHV</span>' : '') +
+                (st.ehbo ? '<span class="mini-tag info">EHBO</span>' : '') +
+                (st.meldkamer ? '<span class="mini-tag info">Meldkamer</span>' : '') +
+                (st.onboarding ? '<span class="mini-tag warn">Onboarding wk 3</span>' : '') +
+                (!st.restOk ? '<span class="mini-tag alarm">Ochtenddienst</span>' : '') +
+                (st.availableStart === 16 ? '<span class="mini-tag ok">Reserve 16:00</span>' : '') +
+              '</div>' +
+              '<div style="color:#475569;font-size:0.79rem;">' + esc(st.note) + '</div>' +
+            '</div>'
+          ).join('') +
+        '</div>' +
+      '</div>';
+
+    const closeBtn = document.getElementById('roster-close-btn');
+    const setOpen = (open) => {
+      drawer.hidden = !open;
+      toggleBtn.setAttribute('aria-expanded', String(open));
+    };
+    toggleBtn.addEventListener('click', () => setOpen(drawer.hidden));
+    if (closeBtn) closeBtn.addEventListener('click', () => { setOpen(false); toggleBtn.focus(); });
+  }
+
+  function feedbackHTML(kind, title, text, extraHtml, animate) {
+    const iconName = { ok: 'check', info: 'info', warn: 'warn', alarm: 'alarm', privacy: 'lock' }[kind] || 'info';
     const cls = { ok: 'fb-ok', info: 'fb-info', warn: 'fb-warn', alarm: 'fb-alarm', privacy: 'fb-privacy' }[kind] || 'fb-info';
+    const animCls = animate === 'shake' ? ' anim-shake' : (animate === 'in' ? ' anim-in' : '');
     return (
-      '<div class="feedback-box ' + cls + '" role="status" aria-live="polite">' +
-        '<span class="feedback-icon" aria-hidden="true">' + (icons[kind] || 'ℹ') + '</span>' +
+      '<div class="feedback-box ' + cls + animCls + '" role="status" aria-live="polite" data-feedback-box>' +
+        '<span class="feedback-icon" aria-hidden="true">' + icon(iconName, 'ui-ico-sm') + '</span>' +
         '<div class="feedback-body">' +
           '<p class="feedback-title">' + esc(title) + '</p>' +
           '<p class="feedback-text">' + esc(text) + '</p>' +
@@ -1142,25 +1583,52 @@ body.embed-mode .app-main {
     );
   }
 
-  function rulesStripHTML(houseRules, legalChecks) {
+  // Altijd zichtbare 1-regelige kernregels-chipstrip (voorkomt onnodige fouten door verborgen regels)
+  function coreRulesChipsHTML(chips) {
     return (
-      '<div class="rules-strip">' +
-        '<div class="rule-box">' +
-          '<h3>📋 Fictieve huisregels ArenaPark Zuidoost (oefenregels)</h3>' +
-          '<ul>' + houseRules.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
-        '</div>' +
-        '<div class="rule-box legal">' +
-          '<h3>⚖️ Wettelijke normen — altijd controleren</h3>' +
-          '<ul>' + legalChecks.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
-        '</div>' +
+      '<div class="core-chips-row" aria-label="Kernregels voor deze oefening">' +
+        chips.map((c) => '<span class="core-chip">' + esc(c) + '</span>').join('') +
       '</div>'
+    );
+  }
+
+  // Optionele neutrale Tip (scaffolding zonder antwoord te verklappen)
+  function tipBoxHTML(tipText) {
+    if (!tipText) return '';
+    return (
+      '<details class="tip-panel" data-tip-panel>' +
+        '<summary>' + icon('bulb', 'ui-ico-sm') + ' Tip nodig? Klik voor een denkrichting (zonder antwoord te verklappen)</summary>' +
+        '<div class="tip-body">' + esc(tipText) + '</div>' +
+      '</details>'
+    );
+  }
+
+  function rulesStripHTML(houseRules, legalChecks, defaultOpen) {
+    const openAttr = defaultOpen ? ' open' : '';
+    return (
+      '<details class="rules-accordion"' + openAttr + '>' +
+        '<summary>' +
+          '<span>' + icon('clipboard', 'ui-ico-sm') + ' Volledige huisregels ArenaPark (' + houseRules.length + ') &amp; ' + icon('scale', 'ui-ico-sm') + ' Wettelijke normen — altijd controleren</span>' +
+          '<span class="rules-summary-hint">Toon / verberg details</span>' +
+        '</summary>' +
+        '<div class="rules-strip">' +
+          '<div class="rule-box">' +
+            '<h3>' + icon('clipboard', 'ui-ico-sm') + ' Fictieve huisregels ArenaPark Zuidoost (oefenregels)</h3>' +
+            '<ul>' + houseRules.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
+          '</div>' +
+          '<div class="rule-box legal">' +
+            '<h3>' + icon('scale', 'ui-ico-sm') + ' Wettelijke normen — altijd controleren</h3>' +
+            '<ul>' + legalChecks.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
+          '</div>' +
+        '</div>' +
+      '</details>'
     );
   }
 
   function glossaryHTML(terms) {
     return (
       '<details class="glossary-panel">' +
-        '<summary>📖 Vaktaal & begrippen (klik of druk op Enter om te openen)</summary>' +
+        '<summary>' + icon('book', 'ui-ico-sm') + ' Vaktaal &amp; begrippen (klik of druk op Enter om te openen)</summary>' +
         '<div class="glossary-grid">' +
           terms.map(([k, v]) =>
             '<div class="glossary-item"><strong>' + esc(k) + '</strong>' + esc(v) + '</div>'
@@ -1175,10 +1643,10 @@ body.embed-mode .app-main {
     return (
       '<div class="exercise-hud" data-hud="' + esc(idPrefix) + '">' +
         '<div class="hud-meta">' +
-          '<span class="badge badge-info">Werkproces: ' + esc(wpText) + '</span>' +
+          '<span class="badge badge-info">' + esc(wpText) + '</span>' +
           '<span class="badge badge-neutral">KD 23422 · ' + esc(pdfPage) + '</span>' +
           '<span class="badge ' + (errors > 0 ? 'badge-warn' : 'badge-ok') + '" data-error-count>' +
-            (errors > 0 ? '⚠ Fouten: ' : '✓ Fouten: ') + errors +
+            icon(errors > 0 ? 'warn' : 'check', 'ui-ico-sm') + ' Fouten: ' + errors +
           '</span>' +
         '</div>' +
         '<div class="hud-progress-wrap">' +
@@ -1188,7 +1656,7 @@ body.embed-mode .app-main {
           '</div>' +
         '</div>' +
         '<div class="hud-actions">' +
-          '<button type="button" class="btn btn-secondary btn-sm" data-reset-btn>↺ Opnieuw</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-reset-btn>' + icon('reset', 'ui-ico-sm') + ' Opnieuw</button>' +
         '</div>' +
       '</div>'
     );
@@ -1208,18 +1676,28 @@ body.embed-mode .app-main {
   window.KD23422 = {
     isEmbed,
     storage,
+    icon,
+    shuffle,
+    animateProgress,
+    animateSvgBar,
     playTone,
     bindSoundButtons,
+    focusSection,
     TEAM_DELTA,
     esc,
     feedbackHTML,
+    coreRulesChipsHTML,
+    tipBoxHTML,
     rulesStripHTML,
     glossaryHTML,
     makeHudHTML,
     markExerciseDone
   };
 
-  document.addEventListener('DOMContentLoaded', bindSoundButtons);
+  document.addEventListener('DOMContentLoaded', () => {
+    bindSoundButtons();
+    bindRosterDrawer();
+  });
 })();
 </script>
   <script>
@@ -1230,28 +1708,51 @@ body.embed-mode .app-main {
   window.KD23422_EXERCISES.ex5 = function mountEx5(root) {
     const K = window.KD23422;
 
-    // Gelijk gewogen over de drie P1-werkprocessen: elk exact 30 punten (1/3 van 90 pt)
+    const W1_ADVICE = [
+      { id: 'ok', label: 'Kwantitatief én kwalitatief advies (24 u/wk + BHV/MK-bevoegd) voorleggen aan leidinggevende/HR', sub: 'Onderbouwd met Q3-evenementengroei, uitstroom van 1 parttimer en BHV-dekkingsnorm, met ruimte voor hun input.' },
+      { id: 'wrong1', label: 'Direct adviseren om twee extra fulltime krachten aan te nemen omdat het druk aanvoelt', sub: 'Ruime buffer aan uren zonder nadere uitsplitsing van urenbehoefte of benodigde diploma’s.' },
+      { id: 'wrong2', label: 'Zelf alvast een vacaturetekst online zetten zodat werving direct deze week start', sub: 'Versnelt de instroom door de voorbereiding zelfstandig zonder overleg af te handelen.' }
+    ];
+
     const W1_CRITERIA = [
-      { id: 'c1', ok: true, label: 'Geldig diploma Beveiliger 2 (of gelijkwaardig) + VOG/screening', sub: 'Objectieve functie-eis' },
-      { id: 'c2', ok: true, label: 'Beschikbaar in avond-/weekenddiensten (min. 24 uur/wk)', sub: 'Sluit aan op bezettingsanalyse' },
-      { id: 'c3', ok: true, label: 'BHV-certificaat of bereidheid dit binnen 3 maanden te behalen', sub: 'Kwalitatieve dekking meldkamer/nooduitgang' },
-      { id: 'c4', ok: false, label: 'Alleen kandidaten jonger dan 35 jaar voor energieke uitstraling', sub: 'Leeftijdsdiscriminatie / vooroordeel!' },
-      { id: 'c5', ok: false, label: 'Bij voorkeur mannelijke beveiligers voor de avonddienst', sub: 'Geslachtsdiscriminatie / vooroordeel!' },
-      { id: 'c6', ok: false, label: 'Moet binnen 5 km wonen en geen jonge kinderen hebben', sub: 'Privé-inmenging / oneigenlijk criterium!' }
+      { id: 'c1', ok: true, label: 'Geldig diploma Beveiliger 2 (of gelijkwaardig) en screening', sub: 'Functie-eis uit het profiel', reason: '' },
+      { id: 'c2', ok: true, label: 'Beschikbaar in avond- en weekenddiensten (min. 24 uur/wk)', sub: 'Inzetbaarheid volgens roosteranalyse', reason: '' },
+      { id: 'c3', ok: true, label: 'BHV-certificaat of bereidheid dit binnen 3 maanden te halen', sub: 'Kwalitatieve dekking meldkamer/nooduitgang', reason: '' },
+      { id: 'c4', ok: false, label: 'Kandidaten jonger dan 35 jaar voor een energieke uitstraling', sub: 'Voorgesteld voor teamprofiel', reason: 'leeftijdsdiscriminatie (verboden vooroordeel bij selectie)' },
+      { id: 'c5', ok: false, label: 'Bij voorkeur mannelijke beveiligers voor de avonddiensten', sub: 'Voorgesteld voor avondbezetting', reason: 'geslachtsdiscriminatie (verboden vooroordeel bij selectie)' },
+      { id: 'c6', ok: false, label: 'Woonachtig binnen 5 km en geen zorg voor jonge kinderen', sub: 'Voorgesteld voor flexibiliteit', reason: 'inmenging in privésituatie / oneigenlijk selectiecriterium' }
     ];
 
     const W2_FIELDS = [
       { id: 'f1', bad: false, label: 'Verlofaanvraag Nadia (TD-04): 12–14 juni goedgekeurd', note: 'Juist en zakelijk vastgelegd' },
-      { id: 'f2', bad: true, privacy: true, label: 'Verzuimnotitie Tessa (TD-03): “Ziek wegens burn-out en slaapmedicatie”', note: 'KRITIEKE AVG-FOUT: medische diagnose mag NOOIT in het personeelsdossier!' },
-      { id: 'f3', bad: true, privacy: true, label: 'Opmerking dossier Jayden (TD-05): “Collega hoorde gerucht over scheiding ouders”', note: 'AVG- & betrouwbaarheidsfout: onbevestigde privéroddels horen niet in een dossier.' },
-      { id: 'f4', bad: false, label: 'Ziekmelding Tessa (TD-03): ziekgemeld op 18 mei, verwachte terugkeer over 2 dagen', note: 'AVG-proof: alleen datum en verwachte inzetbaarheid' }
+      { id: 'f2', bad: true, label: 'Verzuim Tessa (TD-03): “Ziek door burn-out en slaapmedicatie”', note: 'AVG-schending: een werkgever mag nooit medische klachten of medicatie in het personeelsdossier vastleggen.' },
+      { id: 'f3', bad: true, label: 'Notitie Jayden (TD-05): “Gerucht over scheiding ouders”', note: 'AVG- en betrouwbaarheidsfout: onbevestigde privéroddels horen niet in een personeelsdossier.' },
+      { id: 'f4', bad: false, label: 'Ziekmelding Tessa (TD-03): 18 mei, terugkeer over 2 dagen', note: 'AVG-proof: alleen datum en verwachte inzetbaarheid' }
+    ];
+
+    const W2_POP = [
+      { id: 'ok', label: 'Gezamenlijk geformuleerd POP-verslag met inzage en inspraak voor Nadia', sub: 'Leerdoel, tijdpad en scholingswens vastleggen, door Nadia laten inzien en aanvullen in het AVG-beveiligde dossier.' },
+      { id: 'wrong1', label: 'POP zelfstandig invullen en afgeschermd opslaan voor alleen teamleiding en HR', sub: 'Houdt de beoordelings- en ontwikkelnotities centraal bij de leidinggevende.' },
+      { id: 'wrong2', label: 'Mondeling toezeggen dat ze volgend jaar de meldkamercursus kan volgen', sub: 'Houdt het gesprek informeel zonder extra formulier in het personeelsdossier.' }
+    ];
+
+    const W3_REV = [
+      { id: 'ok', label: 'Bilal expliciet complimenteren en scherpe, feitelijke beoordelingsinput aanleveren', sub: 'Benoem concrete resultaten (0 overdrachtsfouten, collegiale begeleiding) conform bedrijfsprocedures en AVG.' },
+      { id: 'wrong1', label: 'Alleen verbeterpunten rapporteren omdat goed functioneren de standaard is', sub: 'Houdt het beoordelingsverslag compact door alleen afwijkingen op te nemen.' },
+      { id: 'wrong2', label: 'Kort noteren: “Bilal is een fijne collega en ligt erg goed in de groep”', sub: 'Positieve indruk over de sfeer zonder koppeling aan concrete prestaties of functie-eisen.' }
+    ];
+
+    const W3_PLAN = [
+      { id: 'ok', label: 'Praktijkcoaching incidentrapportage voor Jayden + korte teamtraining de-escalatie', sub: 'Koppelt individuele leerbehoefte aan teamoverstijgend doel met oog voor werkbelasting en vitaliteit.' },
+      { id: 'wrong1', label: 'Direct een onvoldoende beoordeling voor Jayden vastleggen zonder begeleidingsvoorstel', sub: 'Stelt een harde grens zonder voorafgaande scholing of praktijkcoaching.' },
+      { id: 'wrong2', label: 'Hele team vijf extra avonden buiten dienstrooster verplicht laten trainen', sub: 'Zet maximaal in op trainingsuren bovenop de reguliere avonddiensten.' }
     ];
 
     let state = null;
 
     function initState() {
       state = {
-        module: 1, // 1 = P1-K1-W1 (33.3%), 2 = P1-K1-W2 (33.3%), 3 = P1-K1-W3 (33.3%)
+        module: 1,
         w1AdviceDone: false,
         w1Criteria: [],
         w1Done: false,
@@ -1262,12 +1763,16 @@ body.embed-mode .app-main {
         w3PlanDone: false,
         w3Done: false,
         errors: 0,
-        privacyViolationsAttempted: 0,
-        feedback: {
-          kind: 'info',
-          title: 'Deel 1 van 3 (1/3 gewicht) · P1-K1-W1: Personeelsbehoefte & objectieve selectie',
-          text: 'Bekijk het bezettingsdiagram op het SVG-HR-bord. Kies eerst het best onderbouwde advies voor je leidinggevende en selecteer daarna de 3 objectieve selectiecriteria.'
-        }
+        orders: {
+          w1Adv: K.shuffle(W1_ADVICE),
+          w1Crit: K.shuffle(W1_CRITERIA),
+          w2Fields: K.shuffle(W2_FIELDS),
+          w2Pop: K.shuffle(W2_POP),
+          w3Rev: K.shuffle(W3_REV),
+          w3Plan: K.shuffle(W3_PLAN)
+        },
+        feedback: null,
+        fbAnim: ''
       };
     }
 
@@ -1280,64 +1785,91 @@ body.embed-mode .app-main {
       let panelContent = '';
       if (m === 1) {
         panelContent =
-          '<text x="34" y="84" font-size="12.5" font-weight="800" fill="#36404D">BEZETTINGSANALYSE TEAM DELTA (P1-K1-W1 · KWANTITATIEF & KWALITATIEF)</text>' +
-          '<text x="34" y="108" font-size="11" fill="#475569">Huidige formatie: 144 u/wk · Benodigd Q3 (evenementengroei + uitstroom 1 parttimer): 168 u/wk</text>' +
-          '<rect x="34" y="120" width="320" height="22" rx="6" fill="#E2E8F0"></rect>' +
-          '<rect x="34" y="120" width="274" height="22" rx="6" fill="#0369A1"></rect>' +
-          '<text x="42" y="135" font-size="10.5" font-weight="800" fill="#FFFFFF">Huidig: 144 u/wk</text>' +
-          '<rect x="308" y="120" width="46" height="22" rx="4" fill="#DC2626"></rect>' +
-          '<text x="364" y="135" font-size="11" font-weight="800" fill="#991B1B">Tekort: 24 u/wk + 1× BHV/MK</text>' +
-          '<rect x="34" y="156" width="780" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1"></rect>' +
-          '<text x="48" y="178" font-size="11.5" font-weight="800" fill="#36404D">Status W1-wervingsdossier:</text>' +
-          '<text x="48" y="198" font-size="11" fill="' + (state.w1AdviceDone ? '#15803D' : '#5C6775') + '">' +
-            (state.w1AdviceDone ? '✓ Feitelijk advies onderbouwd (24u/wk + BHV)' : '○ Kies feitelijk onderbouwd personeelsadvies') +
-          '</text>' +
-          '<text x="430" y="198" font-size="11" fill="' + (state.w1Criteria.length === 3 ? '#15803D' : '#5C6775') + '">' +
-            'Objectieve selectiecriteria gekozen: ' + state.w1Criteria.length + ' / 3' +
-          '</text>';
+          '<text x="34" y="84" font-size="12" font-weight="800" fill="#36404D">BEZETTINGSGRAFIEK TEAM DELTA (P1-K1-W1 · 1/3 GEWICHT)</text>' +
+          '<rect x="34" y="96" width="380" height="148" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+          '<line x1="56" y1="122" x2="394" y2="122" stroke="#C2410C" stroke-width="1.6" stroke-dasharray="5 3"/>' +
+          '<text x="392" y="116" text-anchor="end" font-size="9" font-weight="800" fill="#C2410C">Benodigd Q3: 168 u/wk</text>' +
+          '<rect x="78" y="138" width="76" height="78" rx="5" fill="#0369A1"/>' +
+          '<text x="116" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">144 u</text>' +
+          '<text x="116" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Huidig</text>' +
+          '<rect x="184" y="122" width="76" height="94" rx="5" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.5"/>' +
+          '<rect x="184" y="122" width="76" height="24" rx="4" fill="#F97316"/>' +
+          '<text x="222" y="138" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">-24 u</text>' +
+          '<text x="222" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369A1">168 u</text>' +
+          '<text x="222" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Q3 doel</text>' +
+          '<rect x="284" y="140" width="112" height="76" rx="7" fill="#FFF7ED" stroke="#F97316"/>' +
+          '<text x="340" y="162" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9A3412">KWALITATIEF</text>' +
+          '<text x="340" y="180" text-anchor="middle" font-size="10.5" font-weight="800" fill="#36404D">+1× BHV/MK</text>' +
+          '<text x="340" y="198" text-anchor="middle" font-size="8.8" fill="#5C6775">Uitstroom 1 parttimer</text>' +
+          '<rect x="434" y="96" width="382" height="148" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+          '<text x="450" y="122" font-size="11.5" font-weight="800" fill="#36404D">WERVINGS- &amp; SELECTIEDOSSIER (W1)</text>' +
+          '<rect x="450" y="138" width="350" height="38" rx="6" fill="' + (state.w1AdviceDone ? '#DCFCE7' : '#F8FAFC') + '" stroke="' + (state.w1AdviceDone ? '#15803D' : '#CBD5E1') + '"/>' +
+          '<text x="462" y="161" font-size="10.5" font-weight="700" fill="' + (state.w1AdviceDone ? '#14532D' : '#475569') + '">' + (state.w1AdviceDone ? 'Stap 1A: Onderbouwd personeelsadvies akkoord' : 'Stap 1A: Kies feitelijk onderbouwd advies') + '</text>' +
+          '<rect x="450" y="188" width="350" height="38" rx="6" fill="' + (state.w1Criteria.length === 3 ? '#DCFCE7' : '#F8FAFC') + '" stroke="' + (state.w1Criteria.length === 3 ? '#15803D' : '#CBD5E1') + '"/>' +
+          '<text x="462" y="211" font-size="10.5" font-weight="700" fill="' + (state.w1Criteria.length === 3 ? '#14532D' : '#475569') + '">Stap 1B: Objectieve selectiecriteria (' + state.w1Criteria.length + ' / 3)</text>';
       } else if (m === 2) {
+        // DIRECTE SVG-MANIPULATIE: klik de 2 AVG-schendingen rechtstreeks op het dossier weg!
         const cleanCount = state.w2Removed.length;
+        const canClickRows = cleanCount < 2;
+        const rowsSvg = state.orders.w2Fields.map((f, i) => {
+          const y = 132 + i * 28;
+          const redacted = state.w2Removed.includes(f.id);
+          if (redacted) {
+            return (
+              '<g data-w2-field="' + f.id + '">' +
+                '<rect x="46" y="' + y + '" width="368" height="23" rx="5" fill="#F3E8FF" stroke="#A855F7"/>' +
+                '<rect x="54" y="' + (y + 5) + '" width="230" height="13" rx="3" fill="#4C1D95"/>' +
+                '<text x="294" y="' + (y + 15) + '" font-size="8.8" font-weight="800" fill="#6D28D9">AVG WEGGELAKT</text>' +
+              '</g>'
+            );
+          }
+          return (
+            '<g class="' + (canClickRows ? 'svg-clickable' : '') + '" ' + (canClickRows ? 'tabindex="0" role="button"' : '') + ' data-w2-field="' + f.id + '" aria-label="Dossierregel inspecteren en zo nodig verwijderen: ' + K.esc(f.label) + '">' +
+              '<rect class="slot-bg" x="46" y="' + y + '" width="368" height="23" rx="5" fill="#F8FAFC" stroke="' + (canClickRows ? '#6D28D9' : '#CBD5E1') + '" stroke-width="' + (canClickRows ? 1.5 : 1) + '"/>' +
+              '<text x="54" y="' + (y + 15) + '" font-size="8.8" font-weight="700" fill="#36404D">' + K.esc(f.label.slice(0, 56)) + '</text>' +
+              (canClickRows ? '<rect x="356" y="' + (y + 3.5) + '" width="52" height="16" rx="3" fill="#F3E8FF"/><text x="382" y="' + (y + 14.5) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#6D28D9">SCHRAP</text>' : '') +
+            '</g>'
+          );
+        }).join('');
+
         panelContent =
-          '<text x="34" y="84" font-size="12.5" font-weight="800" fill="#36404D">AVG-DOSSIERCONTROLE & POP-MAP (P1-K1-W2 · FICTIEVE PERSONEELSKAARTEN)</text>' +
-          '<rect x="34" y="98" width="380" height="114" rx="8" fill="#FFFFFF" stroke="' + (cleanCount === 2 ? '#15803D' : '#6D28D9') + '" stroke-width="2"></rect>' +
-          '<text x="48" y="120" font-size="11.5" font-weight="800" fill="#36404D">🔒 AVG-status personeelsadministratie</text>' +
-          '<text x="48" y="142" font-size="11" fill="' + (cleanCount === 2 ? '#15803D' : '#6D28D9') + '">' +
-            (cleanCount === 2 ? '✓ Alle privacyschendingen (2/2) verwijderd' : '⚠ ' + (2 - cleanCount) + ' onjuiste/AVG-gevoelige velden nog aanwezig') +
-          '</text>' +
-          '<text x="48" y="164" font-size="10.5" fill="#475569">Regel: geen medische diagnose, geen privéroddels.</text>' +
-          '<text x="48" y="182" font-size="10.5" fill="#475569">Wel: datum ziekmelding, verlof, feitelijke prestaties.</text>' +
-          '<rect x="434" y="98" width="380" height="114" rx="8" fill="#FFFFFF" stroke="' + (state.w2PopDone ? '#15803D' : '#0369A1') + '" stroke-width="2"></rect>' +
-          '<text x="448" y="120" font-size="11.5" font-weight="800" fill="#36404D">📋 POP Nadia Ouali (TD-04)</text>' +
-          '<text x="448" y="142" font-size="11" fill="#475569">Wens: doorgroeien naar Meldkamer-bevoegd.</text>' +
-          '<text x="448" y="164" font-size="11" font-weight="700" fill="' + (state.w2PopDone ? '#15803D' : '#B45309') + '">' +
-            (state.w2PopDone ? '✓ Vastgelegd mét inzage & inspraak Nadia' : '○ POP-vastlegging nog niet afgerond') +
-          '</text>';
+          '<text x="34" y="84" font-size="12" font-weight="800" fill="#36404D">PERSONEELSDOSSIER &amp; POP-MAP (P1-K1-W2 · 1/3 GEWICHT)</text>' +
+          '<path d="M34 98 h122 l12 12 h258 v138 h-392 z" fill="#FFFFFF" stroke="' + (cleanCount === 2 ? '#15803D' : '#6D28D9') + '" stroke-width="2"/>' +
+          '<text x="46" y="109" font-size="9" font-weight="800" fill="' + (cleanCount === 2 ? '#15803D' : '#6D28D9') + '">DOSSIERMAP</text>' +
+          '<text x="48" y="125" font-size="9.2" font-weight="800" fill="' + (cleanCount === 2 ? '#15803D' : '#6D28D9') + '">' + (cleanCount === 2 ? 'AVG-controle akkoord (2/2 weggelakt)' : 'Klik de 2 AVG-schendende regels direct op deze map weg (' + cleanCount + '/2)') + '</text>' +
+          rowsSvg +
+          '<path d="M444 98 h122 l12 12 h238 v138 h-372 z" fill="#FFFFFF" stroke="' + (state.w2PopDone ? '#15803D' : '#0369A1') + '" stroke-width="2"/>' +
+          '<text x="456" y="109" font-size="9" font-weight="800" fill="#0369A1">POP-MAP · TD-04</text>' +
+          '<text x="458" y="140" font-size="11" font-weight="800" fill="#36404D">Nadia Ouali — Ontwikkelwens: Meldkamer-bevoegd</text>' +
+          '<text x="458" y="162" font-size="9.8" fill="#475569">Vereist: gezamenlijke afspraak + inzage &amp; inspraak.</text>' +
+          '<rect x="458" y="182" width="338" height="34" rx="6" fill="' + (state.w2PopDone ? '#DCFCE7' : '#F8FAFC') + '" stroke="' + (state.w2PopDone ? '#15803D' : '#CBD5E1') + '"/>' +
+          '<text x="470" y="203" font-size="10.2" font-weight="800" fill="' + (state.w2PopDone ? '#15803D' : '#5C6775') + '">' + (state.w2PopDone ? 'POP vastgelegd met inzage & inspraak Nadia' : 'Stap 2B: POP-vastlegging na AVG-controle') + '</text>';
       } else {
         panelContent =
-          '<text x="34" y="84" font-size="12.5" font-weight="800" fill="#36404D">BEOORDELINGS- & ONTWIKKELMATRIX (P1-K1-W3 · TEAM DELTA)</text>' +
-          '<rect x="34" y="98" width="380" height="114" rx="8" fill="#FFFFFF" stroke="' + (state.w3ReviewDone ? '#15803D' : '#0369A1') + '" stroke-width="2"></rect>' +
-          '<text x="48" y="120" font-size="11.5" font-weight="800" fill="#36404D">⭐ Bilal El Amrani (TD-02) · Prestatie-input</text>' +
-          '<text x="48" y="142" font-size="10.8" fill="#475569">Observatie: 0 overdrachtsfouten, coacht nieuwkomers proactief.</text>' +
-          '<text x="48" y="166" font-size="11" font-weight="700" fill="' + (state.w3ReviewDone ? '#15803D' : '#B45309') + '">' +
-            (state.w3ReviewDone ? '✓ Gecomplimenteerd & feitelijk gerapporteerd' : '○ Kies juiste beoordelingsinput') +
-          '</text>' +
-          '<rect x="434" y="98" width="380" height="114" rx="8" fill="#FFFFFF" stroke="' + (state.w3PlanDone ? '#15803D' : '#0369A1') + '" stroke-width="2"></rect>' +
-          '<text x="448" y="120" font-size="11.5" font-weight="800" fill="#36404D">🎓 Ontwikkelvoorstel Jayden (TD-05) & Team</text>' +
-          '<text x="448" y="142" font-size="10.8" fill="#475569">Observatie: incidentrapportage & de-escalatie vragen versterking.</text>' +
-          '<text x="448" y="166" font-size="11" font-weight="700" fill="' + (state.w3PlanDone ? '#15803D' : '#B45309') + '">' +
-            (state.w3PlanDone ? '✓ Opleidings-/begeleidingsvoorstel opgesteld' : '○ Stel passend ontwikkelvoorstel op') +
-          '</text>';
+          '<text x="34" y="84" font-size="12" font-weight="800" fill="#36404D">BEOORDELINGS- &amp; ONTWIKKELMATRIX (P1-K1-W3 · 1/3 GEWICHT)</text>' +
+          '<rect x="34" y="96" width="382" height="148" rx="9" fill="#FFFFFF" stroke="' + (state.w3ReviewDone ? '#15803D' : '#0369A1') + '" stroke-width="2"/>' +
+          '<circle cx="62" cy="128" r="16" fill="' + (state.w3ReviewDone ? '#DCFCE7' : '#E0F2FE') + '"/>' +
+          '<polygon points="62,118 65,125 72,125 66,130 68,137 62,132 56,137 58,130 52,125 59,125" fill="' + (state.w3ReviewDone ? '#15803D' : '#0369A1') + '"/>' +
+          '<text x="88" y="124" font-size="11.5" font-weight="800" fill="#36404D">Bilal El Amrani (TD-02)</text>' +
+          '<text x="88" y="140" font-size="9.8" fill="#475569">0 overdrachtsfouten · coacht nieuwkomers proactief</text>' +
+          '<rect x="48" y="168" width="352" height="48" rx="6" fill="' + (state.w3ReviewDone ? '#DCFCE7' : '#F8FAFC') + '" stroke="' + (state.w3ReviewDone ? '#15803D' : '#CBD5E1') + '"/>' +
+          '<text x="60" y="196" font-size="10.4" font-weight="700" fill="' + (state.w3ReviewDone ? '#15803D' : '#5C6775') + '">' + (state.w3ReviewDone ? 'Gecomplimenteerd & feitelijk gerapporteerd' : 'Stap 3A: Kies feitelijke beoordelingsinput') + '</text>' +
+          '<rect x="434" y="96" width="382" height="148" rx="9" fill="#FFFFFF" stroke="' + (state.w3PlanDone ? '#15803D' : '#0369A1') + '" stroke-width="2"/>' +
+          '<path d="M454 142 L468 128 L478 136 L494 116" fill="none" stroke="' + (state.w3PlanDone ? '#15803D' : '#0369A1') + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<text x="506" y="124" font-size="11.5" font-weight="800" fill="#36404D">Jayden (TD-05) &amp; Team Delta</text>' +
+          '<text x="506" y="140" font-size="9.8" fill="#475569">Incidentrapportage (indiv.) + de-escalatie (team)</text>' +
+          '<rect x="448" y="168" width="352" height="48" rx="6" fill="' + (state.w3PlanDone ? '#DCFCE7' : '#F8FAFC') + '" stroke="' + (state.w3PlanDone ? '#15803D' : '#CBD5E1') + '"/>' +
+          '<text x="460" y="196" font-size="10.4" font-weight="700" fill="' + (state.w3PlanDone ? '#15803D' : '#5C6775') + '">' + (state.w3PlanDone ? 'Maatwerk-opleidingsvoorstel opgesteld' : 'Stap 3B: Kies passend ontwikkelvoorstel') + '</text>';
       }
 
       return (
-        '<svg viewBox="0 0 850 245" role="img" aria-label="HR- en ontwikkelbureau Team Delta met gelijke P1-weging">' +
-          '<rect x="0" y="0" width="850" height="245" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"></rect>' +
+        '<svg viewBox="0 0 850 264" role="img" aria-label="HR- en ontwikkelbureau Team Delta met gelijke P1-weging">' +
+          '<rect x="0" y="0" width="850" height="264" rx="12" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.5"></rect>' +
           '<rect x="14" y="12" width="822" height="34" rx="8" fill="#36404D"></rect>' +
-          '<text x="28" y="34" font-size="13.5" font-weight="800" fill="#FFFFFF">HR- & ONTWIKKELBUREAU · P1-K1 PERSONEELSBELEID (GELIJKE WEGING: 1/3 · 1/3 · 1/3)</text>' +
-          // Drie gelijke balkjes voor W1, W2, W3
-          '<rect x="24" y="52" width="260" height="10" rx="5" fill="' + w1Bar + '"></rect>' +
-          '<rect x="295" y="52" width="260" height="10" rx="5" fill="' + w2Bar + '"></rect>' +
-          '<rect x="566" y="52" width="260" height="10" rx="5" fill="' + w3Bar + '"></rect>' +
+          '<text x="28" y="34" font-size="13.2" font-weight="800" fill="#FFFFFF">HR- &amp; ONTWIKKELBUREAU · P1-K1 PERSONEELSBELEID (GELIJKE WEGING: 1/3 · 1/3 · 1/3)</text>' +
+          '<rect x="24" y="54" width="260" height="9" rx="4.5" fill="' + w1Bar + '"></rect>' +
+          '<rect x="295" y="54" width="260" height="9" rx="4.5" fill="' + w2Bar + '"></rect>' +
+          '<rect x="566" y="54" width="260" height="9" rx="4.5" fill="' + w3Bar + '"></rect>' +
           panelContent +
         '</svg>'
       );
@@ -1346,38 +1878,55 @@ body.embed-mode .app-main {
     function render() {
       const doneModules = (state.w1Done ? 1 : 0) + (state.w2Done ? 1 : 0) + (state.w3Done ? 1 : 0);
       const pct = Math.round((doneModules / 3) * 100);
-      const allDone = doneModules === 3;
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+      let nowDo = 'Alle drie P1-werkprocessen (W1, W2 en W3) zijn gelijk en volledig behaald.';
+      let tipText = '';
+      if (state.module === 1 && !state.w1Done) {
+        nowDo = !state.w1AdviceDone
+          ? 'P1-K1-W1 (1/3): Bekijk de bezettingsgrafiek en kies het best onderbouwde personeelsadvies.'
+          : 'P1-K1-W1 (1/3): Selecteer de 3 objectieve, functie-relevante selectiecriteria.';
+        tipText = !state.w1AdviceDone
+          ? 'Een sterk personeelsadvies benoemt zowel uren (kwantitatief) als diploma’s/bevoegdheden (kwalitatief) en wordt eerst besproken met leidinggevende/HR.'
+          : 'Toets elk criterium aan de functie-eisen: leeftijd, geslacht en thuissituatie horen nooit in een selectieprofiel (Awgb).';
+      } else if (state.module === 2 && !state.w2Done) {
+        nowDo = state.w2Removed.length < 2
+          ? 'P1-K1-W2 (1/3): Klik rechtstreeks op de SVG-dossiermap de 2 onjuiste of AVG-schendende regels weg.'
+          : 'P1-K1-W2 (1/3): Kies hoe je Nadia’s POP-afspraken (doorgroei Meldkamer) zorgvuldig vastlegt.';
+        tipText = state.w2Removed.length < 2
+          ? 'Zakelijke verlof- en ziekmeldingsdata zijn toegestaan; medische diagnoses/medicatie en onbevestigde privéroddels zijn verboden (AVG).'
+          : 'Volgens P1-K1-W2 krijgt de medewerker altijd inzicht en inspraak in het eigen POP-verslag.';
+      } else if (state.module === 3 && !state.w3Done) {
+        nowDo = !state.w3ReviewDone
+          ? 'P1-K1-W3 (1/3): Kies de juiste beoordelingsinput voor Bilal El Amrani (TD-02).'
+          : 'P1-K1-W3 (1/3): Kies een passend begeleidings- en opleidingsvoorstel voor Jayden en Team Delta.';
+        tipText = !state.w3ReviewDone
+          ? 'Goed functioneren verdient een expliciet compliment én feitelijke onderbouwing uit observaties.'
+          : 'Combineer het individuele ontwikkelpunt van Jayden met het teamdoel, zonder de vitaliteit van het team te overbelasten.';
+      }
 
       let moduleUI = '';
       if (state.module === 1 && !state.w1Done) {
         if (!state.w1AdviceDone) {
           moduleUI = (
-            '<h3>P1-K1-W1 (Stap 1A · 1/3 gewicht): Kies het onderbouwde personeelsadvies</h3>' +
             '<div class="choice-grid">' +
-              '<button type="button" class="choice-card" data-w1-adv="ok">' +
-                '<span class="card-head">✓ Kwantitatief + kwalitatief advies (24u/wk + BHV/MK)</span>' +
-                '<span class="card-sub">Onderbouw met de geplande evenementengroei, uitstroom van 1 parttimer en BHV-dekkingsnorm; vraag mening van leidinggevende/HR over vervolgacties.</span>' +
-              '</button>' +
-              '<button type="button" class="choice-card" data-w1-adv="wrong1">' +
-                '<span class="card-head">Gevoelsmatig advies: “Het voelt druk, neem maar 2 fulltime krachten aan”</span>' +
-                '<span class="card-sub">Zonder cijfermatige onderbouwing of analyse van kwalitatieve eisen.</span>' +
-              '</button>' +
-              '<button type="button" class="choice-card" data-w1-adv="wrong2">' +
-                '<span class="card-head">Zelf alvast een vacaturetekst publiceren zonder overleg met leidinggevende</span>' +
-                '<span class="card-sub">Bespaart tijd; leidinggevende ziet het later wel.</span>' +
-              '</button>' +
+              state.orders.w1Adv.map((opt, i) =>
+                '<button type="button" class="choice-card" data-w1-adv="' + opt.id + '">' +
+                  '<span class="card-head"><span class="choice-letter">' + letters[i] + '</span><span>' + K.esc(opt.label) + '</span></span>' +
+                  '<span class="card-sub">' + K.esc(opt.sub) + '</span>' +
+                '</button>'
+              ).join('') +
             '</div>'
           );
         } else {
           moduleUI = (
-            '<h3>P1-K1-W1 (Stap 1B · 1/3 gewicht): Selecteer de 3 objectieve selectiecriteria (vermijd vooroordelen!)</h3>' +
             '<div class="choice-grid">' +
-              W1_CRITERIA.map((cr) => {
+              state.orders.w1Crit.map((cr, i) => {
                 const picked = state.w1Criteria.includes(cr.id);
                 return (
                   '<button type="button" class="choice-card ' + (picked ? 'correct' : '') + '" data-w1-crit="' + cr.id + '" ' + (picked ? 'disabled' : '') + '>' +
-                    '<span class="card-head">' + (picked ? '✓ Geselecteerd' : 'Selecteer criterium') + '</span>' +
-                    '<span class="card-sub">' + K.esc(cr.label) + '</span>' +
+                    '<span class="card-head"><span class="choice-letter">' + (picked ? 'OK' : letters[i]) + '</span><span>' + K.esc(cr.label) + '</span></span>' +
+                    '<span class="card-sub">' + K.esc(picked ? 'Geselecteerd als objectieve functie-eis' : cr.sub) + '</span>' +
                   '</button>'
                 );
               }).join('') +
@@ -1385,93 +1934,45 @@ body.embed-mode .app-main {
           );
         }
       } else if (state.module === 2 && !state.w2Done) {
-        if (state.w2Removed.length < 2) {
+        // Stap 2A gebeurt DIRECT op de SVG-dossiermap (geen dubbele kaarten eronder!)
+        if (state.w2Removed.length >= 2) {
           moduleUI = (
-            '<h3>P1-K1-W2 (Stap 2A · 1/3 gewicht): Schoon het personeelsdossier op (klik de 2 AVG-schendende/onjuiste velden weg)</h3>' +
             '<div class="choice-grid">' +
-              W2_FIELDS.map((f) => {
-                const removed = state.w2Removed.includes(f.id);
-                return (
-                  '<button type="button" class="choice-card ' + (removed ? 'privacy-flag' : '') + '" data-w2-field="' + f.id + '" ' + (removed ? 'disabled' : '') + '>' +
-                    '<span class="card-head">' + (removed ? '🔒 Verwijderd (AVG-herstel)' : '📄 Inspecteer & verwijder indien onjuist') + '</span>' +
-                    '<span class="card-sub">' + K.esc(f.label) + '</span>' +
-                  '</button>'
-                );
-              }).join('') +
-            '</div>'
-          );
-        } else {
-          moduleUI = (
-            '<h3>P1-K1-W2 (Stap 2B · 1/3 gewicht): Leg het POP-gesprek met Nadia Ouali (TD-04) zorgvuldig vast</h3>' +
-            '<p>Nadia wil doorgroeien naar Meldkamer-bevoegd. Hoe leg je de POP-afspraken vast in haar persoonlijk dossier?</p>' +
-            '<div class="choice-grid">' +
-              '<button type="button" class="choice-card" data-w2-pop="ok">' +
-                '<span class="card-head">✓ Gezamenlijk geformuleerd POP-verslag met inzage en inspraak voor Nadia</span>' +
-                '<span class="card-sub">Concreet leerdoel, tijdpad en scholingswens vastleggen, door Nadia laten inzien en aanvullen, AVG-veilig opgeslagen.</span>' +
-              '</button>' +
-              '<button type="button" class="choice-card" data-w2-pop="wrong1">' +
-                '<span class="card-head">POP eenzijdig invullen en afgeschermd opslaan zonder inzage</span>' +
-                '<span class="card-sub">Zo houd je als teamleider volledige regie over het dossier.</span>' +
-              '</button>' +
-              '<button type="button" class="choice-card" data-w2-pop="wrong2">' +
-                '<span class="card-head">Geen POP vastleggen, maar mondeling beloven dat ze volgend jaar wel mag</span>' +
-                '<span class="card-sub">Scheelt administratie.</span>' +
-              '</button>' +
+              state.orders.w2Pop.map((opt, i) =>
+                '<button type="button" class="choice-card" data-w2-pop="' + opt.id + '">' +
+                  '<span class="card-head"><span class="choice-letter">' + letters[i] + '</span><span>' + K.esc(opt.label) + '</span></span>' +
+                  '<span class="card-sub">' + K.esc(opt.sub) + '</span>' +
+                '</button>'
+              ).join('') +
             '</div>'
           );
         }
       } else if (state.module === 3 && !state.w3Done) {
-        if (!state.w3ReviewDone) {
-          moduleUI = (
-            '<h3>P1-K1-W3 (Stap 3A · 1/3 gewicht): Input leveren voor beoordeling van Bilal El Amrani (TD-02)</h3>' +
-            '<p>Uit jouw observaties en het dossier blijkt dat Bilal al maanden foutloos overdraagt in de meldkamer en proactief nieuwkomers helpt. Welke input geef je?</p>' +
-            '<div class="choice-grid">' +
-              '<button type="button" class="choice-card" data-w3-rev="ok">' +
-                '<span class="card-head">✓ Complimenteer Bilal expliciet en lever scherpe, feitelijke beoordelingsinput aan</span>' +
-                '<span class="card-sub">Benoem concrete prestaties (0 overdrachtsfouten, collegiale begeleiding) conform bedrijfsprocedures en AVG.</span>' +
-              '</button>' +
-              '<button type="button" class="choice-card" data-w3-rev="wrong1">' +
-                '<span class="card-head">Alleen verbeterpunten noteren; goed werk is immers normaal</span>' +
-                '<span class="card-sub">Geen compliment opnemen in gesprek of rapportage.</span>' +
-              '</button>' +
-              '<button type="button" class="choice-card" data-w3-rev="wrong2">' +
-                '<span class="card-head">Schrijven: “Bilal is een topgozer en ligt goed in de groep”</span>' +
-                '<span class="card-sub">Persoonlijke indruk zonder concrete prestaties of functie-eisen.</span>' +
-              '</button>' +
-            '</div>'
-          );
-        } else {
-          moduleUI = (
-            '<h3>P1-K1-W3 (Stap 3B · 1/3 gewicht): Stel een passend begeleidings-/opleidingsvoorstel op</h3>' +
-            '<p>Uit de observaties blijkt dat Jayden (TD-05) moeite heeft met objectieve incidentrapportage en dat het hele team baat heeft bij een opfris de-escalatie voor het festivalseizoen. Wat stel je voor?</p>' +
-            '<div class="choice-grid">' +
-              '<button type="button" class="choice-card" data-w3-plan="ok">' +
-                '<span class="card-head">✓ Gericht maatwerk: praktijkcoaching incidentrapportage voor Jayden + korte teamtraining de-escalatie</span>' +
-                '<span class="card-sub">Sluit aan op dossier/POP, houdt rekening met vitaliteit en pakt zowel individueel als teamoverstijgend ontwikkeldoel aan.</span>' +
-              '</button>' +
-              '<button type="button" class="choice-card" data-w3-plan="wrong1">' +
-                '<span class="card-head">Direct een negatieve beoordeling voor Jayden zonder begeleidingsvoorstel</span>' +
-                '<span class="card-sub">Geen opleiding of coaching aanbieden.</span>' +
-              '</button>' +
-              '<button type="button" class="choice-card" data-w3-plan="wrong2">' +
-                '<span class="card-head">Hele team verplicht 5 avonden extra laten trainen bovenop hun diensten</span>' +
-                '<span class="card-sub">Geen rekening houden met duurzame inzetbaarheid en vitaliteit.</span>' +
-              '</button>' +
-            '</div>'
-          );
-        }
+        const list = !state.w3ReviewDone ? state.orders.w3Rev : state.orders.w3Plan;
+        const attr = !state.w3ReviewDone ? 'data-w3-rev' : 'data-w3-plan';
+        moduleUI = (
+          '<div class="choice-grid">' +
+            list.map((opt, i) =>
+              '<button type="button" class="choice-card" ' + attr + '="' + opt.id + '">' +
+                '<span class="card-head"><span class="choice-letter">' + letters[i] + '</span><span>' + K.esc(opt.label) + '</span></span>' +
+                '<span class="card-sub">' + K.esc(opt.sub) + '</span>' +
+              '</button>'
+            ).join('') +
+          '</div>'
+        );
       }
 
       root.innerHTML =
-        K.makeHudHTML('ex5', 'P1-K1-W1, W2 & W3 · Personeelsbeleid (gelijk gewogen)', 'PDF p. 13–14', doneModules + ' van 3 P1-werkprocessen voltooid', pct, state.errors) +
+        K.makeHudHTML('ex5', 'P1-K1-W1, W2 & W3 · Personeel (1/3 elk)', 'PDF p. 13–14', doneModules + ' van 3 P1-delen', pct, state.errors) +
         '<section class="surface-card">' +
-          '<h2 style="margin-top:0">Oefening 5 · Personeel ondersteunen (3× P1 gelijk gewogen)</h2>' +
-          '<p>In profieldeel <strong>P1-K1</strong> ondersteun je het personeelsbeleid voor <strong>Team Delta</strong>. De drie P1-werkprocessen wegen hier <strong>exact gelijk (elk 1/3)</strong>: werving & selectie (W1), personeelsadministratie & POP (W2) en beoordelen & ontwikkelen (W3).</p>' +
+          '<div class="ex-heading-row"><h2>Oefening 5 · Personeel ondersteunen (3× P1 gelijk gewogen)</h2></div>' +
+          '<p class="ex-lead"><strong>Nu doen:</strong> ' + K.esc(nowDo) + '</p>' +
           '<div class="p1-weight-bar" aria-label="Gelijke weging van de drie P1-werkprocessen">' +
-            '<div class="p1-pill ' + (state.w1Done ? 'done' : (state.module === 1 ? 'active' : '')) + '"><strong>P1-K1-W1 · 1/3 (33,3%)</strong>Werving & selectie ' + (state.w1Done ? '✓' : '') + '</div>' +
-            '<div class="p1-pill ' + (state.w2Done ? 'done' : (state.module === 2 ? 'active' : '')) + '"><strong>P1-K1-W2 · 1/3 (33,3%)</strong>Administratie & POP ' + (state.w2Done ? '✓' : '') + '</div>' +
-            '<div class="p1-pill ' + (state.w3Done ? 'done' : (state.module === 3 ? 'active' : '')) + '"><strong>P1-K1-W3 · 1/3 (33,3%)</strong>Beoordelen & ontwikkelen ' + (state.w3Done ? '✓' : '') + '</div>' +
+            '<div class="p1-pill ' + (state.w1Done ? 'done' : (state.module === 1 ? 'active' : '')) + '"><strong>P1-K1-W1 · 1/3 (33,3%)</strong>Werving &amp; selectie ' + (state.w1Done ? K.icon('check', 'ui-ico-sm') : '') + '</div>' +
+            '<div class="p1-pill ' + (state.w2Done ? 'done' : (state.module === 2 ? 'active' : '')) + '"><strong>P1-K1-W2 · 1/3 (33,3%)</strong>Administratie &amp; POP ' + (state.w2Done ? K.icon('check', 'ui-ico-sm') : '') + '</div>' +
+            '<div class="p1-pill ' + (state.w3Done ? 'done' : (state.module === 3 ? 'active' : '')) + '"><strong>P1-K1-W3 · 1/3 (33,3%)</strong>Beoordelen &amp; ontwikkelen ' + (state.w3Done ? K.icon('check', 'ui-ico-sm') : '') + '</div>' +
           '</div>' +
+          K.coreRulesChipsHTML(['Objectieve functie-eisen (Awgb)', 'Geen medische diagnose (AVG)', 'POP altijd met inspraak', 'Complimenteren + maatwerk']) +
           K.rulesStripHTML(
             [
               'Selectiecriteria zijn altijd objectief, functie-relevant en vrij van vooroordelen.',
@@ -1480,21 +1981,23 @@ body.embed-mode .app-main {
               'Beoordelingen bevatten zowel terechte complimenten als concrete, haalbare ontwikkelvoorstellen.'
             ],
             [
-              'Controleer de actuele AVG (Algemene Verordening Gegevensbescherming) en richtlijnen Autoriteit Persoonsgegevens voor ziekmelding & verzuim.',
+              'Controleer de actuele AVG en richtlijnen Autoriteit Persoonsgegevens voor ziekmelding & verzuim.',
               'Controleer de Algemene wet gelijke behandeling (Awgb) bij werving- en selectiecriteria.'
             ]
           ) +
           '<div class="svg-stage">' + renderSVG() + '</div>' +
-          (state.feedback ? K.feedbackHTML(state.feedback.kind, state.feedback.title, state.feedback.text) : '') +
+          (state.feedback ? K.feedbackHTML(state.feedback.kind, state.feedback.title, state.feedback.text, '', state.fbAnim) : '') +
           moduleUI +
+          (tipText ? K.tipBoxHTML(tipText) : '') +
           K.glossaryHTML([
             ['Kwantitatieve vs. kwalitatieve personeelsbehoefte', 'Hoeveel uur/mensen nodig zijn (kwantitatief) en welke diploma’s/bevoegdheden nodig zijn (kwalitatief).'],
-            ['AVG (privacywetgeving)', 'Wettelijke regels voor zorgvuldig omgaan met persoonsgegevens; een werkgever mag bijv. geen medische oorzaak van ziekte registreren.'],
+            ['AVG (privacywetgeving)', 'Wettelijke regels voor persoonsgegevens; een werkgever mag bijv. geen medische oorzaak van ziekte registreren.'],
             ['POP (Persoonlijk Ontwikkelingsplan)', 'Schriftelijke afspraken tussen medewerker en organisatie over loopbaanwensen, leerdoelen en scholing.'],
-            ['Objectieve selectiecriteria', 'Meetbare functie-eisen zonder onbewuste vooroordelen over leeftijd, geslacht of achtergrond.']
+            ['Objectieve selectiecriteria', 'Meetbare functie-eisen zonder vooroordelen over leeftijd, geslacht of privésituatie.']
           ]) +
         '</section>';
 
+      K.animateProgress(root, 'ex5_prog', pct);
       bindEvents();
     }
 
@@ -1504,21 +2007,19 @@ body.embed-mode .app-main {
 
       root.querySelectorAll('[data-w1-adv]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const v = btn.getAttribute('data-w1-adv');
-          if (v === 'ok') {
+          if (btn.getAttribute('data-w1-adv') === 'ok') {
             state.w1AdviceDone = true;
-            state.feedback = { kind: 'ok', title: '✓ Personeelsadvies sterk onderbouwd!', text: 'Selecteer nu 3 objectieve selectiecriteria en wijs de 3 vooroordelen af.' };
+            state.feedback = { kind: 'ok', title: 'Personeelsadvies sterk onderbouwd!', text: 'Selecteer nu de 3 objectieve, functie-relevante selectiecriteria.' };
+            state.fbAnim = 'in';
             K.playTone('ok');
           } else {
             state.errors += 1;
-            state.feedback = {
-              kind: 'alarm',
-              title: 'Onvoldoende onderbouwing of buiten bevoegdheid',
-              text: 'In P1-K1-W1 onderbouw je het advies met concrete feiten (uren + kwalificaties) en leg je dit ter bespreking voor aan je leidinggevende/HR. Herstel door het feitelijk onderbouwde advies te kiezen.'
-            };
+            state.feedback = { kind: 'alarm', title: 'Onvoldoende onderbouwing of buiten bevoegdheid', text: 'In P1-K1-W1 onderbouw je het advies met concrete feiten (uren + kwalificaties) en bespreek je dit eerst met leidinggevende/HR.' };
+            state.fbAnim = 'shake';
             K.playTone('err');
           }
           render();
+          K.focusSection(root, '[data-feedback-box]');
         });
       });
 
@@ -1527,65 +2028,56 @@ body.embed-mode .app-main {
           const cr = W1_CRITERIA.find((x) => x.id === btn.getAttribute('data-w1-crit'));
           if (!cr.ok) {
             state.errors += 1;
-            state.privacyViolationsAttempted += 1;
-            state.feedback = {
-              kind: 'privacy',
-              title: '🔒 Integriteits- & discriminatiefout in selectiecriterium!',
-              text: '“' + cr.label + '” bevat een onbewust of direct vooroordeel (' + cr.sub + ') en leidt tot benadeling en juridische risico’s. Kies uitsluitend functie-relevante, objectieve eisen.'
-            };
+            state.feedback = { kind: 'privacy', title: 'Integriteits- & vooroordelenfout in selectiecriterium!', text: '“' + cr.label + '” is ' + cr.reason + '. Kies uitsluitend functie-relevante eisen.' };
+            state.fbAnim = 'shake';
             K.playTone('err');
             render();
+            K.focusSection(root, '[data-feedback-box]');
             return;
           }
           if (!state.w1Criteria.includes(cr.id)) state.w1Criteria.push(cr.id);
           if (state.w1Criteria.length === 3) {
             state.w1Done = true;
             state.module = 2;
-            state.feedback = {
-              kind: 'ok',
-              title: '✓ P1-K1-W1 (1/3) behaald! Door naar P1-K1-W2 (Personeelsadministratie & POP)',
-              text: 'Inspecteer de fictieve dossiervelden hieronder en verwijder de 2 AVG-schendende/onjuiste notities.'
-            };
-            K.playTone('ok');
+            state.feedback = { kind: 'ok', title: 'P1-K1-W1 (1/3) behaald! Door naar P1-K1-W2 (Personeelsadministratie & POP)', text: 'Klik nu rechtstreeks op de SVG-dossiermap de 2 AVG-schendende regels weg.' };
           } else {
-            state.feedback = { kind: 'ok', title: '✓ Objectief criterium toegevoegd (' + state.w1Criteria.length + '/3)', text: 'Kies nog ' + (3 - state.w1Criteria.length) + ' objectieve functie-eis(en).' };
-            K.playTone('ok');
+            state.feedback = { kind: 'ok', title: 'Objectief criterium toegevoegd (' + state.w1Criteria.length + '/3)', text: 'Kies nog ' + (3 - state.w1Criteria.length) + ' functie-relevante eis(en).' };
           }
+          state.fbAnim = 'in';
+          K.playTone('ok');
           render();
+          K.focusSection(root, '[data-feedback-box]');
         });
       });
 
-      root.querySelectorAll('[data-w2-field]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const f = W2_FIELDS.find((x) => x.id === btn.getAttribute('data-w2-field'));
+      root.querySelectorAll('[data-w2-field]').forEach((el) => {
+        const handleField = () => {
+          if (state.module !== 2 || state.w2Removed.length >= 2) return;
+          const fid = el.getAttribute('data-w2-field');
+          if (state.w2Removed.includes(fid)) return;
+          const f = W2_FIELDS.find((x) => x.id === fid);
           if (!f.bad) {
             state.errors += 1;
-            state.feedback = {
-              kind: 'warn',
-              title: 'Dit dossierveld is juist en AVG-proof — laat dit staan',
-              text: f.note + '. Klik juist de twee velden met medische diagnose of privéroddel weg.'
-            };
+            state.feedback = { kind: 'warn', title: 'Dit dossierveld is juist en AVG-proof — laat dit staan', text: f.note + '. Schrap juist de twee velden met medische diagnose of privéroddel.' };
+            state.fbAnim = 'shake';
             K.playTone('err');
             render();
+            K.focusSection(root, '[data-feedback-box]');
             return;
           }
-          if (!state.w2Removed.includes(f.id)) state.w2Removed.push(f.id);
+          state.w2Removed.push(f.id);
           K.playTone('ok');
           if (state.w2Removed.length === 2) {
-            state.feedback = {
-              kind: 'ok',
-              title: '✓ Beide AVG-schendingen verwijderd!',
-              text: 'Het personeelsdossier is nu AVG-proof. Rond P1-K1-W2 af door het POP-verslag voor Nadia goed vast te leggen.'
-            };
+            state.feedback = { kind: 'ok', title: 'Beide AVG-schendingen rechtstreeks weggelakt uit het dossier!', text: 'Rond P1-K1-W2 af door Nadia’s POP-verslag zorgvuldig vast te leggen.' };
           } else {
-            state.feedback = {
-              kind: 'privacy',
-              title: '✓ AVG-risico verwijderd (1/2)',
-              text: f.note + ' Verwijder nu het tweede privacy-schendende veld.'
-            };
+            state.feedback = { kind: 'privacy', title: 'AVG-risico weggelakt (1/2)', text: f.note + ' Schrap nu de tweede privacy-schendende regel op de dossiermap.' };
           }
+          state.fbAnim = 'in';
           render();
-        });
+          K.focusSection(root, '[data-feedback-box]');
+        };
+        el.addEventListener('click', handleField);
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleField(); } });
       });
 
       root.querySelectorAll('[data-w2-pop]').forEach((btn) => {
@@ -1594,22 +2086,17 @@ body.embed-mode .app-main {
             state.w2PopDone = true;
             state.w2Done = true;
             state.module = 3;
-            state.feedback = {
-              kind: 'ok',
-              title: '✓ P1-K1-W2 (1/3) behaald! Door naar P1-K1-W3 (Beoordelen & ontwikkelen)',
-              text: 'Lever nu eerst feitelijke beoordelingsinput voor Bilal El Amrani (TD-02).'
-            };
+            state.feedback = { kind: 'ok', title: 'P1-K1-W2 (1/3) behaald! Door naar P1-K1-W3 (Beoordelen & ontwikkelen)', text: 'Kies nu feitelijke beoordelingsinput voor Bilal El Amrani (TD-02).' };
+            state.fbAnim = 'in';
             K.playTone('ok');
           } else {
             state.errors += 1;
-            state.feedback = {
-              kind: 'alarm',
-              title: 'POP-procedure niet gevolgd',
-              text: 'Volgens P1-K1-W2 leg je POP-afspraken gezamenlijk vast én geef je de medewerker altijd inzicht en inspraak. Herstel door de gezamenlijke optie te kiezen.'
-            };
+            state.feedback = { kind: 'alarm', title: 'POP-procedure niet gevolgd', text: 'Volgens P1-K1-W2 leg je POP-afspraken gezamenlijk vast én geef je de medewerker altijd inzicht en inspraak.' };
+            state.fbAnim = 'shake';
             K.playTone('err');
           }
           render();
+          K.focusSection(root, '[data-feedback-box]');
         });
       });
 
@@ -1617,22 +2104,17 @@ body.embed-mode .app-main {
         btn.addEventListener('click', () => {
           if (btn.getAttribute('data-w3-rev') === 'ok') {
             state.w3ReviewDone = true;
-            state.feedback = {
-              kind: 'ok',
-              title: '✓ Sterke beoordelingsinput inclusief compliment!',
-              text: 'Rond P1-K1-W3 af met een passend begeleidings- en opleidingsvoorstel voor Jayden en het team.'
-            };
+            state.feedback = { kind: 'ok', title: 'Sterke beoordelingsinput inclusief compliment!', text: 'Rond P1-K1-W3 af met een passend begeleidings- en opleidingsvoorstel.' };
+            state.fbAnim = 'in';
             K.playTone('ok');
           } else {
             state.errors += 1;
-            state.feedback = {
-              kind: 'warn',
-              title: 'Onvolledige of subjectieve beoordelingsinput',
-              text: 'In P1-K1-W3 complimenteer je medewerkers die goed presteren en formuleer je feitelijk, scherp en kernachtig op basis van observaties en functie-eisen.'
-            };
+            state.feedback = { kind: 'warn', title: 'Onvolledige of subjectieve beoordelingsinput', text: 'In P1-K1-W3 complimenteer je goed functioneren en formuleer je feitelijk en kernachtig op basis van observaties.' };
+            state.fbAnim = 'shake';
             K.playTone('err');
           }
           render();
+          K.focusSection(root, '[data-feedback-box]');
         });
       });
 
@@ -1641,23 +2123,18 @@ body.embed-mode .app-main {
           if (btn.getAttribute('data-w3-plan') === 'ok') {
             state.w3PlanDone = true;
             state.w3Done = true;
-            state.feedback = {
-              kind: 'ok',
-              title: '✓ Oefening 5 voltooid! Alle drie P1-werkprocessen (W1, W2, W3) gelijk behaald',
-              text: 'Je hebt objectief geadviseerd over werving (W1), AVG-veilig gedocumenteerd met POP-inspraak (W2) en eerlijk beoordeeld met maatwerkopleiding (W3).'
-            };
+            state.feedback = { kind: 'ok', title: 'Oefening 5 voltooid! Alle drie P1-werkprocessen (W1, W2, W3) gelijk behaald', text: 'Je hebt objectief geadviseerd over werving (W1), AVG-veilig gedocumenteerd met POP-inspraak (W2) en eerlijk beoordeeld met maatwerkopleiding (W3).' };
+            state.fbAnim = 'in';
             K.markExerciseDone(5, Math.max(70, 100 - state.errors * 5));
             K.playTone('win');
           } else {
             state.errors += 1;
-            state.feedback = {
-              kind: 'alarm',
-              title: 'Ontwikkelvoorstel past niet bij duurzame inzetbaarheid of begeleiding',
-              text: 'Kies een haalbaar en gericht begeleidings-/opleidingsvoorstel dat aansluit op het dossier én rekening houdt met vitaliteit van het team.'
-            };
+            state.feedback = { kind: 'alarm', title: 'Ontwikkelvoorstel past niet bij duurzame inzetbaarheid of begeleiding', text: 'Kies een haalbaar begeleidings-/opleidingsvoorstel dat aansluit op het dossier én rekening houdt met vitaliteit.' };
+            state.fbAnim = 'shake';
             K.playTone('err');
           }
           render();
+          K.focusSection(root, '[data-feedback-box]');
         });
       });
     }
