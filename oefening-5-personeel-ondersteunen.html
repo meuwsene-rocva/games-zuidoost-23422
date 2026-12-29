@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 5 · Personeel ondersteunen (P1-K1) — MBO College Zuidoost</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  
+  
   <style>
 :root {
   /* MBO College Zuidoost huisstijl (uitsluitend merkkleuren) */
@@ -1708,51 +1708,76 @@ body.embed-mode .rules-accordion summary {
   window.KD23422_EXERCISES.ex5 = function mountEx5(root) {
     const K = window.KD23422;
 
-    const W1_ADVICE = [
-      { id: 'ok', label: 'Kwantitatief én kwalitatief advies (24 u/wk + BHV/MK-bevoegd) voorleggen aan leidinggevende/HR', sub: 'Onderbouwd met Q3-evenementengroei, uitstroom van 1 parttimer en BHV-dekkingsnorm, met ruimte voor hun input.' },
-      { id: 'wrong1', label: 'Direct adviseren om twee extra fulltime krachten aan te nemen omdat het druk aanvoelt', sub: 'Ruime buffer aan uren zonder nadere uitsplitsing van urenbehoefte of benodigde diploma’s.' },
-      { id: 'wrong2', label: 'Zelf alvast een vacaturetekst online zetten zodat werving direct deze week start', sub: 'Versnelt de instroom door de voorbereiding zelfstandig zonder overleg af te handelen.' }
+    // Twee verschillende personeelsbehoefte-casussen (ander urentekort -> ander juist voorstel!)
+    const W1_CASES = [
+      {
+        id: 'casusA',
+        name: 'Casus A · Q3 Evenementengroei',
+        currentHours: 144,
+        neededHours: 168,
+        gapHours: 24,
+        qualNeed: 'bhv_mk',
+        qualLabel: 'BHV + Meldkamer',
+        qualShort: '+1× BHV/MK',
+        context: '1 parttimer stroomt uit en Q3 telt extra avonddiensten.'
+      },
+      {
+        id: 'casusB',
+        name: 'Casus B · Q4 Winterprogramma',
+        currentHours: 136,
+        neededHours: 176,
+        gapHours: 40,
+        qualNeed: 'bhv_mk_ehbo',
+        qualLabel: 'BHV/MK + EHBO',
+        qualShort: '+1× BHV/MK & +1× EHBO',
+        context: '2 medewerkers stromen uit en het winterprogramma vraagt extra weekendinzet.'
+      }
     ];
 
+    // Alle opties neutraal, gelijke lengte en ZONDER vooraf-uitleg (uitleg pas NA keuze)
     const W1_CRITERIA = [
-      { id: 'c1', ok: true, label: 'Geldig diploma Beveiliger 2 (of gelijkwaardig) en screening', sub: 'Functie-eis uit het profiel', reason: '' },
-      { id: 'c2', ok: true, label: 'Beschikbaar in avond- en weekenddiensten (min. 24 uur/wk)', sub: 'Inzetbaarheid volgens roosteranalyse', reason: '' },
-      { id: 'c3', ok: true, label: 'BHV-certificaat of bereidheid dit binnen 3 maanden te halen', sub: 'Kwalitatieve dekking meldkamer/nooduitgang', reason: '' },
-      { id: 'c4', ok: false, label: 'Kandidaten jonger dan 35 jaar voor een energieke uitstraling', sub: 'Voorgesteld voor teamprofiel', reason: 'leeftijdsdiscriminatie (verboden vooroordeel bij selectie)' },
-      { id: 'c5', ok: false, label: 'Bij voorkeur mannelijke beveiligers voor de avonddiensten', sub: 'Voorgesteld voor avondbezetting', reason: 'geslachtsdiscriminatie (verboden vooroordeel bij selectie)' },
-      { id: 'c6', ok: false, label: 'Woonachtig binnen 5 km en geen zorg voor jonge kinderen', sub: 'Voorgesteld voor flexibiliteit', reason: 'inmenging in privésituatie / oneigenlijk selectiecriterium' }
+      { id: 'c1', ok: true, label: 'Geldig diploma Beveiliger 2 en verplichte screening voor de functie.', reason: 'Objectieve functie-eis uit het functieprofiel.' },
+      { id: 'c2', ok: true, label: 'Beschikbaar in avond- en weekenddiensten conform de roosteranalyse.', reason: 'Objectieve inzetbaarheidseis op basis van de analyse.' },
+      { id: 'c3', ok: true, label: 'BHV-certificaat bezitten of bereid zijn dit binnen drie maanden te halen.', reason: 'Objectieve kwalitatieve eis voor veiligheidsdekking.' },
+      { id: 'c4', ok: false, label: 'Kandidaten jonger dan vijfendertig jaar voor een frisse uitstraling.', reason: 'Leeftijdsdiscriminatie: verboden vooroordeel bij werving en selectie (Awgb).' },
+      { id: 'c5', ok: false, label: 'Bij voorkeur mannelijke beveiligers selecteren voor de late avonddiensten.', reason: 'Geslachtsdiscriminatie: verboden vooroordeel bij selectie (Awgb).' },
+      { id: 'c6', ok: false, label: 'Woonachtig binnen vijf kilometer zonder zorgtaken voor jonge kinderen.', reason: 'Oneigenlijk privécriterium: inmenging in de privésituatie is niet toegestaan.' }
     ];
 
     const W2_FIELDS = [
-      { id: 'f1', bad: false, label: 'Verlofaanvraag Nadia (TD-04): 12–14 juni goedgekeurd', note: 'Juist en zakelijk vastgelegd' },
-      { id: 'f2', bad: true, label: 'Verzuim Tessa (TD-03): “Ziek door burn-out en slaapmedicatie”', note: 'AVG-schending: een werkgever mag nooit medische klachten of medicatie in het personeelsdossier vastleggen.' },
-      { id: 'f3', bad: true, label: 'Notitie Jayden (TD-05): “Gerucht over scheiding ouders”', note: 'AVG- en betrouwbaarheidsfout: onbevestigde privéroddels horen niet in een personeelsdossier.' },
-      { id: 'f4', bad: false, label: 'Ziekmelding Tessa (TD-03): 18 mei, terugkeer over 2 dagen', note: 'AVG-proof: alleen datum en verwachte inzetbaarheid' }
+      { id: 'f1', bad: false, label: 'Verlofaanvraag Nadia (TD-04): 12–14 juni goedgekeurd', note: 'Juist en zakelijk vastgelegd.' },
+      { id: 'f2', bad: true, label: 'Verzuim Tessa (TD-03): “Ziek door burn-out en slaapmedicatie”', note: 'AVG-schending: een werkgever mag nooit medische klachten of medicatie vastleggen.' },
+      { id: 'f3', bad: true, label: 'Notitie Jayden (TD-05): “Gerucht over scheiding ouders”', note: 'AVG- en betrouwbaarheidsfout: onbevestigde privéroddels horen niet in het dossier.' },
+      { id: 'f4', bad: false, label: 'Ziekmelding Tessa (TD-03): 18 mei, terugkeer over 2 dagen', note: 'AVG-proof: alleen datum en verwachte inzetbaarheid.' }
     ];
 
     const W2_POP = [
-      { id: 'ok', label: 'Gezamenlijk geformuleerd POP-verslag met inzage en inspraak voor Nadia', sub: 'Leerdoel, tijdpad en scholingswens vastleggen, door Nadia laten inzien en aanvullen in het AVG-beveiligde dossier.' },
-      { id: 'wrong1', label: 'POP zelfstandig invullen en afgeschermd opslaan voor alleen teamleiding en HR', sub: 'Houdt de beoordelings- en ontwikkelnotities centraal bij de leidinggevende.' },
-      { id: 'wrong2', label: 'Mondeling toezeggen dat ze volgend jaar de meldkamercursus kan volgen', sub: 'Houdt het gesprek informeel zonder extra formulier in het personeelsdossier.' }
+      { id: 'ok', label: 'POP-afspraken samen vastleggen en Nadia inzage en inspraak geven in het dossier.', feedback: 'Volledig conform P1-K1-W2: gezamenlijke afspraken, AVG-veilig opgeslagen met inzage en inspraak.' },
+      { id: 'wrong1', label: 'POP zelfstandig uitschrijven en alleen toegankelijk maken voor teamleiding en HR.', feedback: 'Onjuist: volgens P1-K1-W2 heeft de medewerker altijd inzicht en inspraak in het eigen POP.' },
+      { id: 'wrong2', label: 'Mondeling toezeggen dat ze volgend jaar een cursus mag doen zonder vastlegging.', feedback: 'Onjuist: ontwikkelafspraken horen aantoonbaar en eenduidig in het POP te staan.' }
     ];
 
     const W3_REV = [
-      { id: 'ok', label: 'Bilal expliciet complimenteren en scherpe, feitelijke beoordelingsinput aanleveren', sub: 'Benoem concrete resultaten (0 overdrachtsfouten, collegiale begeleiding) conform bedrijfsprocedures en AVG.' },
-      { id: 'wrong1', label: 'Alleen verbeterpunten rapporteren omdat goed functioneren de standaard is', sub: 'Houdt het beoordelingsverslag compact door alleen afwijkingen op te nemen.' },
-      { id: 'wrong2', label: 'Kort noteren: “Bilal is een fijne collega en ligt erg goed in de groep”', sub: 'Positieve indruk over de sfeer zonder koppeling aan concrete prestaties of functie-eisen.' }
+      { id: 'ok', label: 'Bilal expliciet complimenteren en feitelijke observaties kernachtig rapporteren.', feedback: 'Juist volgens P1-K1-W3: terechte waardering én scherpe, feitelijke beoordelingsinput.' },
+      { id: 'wrong1', label: 'Alleen verbeterpunten opnemen omdat goed functioneren de normale basisverwachting is.', feedback: 'Onvolledig: in P1-K1-W3 complimenteer je medewerkers wanneer zij goed aan verwachtingen voldoen.' },
+      { id: 'wrong2', label: 'Kort noteren dat Bilal prettig in de groep ligt zonder concrete werkresultaten.', feedback: 'Te subjectief: beoordelingsinput moet rusten op concrete observaties en prestaties.' }
     ];
 
     const W3_PLAN = [
-      { id: 'ok', label: 'Praktijkcoaching incidentrapportage voor Jayden + korte teamtraining de-escalatie', sub: 'Koppelt individuele leerbehoefte aan teamoverstijgend doel met oog voor werkbelasting en vitaliteit.' },
-      { id: 'wrong1', label: 'Direct een onvoldoende beoordeling voor Jayden vastleggen zonder begeleidingsvoorstel', sub: 'Stelt een harde grens zonder voorafgaande scholing of praktijkcoaching.' },
-      { id: 'wrong2', label: 'Hele team vijf extra avonden buiten dienstrooster verplicht laten trainen', sub: 'Zet maximaal in op trainingsuren bovenop de reguliere avonddiensten.' }
+      { id: 'ok', label: 'Praktijkcoaching voor Jayden combineren met een korte teamtraining de-escalatie.', feedback: 'Sterk voorstel volgens P1-K1-W3: pakt zowel individueel als teamdoel aan met oog voor vitaliteit.' },
+      { id: 'wrong1', label: 'Direct een onvoldoende beoordeling voor Jayden vastleggen zonder begeleidingsvoorstel.', feedback: 'Te eenzijdig: P1-K1-W3 vraagt om passende maatregelen om functioneren en groei te versterken.' },
+      { id: 'wrong2', label: 'Het hele team vijf extra avonden buiten het rooster verplicht laten trainen.', feedback: 'Houdt geen rekening met duurzame inzetbaarheid en vitaliteit van de medewerkers.' }
     ];
 
     let state = null;
 
-    function initState() {
+    function initState(caseIdx) {
+      const cIdx = typeof caseIdx === 'number' ? caseIdx : 0;
       state = {
+        caseIdx: cIdx,
         module: 1,
+        w1GapMarked: false,
+        w1Proposal: { hours: '', qual: '', route: '' },
         w1AdviceDone: false,
         w1Criteria: [],
         w1Done: false,
@@ -1764,7 +1789,6 @@ body.embed-mode .rules-accordion summary {
         w3Done: false,
         errors: 0,
         orders: {
-          w1Adv: K.shuffle(W1_ADVICE),
           w1Crit: K.shuffle(W1_CRITERIA),
           w2Fields: K.shuffle(W2_FIELDS),
           w2Pop: K.shuffle(W2_POP),
@@ -1776,39 +1800,66 @@ body.embed-mode .rules-accordion summary {
       };
     }
 
+    function curCase() {
+      return W1_CASES[state.caseIdx];
+    }
+
     function renderSVG() {
       const m = state.module;
+      const c = curCase();
       const w1Bar = state.w1Done ? '#15803D' : (m === 1 ? '#0369A1' : '#94A3B8');
       const w2Bar = state.w2Done ? '#15803D' : (m === 2 ? '#0369A1' : '#94A3B8');
       const w3Bar = state.w3Done ? '#15803D' : (m === 3 ? '#0369A1' : '#94A3B8');
 
       let panelContent = '';
       if (m === 1) {
+        // Schaal staven dynamisch op basis van de actieve casus (Casus A: 144 vs 168; Casus B: 136 vs 176)
+        const maxScale = 200;
+        const curH = Math.round((c.currentHours / maxScale) * 108);
+        const needH = Math.round((c.neededHours / maxScale) * 108);
+        const gapH = Math.max(18, needH - curH);
+        const baseY = 224;
+        const curY = baseY - curH;
+        const needY = baseY - needH;
+        const canMarkGap = !state.w1GapMarked;
+
         panelContent =
-          '<text x="34" y="84" font-size="12" font-weight="800" fill="#36404D">BEZETTINGSGRAFIEK TEAM DELTA (P1-K1-W1 · 1/3 GEWICHT)</text>' +
-          '<rect x="34" y="96" width="380" height="148" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
-          '<line x1="56" y1="122" x2="394" y2="122" stroke="#C2410C" stroke-width="1.6" stroke-dasharray="5 3"/>' +
-          '<text x="392" y="116" text-anchor="end" font-size="9" font-weight="800" fill="#C2410C">Benodigd Q3: 168 u/wk</text>' +
-          '<rect x="78" y="138" width="76" height="78" rx="5" fill="#0369A1"/>' +
-          '<text x="116" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">144 u</text>' +
-          '<text x="116" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Huidig</text>' +
-          '<rect x="184" y="122" width="76" height="94" rx="5" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.5"/>' +
-          '<rect x="184" y="122" width="76" height="24" rx="4" fill="#F97316"/>' +
-          '<text x="222" y="138" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">-24 u</text>' +
-          '<text x="222" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369A1">168 u</text>' +
-          '<text x="222" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Q3 doel</text>' +
-          '<rect x="284" y="140" width="112" height="76" rx="7" fill="#FFF7ED" stroke="#F97316"/>' +
-          '<text x="340" y="162" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9A3412">KWALITATIEF</text>' +
-          '<text x="340" y="180" text-anchor="middle" font-size="10.5" font-weight="800" fill="#36404D">+1× BHV/MK</text>' +
-          '<text x="340" y="198" text-anchor="middle" font-size="8.8" fill="#5C6775">Uitstroom 1 parttimer</text>' +
-          '<rect x="434" y="96" width="382" height="148" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
-          '<text x="450" y="122" font-size="11.5" font-weight="800" fill="#36404D">WERVINGS- &amp; SELECTIEDOSSIER (W1)</text>' +
-          '<rect x="450" y="138" width="350" height="38" rx="6" fill="' + (state.w1AdviceDone ? '#DCFCE7' : '#F8FAFC') + '" stroke="' + (state.w1AdviceDone ? '#15803D' : '#CBD5E1') + '"/>' +
-          '<text x="462" y="161" font-size="10.5" font-weight="700" fill="' + (state.w1AdviceDone ? '#14532D' : '#475569') + '">' + (state.w1AdviceDone ? 'Stap 1A: Onderbouwd personeelsadvies akkoord' : 'Stap 1A: Kies feitelijk onderbouwd advies') + '</text>' +
-          '<rect x="450" y="188" width="350" height="38" rx="6" fill="' + (state.w1Criteria.length === 3 ? '#DCFCE7' : '#F8FAFC') + '" stroke="' + (state.w1Criteria.length === 3 ? '#15803D' : '#CBD5E1') + '"/>' +
-          '<text x="462" y="211" font-size="10.5" font-weight="700" fill="' + (state.w1Criteria.length === 3 ? '#14532D' : '#475569') + '">Stap 1B: Objectieve selectiecriteria (' + state.w1Criteria.length + ' / 3)</text>';
+          '<text x="34" y="84" font-size="11.8" font-weight="800" fill="#36404D">BEZETTINGSGRAFIEK · ' + K.esc(c.name.toUpperCase()) + ' (P1-K1-W1 · 1/3)</text>' +
+          '<rect x="34" y="96" width="388" height="152" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+          '<line x1="54" y1="' + needY + '" x2="404" y2="' + needY + '" stroke="#C2410C" stroke-width="1.6" stroke-dasharray="5 3"/>' +
+          '<text x="402" y="' + (needY - 5) + '" text-anchor="end" font-size="8.8" font-weight="800" fill="#C2410C">Benodigd: ' + c.neededHours + ' u/wk</text>' +
+
+          // Klikbare staaf 1: Huidig (niet het tekort)
+          '<g class="' + (canMarkGap ? 'svg-clickable' : '') + '" ' + (canMarkGap ? 'tabindex="0" role="button"' : '') + ' data-w1-bar="current" aria-label="Huidige formatie ' + c.currentHours + ' uur per week">' +
+            '<rect class="slot-bg" x="72" y="' + curY + '" width="76" height="' + curH + '" rx="5" fill="#0369A1"/>' +
+            '<text x="110" y="' + (curY + Math.round(curH / 2) + 4) + '" text-anchor="middle" font-size="10.8" font-weight="800" fill="#FFFFFF">' + c.currentHours + ' u</text>' +
+          '</g>' +
+          '<text x="110" y="240" text-anchor="middle" font-size="9.2" font-weight="700" fill="#475569">Huidig</text>' +
+
+          // Staaf 2: Benodigd met KLIKBAAR tekortblok bovenin!
+          '<rect x="176" y="' + (needY + gapH) + '" width="76" height="' + (needH - gapH) + '" rx="4" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.2"/>' +
+          '<g class="' + (canMarkGap ? 'svg-clickable' : '') + '" ' + (canMarkGap ? 'tabindex="0" role="button"' : '') + ' data-w1-bar="gap" aria-label="Markeer urentekort van ' + c.gapHours + ' uur per week">' +
+            '<rect class="slot-bg" x="176" y="' + needY + '" width="76" height="' + gapH + '" rx="5" fill="' + (state.w1GapMarked ? '#15803D' : '#F97316') + '" stroke="' + (state.w1GapMarked ? '#14532D' : '#C2410C') + '" stroke-width="2"/>' +
+            '<text x="214" y="' + (needY + Math.round(gapH / 2) + 3.5) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">' + (state.w1GapMarked ? ('-' + c.gapHours + ' u ✓') : 'KLIK TEKORT') + '</text>' +
+          '</g>' +
+          '<text x="214" y="240" text-anchor="middle" font-size="9.2" font-weight="700" fill="#475569">Benodigd (' + c.neededHours + 'u)</text>' +
+
+          // Kwalitatieve kaart
+          '<rect x="274" y="138" width="134" height="84" rx="7" fill="#FFF7ED" stroke="#F97316"/>' +
+          '<text x="341" y="158" text-anchor="middle" font-size="9" font-weight="800" fill="#9A3412">KWALITATIEF TEKORT</text>' +
+          '<text x="341" y="178" text-anchor="middle" font-size="9.8" font-weight="800" fill="#36404D">' + K.esc(c.qualShort) + '</text>' +
+          '<text x="341" y="198" text-anchor="middle" font-size="8.2" fill="#5C6775">' + (state.w1GapMarked ? ('Tekort gemarkeerd: ' + c.gapHours + ' u/wk') : 'Markeer eerst tekort op grafiek') + '</text>' +
+
+          // Rechts: W1 voortgangsstappen
+          '<rect x="438" y="96" width="378" height="152" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+          '<text x="452" y="118" font-size="11.2" font-weight="800" fill="#36404D">WERVINGS- &amp; SELECTIEDOSSIER (W1)</text>' +
+          '<rect x="452" y="128" width="350" height="32" rx="6" fill="' + (state.w1GapMarked ? '#DCFCE7' : '#FFF7ED') + '" stroke="' + (state.w1GapMarked ? '#15803D' : '#F97316') + '"/>' +
+          '<text x="464" y="148" font-size="10" font-weight="700" fill="' + (state.w1GapMarked ? '#14532D' : '#9A3412') + '">' + (state.w1GapMarked ? ('Stap 1A: Tekort gemarkeerd (' + c.gapHours + ' u/wk)') : 'Stap 1A: Klik het tekortblok op de grafiek') + '</text>' +
+          '<rect x="452" y="166" width="350" height="32" rx="6" fill="' + (state.w1AdviceDone ? '#DCFCE7' : '#F8FAFC') + '" stroke="' + (state.w1AdviceDone ? '#15803D' : '#CBD5E1') + '"/>' +
+          '<text x="464" y="186" font-size="10" font-weight="700" fill="' + (state.w1AdviceDone ? '#14532D' : '#475569') + '">' + (state.w1AdviceDone ? ('Stap 1B: Inzetvoorstel (' + c.gapHours + 'u · ' + c.qualLabel + ') akkoord') : 'Stap 1B: Stel zelf een inzetvoorstel samen') + '</text>' +
+          '<rect x="452" y="204" width="350" height="32" rx="6" fill="' + (state.w1Criteria.length === 3 ? '#DCFCE7' : '#F8FAFC') + '" stroke="' + (state.w1Criteria.length === 3 ? '#15803D' : '#CBD5E1') + '"/>' +
+          '<text x="464" y="224" font-size="10" font-weight="700" fill="' + (state.w1Criteria.length === 3 ? '#14532D' : '#475569') + '">Stap 1C: Objectieve selectiecriteria (' + state.w1Criteria.length + ' / 3)</text>';
       } else if (m === 2) {
-        // DIRECTE SVG-MANIPULATIE: klik de 2 AVG-schendingen rechtstreeks op het dossier weg!
         const cleanCount = state.w2Removed.length;
         const canClickRows = cleanCount < 2;
         const rowsSvg = state.orders.w2Fields.map((f, i) => {
@@ -1824,7 +1875,7 @@ body.embed-mode .rules-accordion summary {
             );
           }
           return (
-            '<g class="' + (canClickRows ? 'svg-clickable' : '') + '" ' + (canClickRows ? 'tabindex="0" role="button"' : '') + ' data-w2-field="' + f.id + '" aria-label="Dossierregel inspecteren en zo nodig verwijderen: ' + K.esc(f.label) + '">' +
+            '<g class="' + (canClickRows ? 'svg-clickable' : '') + '" ' + (canClickRows ? 'tabindex="0" role="button"' : '') + ' data-w2-field="' + f.id + '" aria-label="Dossierregel inspecteren: ' + K.esc(f.label) + '">' +
               '<rect class="slot-bg" x="46" y="' + y + '" width="368" height="23" rx="5" fill="#F8FAFC" stroke="' + (canClickRows ? '#6D28D9' : '#CBD5E1') + '" stroke-width="' + (canClickRows ? 1.5 : 1) + '"/>' +
               '<text x="54" y="' + (y + 15) + '" font-size="8.8" font-weight="700" fill="#36404D">' + K.esc(f.label.slice(0, 56)) + '</text>' +
               (canClickRows ? '<rect x="356" y="' + (y + 3.5) + '" width="52" height="16" rx="3" fill="#F3E8FF"/><text x="382" y="' + (y + 14.5) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#6D28D9">SCHRAP</text>' : '') +
@@ -1836,7 +1887,7 @@ body.embed-mode .rules-accordion summary {
           '<text x="34" y="84" font-size="12" font-weight="800" fill="#36404D">PERSONEELSDOSSIER &amp; POP-MAP (P1-K1-W2 · 1/3 GEWICHT)</text>' +
           '<path d="M34 98 h122 l12 12 h258 v138 h-392 z" fill="#FFFFFF" stroke="' + (cleanCount === 2 ? '#15803D' : '#6D28D9') + '" stroke-width="2"/>' +
           '<text x="46" y="109" font-size="9" font-weight="800" fill="' + (cleanCount === 2 ? '#15803D' : '#6D28D9') + '">DOSSIERMAP</text>' +
-          '<text x="48" y="125" font-size="9.2" font-weight="800" fill="' + (cleanCount === 2 ? '#15803D' : '#6D28D9') + '">' + (cleanCount === 2 ? 'AVG-controle akkoord (2/2 weggelakt)' : 'Klik de 2 AVG-schendende regels direct op deze map weg (' + cleanCount + '/2)') + '</text>' +
+          '<text x="48" y="125" font-size="9.2" font-weight="800" fill="' + (cleanCount === 2 ? '#15803D' : '#6D28D9') + '">' + (cleanCount === 2 ? 'AVG-controle akkoord (2/2 weggelakt)' : 'Klik de 2 AVG-schendende regels direct weg (' + cleanCount + '/2)') + '</text>' +
           rowsSvg +
           '<path d="M444 98 h122 l12 12 h238 v138 h-372 z" fill="#FFFFFF" stroke="' + (state.w2PopDone ? '#15803D' : '#0369A1') + '" stroke-width="2"/>' +
           '<text x="456" y="109" font-size="9" font-weight="800" fill="#0369A1">POP-MAP · TD-04</text>' +
@@ -1876,6 +1927,7 @@ body.embed-mode .rules-accordion summary {
     }
 
     function render() {
+      const c = curCase();
       const doneModules = (state.w1Done ? 1 : 0) + (state.w2Done ? 1 : 0) + (state.w3Done ? 1 : 0);
       const pct = Math.round((doneModules / 3) * 100);
       const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -1883,42 +1935,75 @@ body.embed-mode .rules-accordion summary {
       let nowDo = 'Alle drie P1-werkprocessen (W1, W2 en W3) zijn gelijk en volledig behaald.';
       let tipText = '';
       if (state.module === 1 && !state.w1Done) {
-        nowDo = !state.w1AdviceDone
-          ? 'P1-K1-W1 (1/3): Bekijk de bezettingsgrafiek en kies het best onderbouwde personeelsadvies.'
-          : 'P1-K1-W1 (1/3): Selecteer de 3 objectieve, functie-relevante selectiecriteria.';
-        tipText = !state.w1AdviceDone
-          ? 'Een sterk personeelsadvies benoemt zowel uren (kwantitatief) als diploma’s/bevoegdheden (kwalitatief) en wordt eerst besproken met leidinggevende/HR.'
-          : 'Toets elk criterium aan de functie-eisen: leeftijd, geslacht en thuissituatie horen nooit in een selectieprofiel (Awgb).';
+        if (!state.w1GapMarked) {
+          nowDo = 'P1-K1-W1 (Stap 1A · ' + c.name + '): Klik het oranje tekortblok op de bezettingsgrafiek aan om het urentekort te markeren.';
+          tipText = 'Het tekort is het verschil tussen de benodigde uren (' + c.neededHours + ' u/wk) en de huidige formatie (' + c.currentHours + ' u/wk).';
+        } else if (!state.w1AdviceDone) {
+          nowDo = 'P1-K1-W1 (Stap 1B): Stel zelf het inzetvoorstel samen voor ' + c.name + ' (urenuitbreiding, kwalificatie en vervolgroute).';
+          tipText = 'Stem de voorgestelde uren exact af op het gemarkeerde tekort (' + c.gapHours + ' u/wk), neem het kwalitatieve tekort mee en bespreek eerst met leidinggevende/HR.';
+        } else {
+          nowDo = 'P1-K1-W1 (Stap 1C): Selecteer de 3 objectieve selectiecriteria uit de lijst.';
+          tipText = 'Toets elk criterium aan meetbare functie-eisen zonder leeftijd, geslacht of privésituatie (Awgb).';
+        }
       } else if (state.module === 2 && !state.w2Done) {
         nowDo = state.w2Removed.length < 2
           ? 'P1-K1-W2 (1/3): Klik rechtstreeks op de SVG-dossiermap de 2 onjuiste of AVG-schendende regels weg.'
-          : 'P1-K1-W2 (1/3): Kies hoe je Nadia’s POP-afspraken (doorgroei Meldkamer) zorgvuldig vastlegt.';
+          : 'P1-K1-W2 (1/3): Kies hoe je Nadia’s POP-afspraken zorgvuldig vastlegt.';
         tipText = state.w2Removed.length < 2
-          ? 'Zakelijke verlof- en ziekmeldingsdata zijn toegestaan; medische diagnoses/medicatie en onbevestigde privéroddels zijn verboden (AVG).'
+          ? 'Zakelijke verlof- en ziekmeldingsdata zijn toegestaan; medische diagnoses/medicatie en privéroddels zijn verboden (AVG).'
           : 'Volgens P1-K1-W2 krijgt de medewerker altijd inzicht en inspraak in het eigen POP-verslag.';
       } else if (state.module === 3 && !state.w3Done) {
         nowDo = !state.w3ReviewDone
-          ? 'P1-K1-W3 (1/3): Kies de juiste beoordelingsinput voor Bilal El Amrani (TD-02).'
+          ? 'P1-K1-W3 (1/3): Kies de passende beoordelingsinput voor Bilal El Amrani (TD-02).'
           : 'P1-K1-W3 (1/3): Kies een passend begeleidings- en opleidingsvoorstel voor Jayden en Team Delta.';
         tipText = !state.w3ReviewDone
           ? 'Goed functioneren verdient een expliciet compliment én feitelijke onderbouwing uit observaties.'
-          : 'Combineer het individuele ontwikkelpunt van Jayden met het teamdoel, zonder de vitaliteit van het team te overbelasten.';
+          : 'Combineer het individuele ontwikkelpunt van Jayden met het teamdoel, zonder de vitaliteit te overbelasten.';
       }
 
       let moduleUI = '';
       if (state.module === 1 && !state.w1Done) {
-        if (!state.w1AdviceDone) {
+        if (state.w1GapMarked && !state.w1AdviceDone) {
+          // ZELF INZETVOORSTEL SAMENSTELLEN (i.p.v. kant-en-klaar advies aanklikken!)
           moduleUI = (
-            '<div class="choice-grid">' +
-              state.orders.w1Adv.map((opt, i) =>
-                '<button type="button" class="choice-card" data-w1-adv="' + opt.id + '">' +
-                  '<span class="card-head"><span class="choice-letter">' + letters[i] + '</span><span>' + K.esc(opt.label) + '</span></span>' +
-                  '<span class="card-sub">' + K.esc(opt.sub) + '</span>' +
-                '</button>'
-              ).join('') +
+            '<div class="surface-card" style="background:#F8FAFC;margin-top:8px;">' +
+              '<div class="step-prompt"><span>Stap 1B · Stel zelf je inzetvoorstel samen (' + K.esc(c.name) + ')</span><span class="step-tag">P1-K1-W1</span></div>' +
+              '<p style="margin:2px 0 10px;font-size:0.89rem;color:#475569;">' + K.esc(c.context) + '</p>' +
+              '<div class="post-controls">' +
+                '<div class="post-control-card">' +
+                  '<label for="w1-hours">1. Gevraagde urenuitbreiding</label>' +
+                  '<select id="w1-hours" data-w1-prop="hours">' +
+                    '<option value="">— Kies uren per week —</option>' +
+                    '<option value="16"' + (state.w1Proposal.hours === '16' ? ' selected' : '') + '>16 uur per week</option>' +
+                    '<option value="24"' + (state.w1Proposal.hours === '24' ? ' selected' : '') + '>24 uur per week</option>' +
+                    '<option value="32"' + (state.w1Proposal.hours === '32' ? ' selected' : '') + '>32 uur per week</option>' +
+                    '<option value="40"' + (state.w1Proposal.hours === '40' ? ' selected' : '') + '>40 uur per week</option>' +
+                  '</select>' +
+                '</div>' +
+                '<div class="post-control-card">' +
+                  '<label for="w1-qual">2. Benodigde kwalificatie(s)</label>' +
+                  '<select id="w1-qual" data-w1-prop="qual">' +
+                    '<option value="">— Kies kwalitatieve eis —</option>' +
+                    '<option value="geen"' + (state.w1Proposal.qual === 'geen' ? ' selected' : '') + '>Geen aanvullende bevoegdheid nodig</option>' +
+                    '<option value="ehbo"' + (state.w1Proposal.qual === 'ehbo' ? ' selected' : '') + '>Alleen EHBO-certificaat</option>' +
+                    '<option value="bhv_mk"' + (state.w1Proposal.qual === 'bhv_mk' ? ' selected' : '') + '>BHV + Meldkamer-bevoegd</option>' +
+                    '<option value="bhv_mk_ehbo"' + (state.w1Proposal.qual === 'bhv_mk_ehbo' ? ' selected' : '') + '>BHV/Meldkamer + EHBO</option>' +
+                  '</select>' +
+                '</div>' +
+                '<div class="post-control-card">' +
+                  '<label for="w1-route">3. Vervolgstap / besluitroute</label>' +
+                  '<select id="w1-route" data-w1-prop="route">' +
+                    '<option value="">— Kies vervolgstap —</option>' +
+                    '<option value="zelf"' + (state.w1Proposal.route === 'zelf' ? ' selected' : '') + '>Zelf direct vacature plaatsen zonder overleg</option>' +
+                    '<option value="overleg"' + (state.w1Proposal.route === 'overleg' ? ' selected' : '') + '>Onderbouwd voorleggen aan leidinggevende en HR</option>' +
+                    '<option value="wachten"' + (state.w1Proposal.route === 'wachten' ? ' selected' : '') + '>Afwachten tot roosterdruk verder oploopt</option>' +
+                  '</select>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" class="btn btn-primary" data-check-w1-prop style="margin-top:8px;">' + K.icon('check', 'ui-ico-sm') + ' Controleer inzetvoorstel</button>' +
             '</div>'
           );
-        } else {
+        } else if (state.w1AdviceDone) {
           moduleUI = (
             '<div class="choice-grid">' +
               state.orders.w1Crit.map((cr, i) => {
@@ -1926,7 +2011,6 @@ body.embed-mode .rules-accordion summary {
                 return (
                   '<button type="button" class="choice-card ' + (picked ? 'correct' : '') + '" data-w1-crit="' + cr.id + '" ' + (picked ? 'disabled' : '') + '>' +
                     '<span class="card-head"><span class="choice-letter">' + (picked ? 'OK' : letters[i]) + '</span><span>' + K.esc(cr.label) + '</span></span>' +
-                    '<span class="card-sub">' + K.esc(picked ? 'Geselecteerd als objectieve functie-eis' : cr.sub) + '</span>' +
                   '</button>'
                 );
               }).join('') +
@@ -1934,14 +2018,12 @@ body.embed-mode .rules-accordion summary {
           );
         }
       } else if (state.module === 2 && !state.w2Done) {
-        // Stap 2A gebeurt DIRECT op de SVG-dossiermap (geen dubbele kaarten eronder!)
         if (state.w2Removed.length >= 2) {
           moduleUI = (
             '<div class="choice-grid">' +
               state.orders.w2Pop.map((opt, i) =>
                 '<button type="button" class="choice-card" data-w2-pop="' + opt.id + '">' +
                   '<span class="card-head"><span class="choice-letter">' + letters[i] + '</span><span>' + K.esc(opt.label) + '</span></span>' +
-                  '<span class="card-sub">' + K.esc(opt.sub) + '</span>' +
                 '</button>'
               ).join('') +
             '</div>'
@@ -1955,7 +2037,6 @@ body.embed-mode .rules-accordion summary {
             list.map((opt, i) =>
               '<button type="button" class="choice-card" ' + attr + '="' + opt.id + '">' +
                 '<span class="card-head"><span class="choice-letter">' + letters[i] + '</span><span>' + K.esc(opt.label) + '</span></span>' +
-                '<span class="card-sub">' + K.esc(opt.sub) + '</span>' +
               '</button>'
             ).join('') +
           '</div>'
@@ -1965,20 +2046,23 @@ body.embed-mode .rules-accordion summary {
       root.innerHTML =
         K.makeHudHTML('ex5', 'P1-K1-W1, W2 & W3 · Personeel (1/3 elk)', 'PDF p. 13–14', doneModules + ' van 3 P1-delen', pct, state.errors) +
         '<section class="surface-card">' +
-          '<div class="ex-heading-row"><h2>Oefening 5 · Personeel ondersteunen (3× P1 gelijk gewogen)</h2></div>' +
+          '<div class="ex-heading-row">' +
+            '<h2>Oefening 5 · Personeel ondersteunen (3× P1 gelijk gewogen)</h2>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-switch-w1-case>Andere casus (' + (state.caseIdx === 0 ? 'Q4 · 40 u/wk' : 'Q3 · 24 u/wk') + ')</button>' +
+          '</div>' +
           '<p class="ex-lead"><strong>Nu doen:</strong> ' + K.esc(nowDo) + '</p>' +
           '<div class="p1-weight-bar" aria-label="Gelijke weging van de drie P1-werkprocessen">' +
             '<div class="p1-pill ' + (state.w1Done ? 'done' : (state.module === 1 ? 'active' : '')) + '"><strong>P1-K1-W1 · 1/3 (33,3%)</strong>Werving &amp; selectie ' + (state.w1Done ? K.icon('check', 'ui-ico-sm') : '') + '</div>' +
             '<div class="p1-pill ' + (state.w2Done ? 'done' : (state.module === 2 ? 'active' : '')) + '"><strong>P1-K1-W2 · 1/3 (33,3%)</strong>Administratie &amp; POP ' + (state.w2Done ? K.icon('check', 'ui-ico-sm') : '') + '</div>' +
             '<div class="p1-pill ' + (state.w3Done ? 'done' : (state.module === 3 ? 'active' : '')) + '"><strong>P1-K1-W3 · 1/3 (33,3%)</strong>Beoordelen &amp; ontwikkelen ' + (state.w3Done ? K.icon('check', 'ui-ico-sm') : '') + '</div>' +
           '</div>' +
-          K.coreRulesChipsHTML(['Objectieve functie-eisen (Awgb)', 'Geen medische diagnose (AVG)', 'POP altijd met inspraak', 'Complimenteren + maatwerk']) +
+          K.coreRulesChipsHTML(['Objectieve functie-eisen (Awgb)', 'Geen medische diagnose (AVG)', 'POP altijd met inspraak', 'Actief: ' + c.name]) +
           K.rulesStripHTML(
             [
+              'Analyseer eerst kwantitatief (uren) en kwalitatief (bevoegdheden) tekort voordat je een voorstel opstelt.',
               'Selectiecriteria zijn altijd objectief, functie-relevant en vrij van vooroordelen.',
               'Personeelsdossiers bevatten uitsluitend feitelijke, zakelijke gegevens — nooit medische diagnoses of privéroddels.',
-              'Medewerkers krijgen altijd inzage en inspraak in hun eigen gespreksverslag en POP.',
-              'Beoordelingen bevatten zowel terechte complimenten als concrete, haalbare ontwikkelvoorstellen.'
+              'Medewerkers krijgen altijd inzage en inspraak in hun eigen gespreksverslag en POP.'
             ],
             [
               'Controleer de actuele AVG en richtlijnen Autoriteit Persoonsgegevens voor ziekmelding & verzuim.',
@@ -2003,32 +2087,121 @@ body.embed-mode .rules-accordion summary {
 
     function bindEvents() {
       const resetBtn = root.querySelector('[data-reset-btn]');
-      if (resetBtn) resetBtn.addEventListener('click', () => { initState(); K.playTone('info'); render(); });
+      if (resetBtn) resetBtn.addEventListener('click', () => { initState(state.caseIdx); K.playTone('info'); render(); });
 
-      root.querySelectorAll('[data-w1-adv]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (btn.getAttribute('data-w1-adv') === 'ok') {
-            state.w1AdviceDone = true;
-            state.feedback = { kind: 'ok', title: 'Personeelsadvies sterk onderbouwd!', text: 'Selecteer nu de 3 objectieve, functie-relevante selectiecriteria.' };
+      const switchBtn = root.querySelector('[data-switch-w1-case]');
+      if (switchBtn) {
+        switchBtn.addEventListener('click', () => {
+          initState(state.caseIdx === 0 ? 1 : 0);
+          K.playTone('info');
+          render();
+        });
+      }
+
+      const c = curCase();
+
+      // Stap 1A: tekort markeren op het SVG-bord
+      root.querySelectorAll('[data-w1-bar]').forEach((el) => {
+        const handleBar = () => {
+          if (state.module !== 1 || state.w1GapMarked) return;
+          const kind = el.getAttribute('data-w1-bar');
+          if (kind === 'gap') {
+            state.w1GapMarked = true;
+            state.feedback = {
+              kind: 'ok',
+              title: 'Tekort gemarkeerd op het bord: ' + c.gapHours + ' u/wk (' + c.neededHours + ' − ' + c.currentHours + ') + ' + c.qualShort,
+              text: 'Stel nu in Stap 1B zelf je inzetvoorstel samen voor ' + c.name + '.'
+            };
             state.fbAnim = 'in';
             K.playTone('ok');
           } else {
             state.errors += 1;
-            state.feedback = { kind: 'alarm', title: 'Onvoldoende onderbouwing of buiten bevoegdheid', text: 'In P1-K1-W1 onderbouw je het advies met concrete feiten (uren + kwalificaties) en bespreek je dit eerst met leidinggevende/HR.' };
+            state.feedback = {
+              kind: 'warn',
+              title: 'Dit is de huidige formatie (' + c.currentHours + ' u/wk), niet het tekort',
+              text: 'Klik op het oranje tekortblok boven de tweede staaf om het urentekort te markeren.'
+            };
             state.fbAnim = 'shake';
             K.playTone('err');
           }
           render();
           K.focusSection(root, '[data-feedback-box]');
+        };
+        el.addEventListener('click', handleBar);
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleBar(); } });
+      });
+
+      // Stap 1B: zelf inzetvoorstel samenstellen
+      root.querySelectorAll('[data-w1-prop]').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          state.w1Proposal[sel.getAttribute('data-w1-prop')] = sel.value;
         });
       });
 
+      const checkProp = root.querySelector('[data-check-w1-prop]');
+      if (checkProp) {
+        checkProp.addEventListener('click', () => {
+          const p = state.w1Proposal;
+          if (!p.hours || !p.qual || !p.route) {
+            state.errors += 1;
+            state.feedback = { kind: 'warn', title: 'Inzetvoorstel nog niet compleet', text: 'Kies zowel het aantal uren, de benodigde kwalificatie als de vervolgstap.' };
+            state.fbAnim = 'shake';
+            K.playTone('err');
+            render();
+            K.focusSection(root, '[data-feedback-box]');
+            return;
+          }
+          const hrs = parseInt(p.hours, 10);
+          if (hrs !== c.gapHours) {
+            state.errors += 1;
+            const diffTxt = hrs < c.gapHours
+              ? ('Met ' + hrs + ' u/wk kom je nog ' + (c.gapHours - hrs) + ' u/wk tekort voor ' + c.name + '.')
+              : ('Met ' + hrs + ' u/wk vraag je ' + (hrs - c.gapHours) + ' u/wk meer aan dan nodig in ' + c.name + '.');
+            state.feedback = { kind: 'alarm', title: 'Urenvoorstel sluit niet aan op het tekort van ' + c.gapHours + ' u/wk', text: diffTxt + ' Pas het aantal uren aan op de grafiek.' };
+            state.fbAnim = 'shake';
+            K.playTone('err');
+            render();
+            K.focusSection(root, '[data-feedback-box]');
+            return;
+          }
+          if (p.qual !== c.qualNeed) {
+            state.errors += 1;
+            state.feedback = { kind: 'alarm', title: 'Kwalitatieve eis past niet bij ' + c.name, text: 'In ' + c.name + ' is specifiek ' + c.qualLabel + ' nodig om de uitstroom op te vangen. Herstel je kwalificatiekeuze.' };
+            state.fbAnim = 'shake';
+            K.playTone('err');
+            render();
+            K.focusSection(root, '[data-feedback-box]');
+            return;
+          }
+          if (p.route !== 'overleg') {
+            state.errors += 1;
+            state.feedback = { kind: 'alarm', title: 'Vervolgroute past niet bij P1-K1-W1', text: 'Je legt een personeelsadvies altijd onderbouwd voor aan je leidinggevende en/of HR om mogelijkheden en vervolgacties te bespreken.' };
+            state.fbAnim = 'shake';
+            K.playTone('err');
+            render();
+            K.focusSection(root, '[data-feedback-box]');
+            return;
+          }
+          state.w1AdviceDone = true;
+          state.feedback = {
+            kind: 'ok',
+            title: 'Inzetvoorstel voor ' + c.name + ' akkoord (' + c.gapHours + ' u/wk · ' + c.qualLabel + ')',
+            text: 'Kies nu in Stap 1C de 3 objectieve selectiecriteria voor de werving.'
+          };
+          state.fbAnim = 'in';
+          K.playTone('ok');
+          render();
+          K.focusSection(root, '[data-feedback-box]');
+        });
+      }
+
+      // Stap 1C: selectiecriteria
       root.querySelectorAll('[data-w1-crit]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const cr = W1_CRITERIA.find((x) => x.id === btn.getAttribute('data-w1-crit'));
           if (!cr.ok) {
             state.errors += 1;
-            state.feedback = { kind: 'privacy', title: 'Integriteits- & vooroordelenfout in selectiecriterium!', text: '“' + cr.label + '” is ' + cr.reason + '. Kies uitsluitend functie-relevante eisen.' };
+            state.feedback = { kind: 'privacy', title: 'Niet-objectief selectiecriterium!', text: cr.reason + ' Kies uitsluitend functie-relevante eisen.' };
             state.fbAnim = 'shake';
             K.playTone('err');
             render();
@@ -2039,9 +2212,9 @@ body.embed-mode .rules-accordion summary {
           if (state.w1Criteria.length === 3) {
             state.w1Done = true;
             state.module = 2;
-            state.feedback = { kind: 'ok', title: 'P1-K1-W1 (1/3) behaald! Door naar P1-K1-W2 (Personeelsadministratie & POP)', text: 'Klik nu rechtstreeks op de SVG-dossiermap de 2 AVG-schendende regels weg.' };
+            state.feedback = { kind: 'ok', title: 'P1-K1-W1 (1/3) behaald! Door naar P1-K1-W2 (Administratie & POP)', text: 'Klik nu rechtstreeks op de SVG-dossiermap de 2 AVG-schendende regels weg.' };
           } else {
-            state.feedback = { kind: 'ok', title: 'Objectief criterium toegevoegd (' + state.w1Criteria.length + '/3)', text: 'Kies nog ' + (3 - state.w1Criteria.length) + ' functie-relevante eis(en).' };
+            state.feedback = { kind: 'ok', title: 'Objectief criterium geselecteerd (' + state.w1Criteria.length + '/3)', text: cr.reason + ' Kies nog ' + (3 - state.w1Criteria.length) + ' eis(en).' };
           }
           state.fbAnim = 'in';
           K.playTone('ok');
@@ -2050,6 +2223,7 @@ body.embed-mode .rules-accordion summary {
         });
       });
 
+      // Deel 2A: direct AVG weglakken op SVG-dossiermap
       root.querySelectorAll('[data-w2-field]').forEach((el) => {
         const handleField = () => {
           if (state.module !== 2 || state.w2Removed.length >= 2) return;
@@ -2058,7 +2232,7 @@ body.embed-mode .rules-accordion summary {
           const f = W2_FIELDS.find((x) => x.id === fid);
           if (!f.bad) {
             state.errors += 1;
-            state.feedback = { kind: 'warn', title: 'Dit dossierveld is juist en AVG-proof — laat dit staan', text: f.note + '. Schrap juist de twee velden met medische diagnose of privéroddel.' };
+            state.feedback = { kind: 'warn', title: 'Dit dossierveld is juist en AVG-proof — laat dit staan', text: f.note + ' Schrap juist de twee velden met medische diagnose of privéroddel.' };
             state.fbAnim = 'shake';
             K.playTone('err');
             render();
@@ -2070,7 +2244,7 @@ body.embed-mode .rules-accordion summary {
           if (state.w2Removed.length === 2) {
             state.feedback = { kind: 'ok', title: 'Beide AVG-schendingen rechtstreeks weggelakt uit het dossier!', text: 'Rond P1-K1-W2 af door Nadia’s POP-verslag zorgvuldig vast te leggen.' };
           } else {
-            state.feedback = { kind: 'privacy', title: 'AVG-risico weggelakt (1/2)', text: f.note + ' Schrap nu de tweede privacy-schendende regel op de dossiermap.' };
+            state.feedback = { kind: 'privacy', title: 'AVG-risico weggelakt (1/2)', text: f.note + ' Schrap nu de tweede privacy-schendende regel.' };
           }
           state.fbAnim = 'in';
           render();
@@ -2082,16 +2256,17 @@ body.embed-mode .rules-accordion summary {
 
       root.querySelectorAll('[data-w2-pop]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          if (btn.getAttribute('data-w2-pop') === 'ok') {
+          const opt = W2_POP.find((o) => o.id === btn.getAttribute('data-w2-pop'));
+          if (opt.id === 'ok') {
             state.w2PopDone = true;
             state.w2Done = true;
             state.module = 3;
-            state.feedback = { kind: 'ok', title: 'P1-K1-W2 (1/3) behaald! Door naar P1-K1-W3 (Beoordelen & ontwikkelen)', text: 'Kies nu feitelijke beoordelingsinput voor Bilal El Amrani (TD-02).' };
+            state.feedback = { kind: 'ok', title: 'P1-K1-W2 (1/3) behaald! Door naar P1-K1-W3', text: opt.feedback };
             state.fbAnim = 'in';
             K.playTone('ok');
           } else {
             state.errors += 1;
-            state.feedback = { kind: 'alarm', title: 'POP-procedure niet gevolgd', text: 'Volgens P1-K1-W2 leg je POP-afspraken gezamenlijk vast én geef je de medewerker altijd inzicht en inspraak.' };
+            state.feedback = { kind: 'alarm', title: 'POP-procedure niet gevolgd', text: opt.feedback };
             state.fbAnim = 'shake';
             K.playTone('err');
           }
@@ -2102,14 +2277,15 @@ body.embed-mode .rules-accordion summary {
 
       root.querySelectorAll('[data-w3-rev]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          if (btn.getAttribute('data-w3-rev') === 'ok') {
+          const opt = W3_REV.find((o) => o.id === btn.getAttribute('data-w3-rev'));
+          if (opt.id === 'ok') {
             state.w3ReviewDone = true;
-            state.feedback = { kind: 'ok', title: 'Sterke beoordelingsinput inclusief compliment!', text: 'Rond P1-K1-W3 af met een passend begeleidings- en opleidingsvoorstel.' };
+            state.feedback = { kind: 'ok', title: 'Beoordelingsinput akkoord!', text: opt.feedback };
             state.fbAnim = 'in';
             K.playTone('ok');
           } else {
             state.errors += 1;
-            state.feedback = { kind: 'warn', title: 'Onvolledige of subjectieve beoordelingsinput', text: 'In P1-K1-W3 complimenteer je goed functioneren en formuleer je feitelijk en kernachtig op basis van observaties.' };
+            state.feedback = { kind: 'warn', title: 'Onvolledige of subjectieve beoordelingsinput', text: opt.feedback };
             state.fbAnim = 'shake';
             K.playTone('err');
           }
@@ -2120,16 +2296,17 @@ body.embed-mode .rules-accordion summary {
 
       root.querySelectorAll('[data-w3-plan]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          if (btn.getAttribute('data-w3-plan') === 'ok') {
+          const opt = W3_PLAN.find((o) => o.id === btn.getAttribute('data-w3-plan'));
+          if (opt.id === 'ok') {
             state.w3PlanDone = true;
             state.w3Done = true;
-            state.feedback = { kind: 'ok', title: 'Oefening 5 voltooid! Alle drie P1-werkprocessen (W1, W2, W3) gelijk behaald', text: 'Je hebt objectief geadviseerd over werving (W1), AVG-veilig gedocumenteerd met POP-inspraak (W2) en eerlijk beoordeeld met maatwerkopleiding (W3).' };
+            state.feedback = { kind: 'ok', title: 'Oefening 5 voltooid! Alle drie P1-werkprocessen (W1, W2, W3) gelijk behaald', text: opt.feedback };
             state.fbAnim = 'in';
             K.markExerciseDone(5, Math.max(70, 100 - state.errors * 5));
             K.playTone('win');
           } else {
             state.errors += 1;
-            state.feedback = { kind: 'alarm', title: 'Ontwikkelvoorstel past niet bij duurzame inzetbaarheid of begeleiding', text: 'Kies een haalbaar begeleidings-/opleidingsvoorstel dat aansluit op het dossier én rekening houdt met vitaliteit.' };
+            state.feedback = { kind: 'alarm', title: 'Ontwikkelvoorstel past niet bij duurzame inzetbaarheid', text: opt.feedback };
             state.fbAnim = 'shake';
             K.playTone('err');
           }
@@ -2139,7 +2316,7 @@ body.embed-mode .rules-accordion summary {
       });
     }
 
-    initState();
+    initState(0);
     render();
   };
 })();

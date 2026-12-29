@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 6 · Afsluitende praktijkopdracht — MBO College Zuidoost</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  
+  
   <style>
 :root {
   /* MBO College Zuidoost huisstijl (uitsluitend merkkleuren) */
@@ -1708,109 +1708,159 @@ body.embed-mode .rules-accordion summary {
   window.KD23422_EXERCISES.ex6 = function mountEx6(root) {
     const K = window.KD23422;
 
-    const STEPS = [
+    // Twee verschillende festivaldiensten (voor hertest met gewijzigde dienst en andere oplossing)
+    const SHIFTS = [
       {
-        id: 's1', code: 'B1-K1-W5', pdf: 'p. 9–10',
-        title: 'Stap 1 · Ziekmelding vóór piekdienst (Zomerfestival ArenaPark)',
-        leerpunt: 'Ziekmelding veilig en binnen budget intern opvangen en communiceren.',
-        tip: 'Check in Team Delta-kaarten wie er vanaf 16:00 intern inzetbaar is met BHV/EHBO tegen intern tarief, en houd alle 4 posten bemand.',
-        points: 20,
-        situation: 'Om 15:30 valt Tessa Bakker (TD-03) ziek uit op Post 3 (Nooduitgang Oost). De bezetting zakt naar 3/4 (75%), 8 diensturen vallen weg en 8 verzuimuren worden geboekt. Welke maatregel neem je?',
+        id: 'dienstA',
+        name: 'Dienst A · Avondpiek (14:00–22:00)',
+        short: 'Avondpiek 14:00–22:00',
+        outageTime: '16:00',
+        hoursPerSlot: 6,
+        expectedReplHours: 12,
+        expectedTotalHours: 32,
+        maxBudget: 1080,
+        fixedCost: 650, // Sanne 8u (€272) + Bilal 8u (€256) + gewerkte 2u Tessa (€62) + 2u Nadia (€60)
+        fixedPosts: [
+          { id: 'mk', label: 'Post 1: Meldkamer', staff: 'Sanne de Vries (TD-01)', badge: 'BHV · MK · 8u' },
+          { id: 'entree', label: 'Post 2: Hoofdentree', staff: 'Bilal El Amrani (TD-02)', badge: 'BHV · EHBO · 8u' }
+        ],
+        openSlots: [
+          { id: 'slotA', postId: 'nood', label: 'Post 3: Nooduitgang Oost', req: 'BHV of EHBO · geen onboarding wk 3', dropped: 'Tessa (TD-03) ziek 16:00', requireBhvOrEhbo: true, forbidOnboarding: true },
+          { id: 'slotB', postId: 'ronde', label: 'Post 4: Mobiele ronde', req: 'Inzetbaar · rusttijd OK · binnen budget', dropped: 'Nadia (TD-04) uitval 16:00', requireBhvOrEhbo: false, forbidOnboarding: false }
+        ],
+        candidates: [
+          { id: 'TD-07', name: 'Loes Vermeer (TD-07)', info: 'BHV · EHBO · €34/u · reserve vanaf 16:00', bhv: true, ehbo: true, onboarding: false, restOk: true, external: false, rate: 34 },
+          { id: 'TD-05', name: 'Jayden Koster (TD-05)', info: 'Onboarding wk 3 · €26/u · inzetbaar', bhv: false, ehbo: false, onboarding: true, restOk: true, external: false, rate: 26 },
+          { id: 'TD-06', name: 'Karim Haddad (TD-06)', info: 'BHV · MK · €32/u · ochtenddienst gedraaid', bhv: true, ehbo: false, onboarding: false, restOk: false, external: false, rate: 32 },
+          { id: 'EXT-01', name: 'Extern bureau (EXT-01)', info: 'BHV · €52/u · extern zonder vooraf overleg', bhv: true, ehbo: false, onboarding: false, restOk: true, external: true, rate: 52 }
+        ],
+        baseBhv: 2
+      },
+      {
+        id: 'dienstB',
+        name: 'Dienst B · Avondverlenging (15:00–23:00)',
+        short: 'Avondverlenging 15:00–23:00',
+        outageTime: '18:00',
+        hoursPerSlot: 5,
+        expectedReplHours: 10,
+        expectedTotalHours: 32,
+        maxBudget: 1080,
+        fixedCost: 651, // Bilal 8u (€256) + Jayden 8u (€208) + gewerkte 3u Nadia (€90) + 3u Tessa (€97)
+        fixedPosts: [
+          { id: 'mk', label: 'Post 1: Meldkamer', staff: 'Bilal El Amrani (TD-02)', badge: 'BHV · MK · 8u' },
+          { id: 'ronde', label: 'Post 4: Mobiele ronde', staff: 'Jayden Koster (TD-05)', badge: 'Onboarding wk 3 · 8u' }
+        ],
+        openSlots: [
+          { id: 'slotA', postId: 'entree', label: 'Post 2: Hoofdentree', req: 'Inzetbaar · rusttijd OK · binnen budget', dropped: 'Nadia (TD-04) uitval 18:00', requireBhvOrEhbo: false, forbidOnboarding: false },
+          { id: 'slotB', postId: 'nood', label: 'Post 3: Nooduitgang Oost', req: 'BHV of EHBO · geen onboarding wk 3', dropped: 'Tessa (TD-03) ziek 18:00', requireBhvOrEhbo: true, forbidOnboarding: true }
+        ],
+        candidates: [
+          { id: 'TD-01', name: 'Sanne de Vries (TD-01)', info: 'BHV · EHBO · MK · €34/u · inzetbaar 18:00', bhv: true, ehbo: true, onboarding: false, restOk: true, external: false, rate: 34 },
+          { id: 'TD-07', name: 'Loes Vermeer (TD-07)', info: 'BHV · EHBO · €34/u · reserve vanaf 16:00', bhv: true, ehbo: true, onboarding: false, restOk: true, external: false, rate: 34 },
+          { id: 'TD-06', name: 'Karim Haddad (TD-06)', info: 'BHV · MK · €32/u · ochtenddienst gedraaid', bhv: true, ehbo: false, onboarding: false, restOk: false, external: false, rate: 32 },
+          { id: 'EXT-01', name: 'Extern bureau (EXT-01)', info: 'BHV · €52/u · extern zonder vooraf overleg', bhv: true, ehbo: false, onboarding: false, restOk: true, external: true, rate: 52 }
+        ],
+        baseBhv: 1
+      }
+    ];
+
+    // Stappen 2 t/m 7 (MC-beslissingen met GELIJKE, KORTE tekstlengtes zonder subtekst-spoilers;
+    // de juiste optie is bewust NIET systematisch de langste!)
+    const MC_STEPS = [
+      {
+        id: 's2', code: 'B1-K1-W5/W6', pdf: 'p. 9–10', points: 15,
+        title: 'Stap 2 · PBM en bevoegdheid op het voorplein',
+        leerpunt: 'Direct 1-op-1 ingrijpen bij ontbrekende PBM en bevoegdheidsgrenzen bewaken.',
+        tip: 'Toets op fysieke veiligheid (PBM-vest), onboarding-bevoegdheid en sociaal veilige aanspreektoon.',
+        situation: 'Jayden (TD-05, onboarding week 3) staat bij druk verkeer op het voorplein zonder veiligheidsvest en wil alleen een boze bezoeker wegsturen.',
         options: [
-          { id: 'a', ok: true, critical: null, label: 'Interne oproepkracht Loes Vermeer (TD-07 · BHV+EHBO, €34/u) direct op Post 3 inzetten en team plus leidinggevende informeren', sub: 'Herstelt de bezetting met interne BHV/EHBO-dekking en meldt de wijziging direct.' },
-          { id: 'b', ok: true, critical: null, label: 'Nadia (TD-04 · EHBO) doorschuiven naar Post 3, Loes (TD-07) op de Mobiele ronde zetten en het team informeren', sub: 'Interne herverdeling waarbij alle post-eisen en de BHV-norm overeind blijven.' },
-          { id: 'c', ok: false, critical: null, label: 'Direct een extern uitzendbureau inschakelen (€52/u = €416) zonder eerst intern overleg te voeren', sub: 'Regelt snel een externe vervanger zodat het interne team ongewijzigd kan blijven staan.', feedback: 'Begrotingsfout: je overschrijdt de uren-/kostenmarge zonder eerst interne oproepkracht Loes (€34/u) te benutten of met je leidinggevende te overleggen.' },
-          { id: 'd', ok: false, critical: 'safety', label: 'Post 3 (Nooduitgang Oost) tijdens het festival onbemand laten en via de meldkamercamera volgen', sub: 'Voorkomt extra vervangingskosten door de deur op afstand in beeld te houden.', feedback: 'KRITIEKE VEILIGHEIDSFOUT: een onbemande nooduitgang tijdens een piekevenement vormt direct fysiek gevaar. Dit blokkeert het oefencertificaat tot herstel.' }
+          { id: 'a', ok: true, critical: null, label: 'Jayden 1-op-1 zijn vest laten aantrekken en een ervaren collega de escalatie overdragen.', feedback: 'Goed gehandeld: zichtbaarheid hersteld, bevoegdheidsgrens bewaakt en sociale veiligheid beschermd.' },
+          { id: 'b', ok: false, critical: null, label: 'Via het open portofoonkanaal streng melden dat zijn vest mist en Sanne oproepen.', feedback: 'De escalatie wordt opgevangen, maar iemand openbaar over de portofoon afbranden schaadt de sociale veiligheid en je voorbeeldrol.' },
+          { id: 'c', ok: false, critical: 'safety', label: 'Jayden de bezoeker zelfstandig laten aanspreken zonder vest zodat hij direct ervaring opbouwt.', feedback: 'KRITIEKE VEILIGHEIDSFOUT: werken zonder PBM in het verkeer en een week-3 medewerker alleen in een escalatie laten staan blokkeert het certificaat tot herstel.' }
         ]
       },
       {
-        id: 's2', code: 'B1-K1-W5/W6', pdf: 'p. 9–10',
-        title: 'Stap 2 · Taakoverdracht, PBM & bevoegdheid bij opstootje',
-        leerpunt: 'Direct ingrijpen bij ontbrekende PBM en bevoegdheidsgrenzen bewaken.',
-        tip: 'Denk aan zowel de PBM-huisregel (zichtbaarheid) als de bevoegdheidsgrens voor week-3 onboarding én een sociaal veilige toon.',
-        points: 15,
-        situation: 'Tijdens de inloop zie je dat Jayden (TD-05, onboarding week 3) op het drukke voorplein zonder high-visibility veiligheidsvest werkt én alleen een boze bezoeker wil wegsturen. Hoe handel je?',
-        options: [
-          { id: 'a', ok: true, critical: null, label: 'Direct ingrijpen: veiligheidsvest laten aantrekken en ervaren collega Sanne (TD-01) de escalatie laten overnemen', sub: 'Borgt fysieke zichtbaarheid en respecteert de bevoegdheidsgrens in week 3.' },
-          { id: 'b', ok: false, critical: null, label: 'Sanne erbij roepen voor het opstootje en via open portofoon geïrriteerd melden dat Jayden onvoorzichtig werkt', sub: 'Lost het incident snel op en geeft direct een duidelijk signaal aan het hele team.', feedback: 'Je lost het opstootje wel op, maar iemand openbaar over de portofoon afbranden schaadt de sociale veiligheid en je voorbeeldrol. Spreek rustig en 1-op-1 aan.' },
-          { id: 'c', ok: false, critical: 'safety', label: 'Jayden zelfstandig laten doorgaan zonder veiligheidsvest zodat hij praktijkervaring opdoet', sub: 'Laat een nieuwe collega zelf leren omgaan met een lastige situatie aan de entree.', feedback: 'KRITIEKE VEILIGHEIDSFOUT: ontbrekende PBM in het verkeer én een week-3 medewerker alleen in een escalatie laten staan. Dit blokkeert het certificaat tot herstel.' }
-        ]
-      },
-      {
-        id: 's3', code: 'B1-K1-W6', pdf: 'p. 10',
-        title: 'Stap 3 · Voortgang & urenbegroting bewaken',
+        id: 's3', code: 'B1-K1-W6', pdf: 'p. 10', points: 15,
+        title: 'Stap 3 · Voortgang en urenbegroting bewaken',
         leerpunt: 'Urenoverschrijding tijdig melden bij leidinggevende en transparant registreren.',
-        tip: 'Bewaak zowel de fysieke veiligheid van vertrekkende bezoekers als eerlijke, tijdige afstemming over uren boven je marge.',
-        points: 15,
-        situation: 'De hoofdact loopt 1,5 uur uit. De verwachte uren stijgen van 32u naar 38u (+6 uur, boven jouw 5%-marge). Wat doe je?',
+        tip: 'Bewaak zowel de veilige uitstroom van publiek als tijdige melding van begrotingsafwijkingen.',
+        situation: 'Het programma loopt 1,5 uur uit. De verwachte inzet stijgt van 32u naar 38u (+6u, boven jouw 5%-marge).',
         options: [
-          { id: 'a', ok: true, critical: null, label: 'Gerealiseerde uren vergelijken met begroting, direct overleggen met leidinggevende en aanpassing vastleggen in het dienstrapport', sub: 'Houdt de uitstroom veilig én legt de budgetafwijking transparant voor.' },
-          { id: 'b', ok: false, critical: null, label: 'De extra 6 uur niet melden en later verdelen over rustigere diensten in de maandstaat', sub: 'Voorkomt onrust bij de opdrachtgever en houdt de dienstregistratie gelijkmatig.', feedback: 'Volgens B1-K1-W6 meld je mogelijke afwijkingen van de begroting tijdig bij je leidinggevende en registreer je eerlijk volgens bedrijfsprocedures.' },
-          { id: 'c', ok: false, critical: 'safety', label: 'Om 22:00 stipt alle posten sluiten en het team naar huis sturen terwijl 800 bezoekers nog uitstromen', sub: 'Zorgt dat de gerealiseerde uren precies binnen de begrote 32 uur blijven.', feedback: 'KRITIEKE VEILIGHEIDSFOUT: het terrein onbeheerd achterlaten tijdens uitstroom veroorzaakt ernstig veiligheidsrisico. Dit blokkeert het certificaat tot herstel.' }
+          { id: 'a', ok: true, critical: null, label: 'Urenverschil direct melden bij je leidinggevende en de uitloop vastleggen in het dienstrapport.', feedback: 'Juist volgens B1-K1-W6: transparante begrotingsbewaking met behoud van veilige uitstroom.' },
+          { id: 'b', ok: false, critical: null, label: 'De zes extra uren stilzwijgend verspreiden over rustige diensten later deze maandstaat.', feedback: 'Afwijkingen verbergen is in strijd met consciëntieuze begrotingsbewaking en betrouwbare registratie.' },
+          { id: 'c', ok: false, critical: 'safety', label: 'Stipt op eindtijd alle posten sluiten terwijl bezoekers nog op het terrein lopen.', feedback: 'KRITIEKE VEILIGHEIDSFOUT: het terrein onbeheerd achterlaten tijdens publieksuitstroom blokkeert het certificaat tot herstel.' }
         ]
       },
       {
-        id: 's4', code: 'B1-K1-W2', pdf: 'p. 8',
-        title: 'Stap 4 · Kort coachings- en vitaliteitsgesprek na de piek',
-        leerpunt: 'Coachen met LSD, aandacht voor vitaliteit en constructieve feedforward.',
-        tip: 'Een goed nagesprek combineert actief luisteren (LSD), oprechte aandacht voor welzijn, een compliment én een eerlijke leerafspraak.',
-        points: 15,
-        situation: 'Na de piekdrukte spreek je Jayden (TD-05) 1-op-1. Hij schrok van het opstootje en twijfelt over zijn inzet. Hoe reageer je?',
+        id: 's4', code: 'B1-K1-W2', pdf: 'p. 8', points: 15,
+        title: 'Stap 4 · Nagesprek over welzijn en begeleiding',
+        leerpunt: 'Coachen met LSD, aandacht voor vitaliteit en een concrete feedforward-afspraak.',
+        tip: 'Combineer open luisteren (LSD), welzijnscheck, compliment en een concrete leerafspraak.',
+        situation: 'Na de piek spreek je Jayden (TD-05) 1-op-1. Hij schrok van het opstootje en twijfelt of hij het goed doet.',
         options: [
-          { id: 'a', ok: true, critical: null, label: 'Luister zonder oordeel (LSD), vraag hoe hij zich voelt, geef compliment op zijn start en maak een feedforward-afspraak met maatje Sanne', sub: 'Combineert aandacht voor vitaliteit met eerlijke feedback en een concrete oefenstap.' },
-          { id: 'b', ok: false, critical: null, label: 'Zeg kort dat er nu geen tijd is om na te praten en dat hij morgen beter op vest en protocol moet letten', sub: 'Houdt de afronding van de dienst kort en zakelijk gericht op morgen.', feedback: 'Zonder aandacht voor welzijn en concrete feedforward raakt een nieuwe medewerker gedemotiveerd. Gebruik LSD en geef opbouwende feedback.' },
-          { id: 'c', ok: false, critical: null, label: 'Stel hem gerust dat alles foutloos ging en laat het ontbrekende veiligheidsvest onbesproken', sub: 'Voorkomt dat hij zich na een drukke dienst onzeker voelt over zijn functioneren.', feedback: 'Eerlijke, constructieve feedback is nodig om veilig te leren werken. Combineer een compliment met een heldere leerafspraak.' }
+          { id: 'a', ok: true, critical: null, label: 'Open luisteren naar zijn ervaring, sterk punt benoemen en oefenronde inplannen.', feedback: 'Sterk coachingsgesprek: aandacht voor vitaliteit, eerlijke feedback en passende feedforward.' },
+          { id: 'b', ok: false, critical: null, label: 'Kort afronden dat napraten niet nodig is en hem streng op het protocol wijzen voor morgen.', feedback: 'Zonder aandacht voor welzijn en concrete steun verliest een nieuwe medewerker vertrouwen en motivatie.' },
+          { id: 'c', ok: false, critical: null, label: 'Hem geruststellen dat alles foutloos ging en het ontbrekende veiligheidsvest niet meer noemen.', feedback: 'Veiligheidsfouten verzwijgen voorkomt dat de medewerker leert; eerlijke feedback blijft nodig.' }
         ]
       },
       {
-        id: 's5a', code: 'P1-K1-W1', pdf: 'p. 13 (1/3 P1)',
-        title: 'Stap 5A · Personeelsbehoefte & werving/selectie',
-        leerpunt: 'Cijfermatig personeelsadvies met objectieve, non-discriminerende criteria.',
-        tip: 'Toets op zowel cijfermatige/kwalitatieve onderbouwing als gelijke behandeling (geen vooroordelen in selectiecriteria).',
-        points: 12,
-        situation: 'Voor de komende zomerfestivals adviseer je HR en je leidinggevende over tijdelijke opschaling. Welk voorstel lever je aan?',
+        id: 's5a', code: 'P1-K1-W1', pdf: 'p. 13 (1/3 P1)', points: 10,
+        title: 'Stap 5A · Personeelsbehoefte en werving (P1-W1)',
+        leerpunt: 'Feitelijk onderbouwd personeelsadvies met objectieve, non-discriminerende selectiecriteria.',
+        tip: 'Onderbouw uren én kwalificaties feitelijk en sluit vooroordelen in selectiecriteria uit.',
+        situation: 'Voor het vervolgseizoen adviseer je HR en je leidinggevende over tijdelijke opschaling van Team Delta.',
         options: [
-          { id: 'a', ok: true, critical: null, label: 'Cijfermatig onderbouwd advies (+24 u/wk, min. 1 BHV/MK-bevoegde) met objectieve, functie-relevante selectiecriteria', sub: 'Verbindt roosterdata aan meetbare diploma- en beschikbaarheidseisen.' },
-          { id: 'b', ok: false, critical: null, label: 'Kort bericht sturen dat het druk wordt en HR vragen om enkele extra krachten te regelen', sub: 'Laat de exacte urenberekening en functie-eisen volledig over aan de afdeling HR.', feedback: 'In P1-K1-W1 onderbouw je je advies met concrete feiten en stel je duidelijke, passende selectiecriteria op.' },
-          { id: 'c', ok: false, critical: 'privacy', label: 'Selectiecriterium toevoegen: “Alleen jonge mannelijke kandidaten onder 30 jaar zonder gezinsverplichtingen”', sub: 'Richt de werving op snelle inzetbaarheid tijdens late festivalavonden.', feedback: 'KRITIEKE PRIVACY-/INTEGRITEITSFOUT: discriminerende selectiecriteria en inmenging in privésituatie schenden ethische maatstaven en gelijke behandeling (Awgb). Dit blokkeert het certificaat tot herstel.' }
+          { id: 'a', ok: true, critical: null, label: 'Uren- en BHV-tekort cijfermatig onderbouwen met objectieve, functie-relevante criteria.', feedback: 'Sterk advies volgens P1-K1-W1: feitelijk onderbouwd, integer en objectief.' },
+          { id: 'b', ok: false, critical: null, label: 'Kort melden dat het drukker wordt en HR zelf laten bepalen wie geworven wordt.', feedback: 'Mist eigen kwantitatieve/kwalitatieve analyse en duidelijke selectiecriteria.' },
+          { id: 'c', ok: false, critical: 'privacy', label: 'Extra eis opnemen dat kandidaten jonger dan dertig jaar zijn zonder zorgtaken voor een gezin.', feedback: 'KRITIEKE PRIVACY-/INTEGRITEITSFOUT: discriminerende selectiecriteria schenden ethische maatstaven en gelijke behandeling (Awgb) en blokkeren het certificaat.' }
         ]
       },
       {
-        id: 's5b', code: 'P1-K1-W2', pdf: 'p. 13–14 (1/3 P1)',
-        title: 'Stap 5B · AVG-conforme dossier- & POP-vastlegging',
+        id: 's5b', code: 'P1-K1-W2', pdf: 'p. 13–14 (1/3 P1)', points: 10,
+        title: 'Stap 5B · AVG-dossier en POP vastleggen (P1-W2)',
         leerpunt: 'AVG-proof verzuim registreren (geen diagnose) en POP met medewerkerinspraak.',
-        tip: 'Wat mag een werkgever wél en níet noteren bij een ziekmelding (AVG), en welke rol heeft de medewerker bij een POP?',
-        points: 12,
-        situation: 'Je werkt de personeelsadministratie bij na Tessa’s ziekmelding en Jaydens leerafspraak. Welke registratie kies je?',
+        tip: 'Noteer nooit een medische oorzaak bij verzuim en geef de medewerker altijd inzage in het POP.',
+        situation: 'Je werkt na de dienst het verzuim van Tessa (TD-03) en de leerafspraak van Jayden (TD-05) bij.',
         options: [
-          { id: 'a', ok: true, critical: null, label: 'Registreer bij Tessa uitsluitend ziekmeldingsdatum en 8 verzuimuren (geen medische oorzaak) en leg Jaydens POP vast mét inzage en inspraak', sub: 'Houdt verzuimgegevens zakelijk en betrekt de medewerker bij zijn ontwikkelplan.' },
-          { id: 'b', ok: false, critical: null, label: 'Tessa’s verzuimuren nog niet invoeren en Jaydens leerafspraak alleen in je eigen notitieboekje bewaren', sub: 'Beperkt administratie tot het minimum tijdens de festivalweek.', feedback: 'Volgens P1-K1-W2 houd je verzuim en POP accuraat bij volgens bedrijfsprocedures mét inzicht en inspraak voor de medewerker.' },
-          { id: 'c', ok: false, critical: 'privacy', label: 'In Tessa’s personeelsdossier noteren: “Ziekgemeld wegens migraine-aanval en medicijngebruik” en dit delen in de teamapp', sub: 'Geeft HR en collega’s direct volledig inzicht in de reden van haar uitval.', feedback: 'KRITIEKE PRIVACYFOUT (AVG): een leidinggevende mag nooit medische klachten of medicatie vastleggen of delen met collega’s. Dit blokkeert het certificaat tot herstel.' }
+          { id: 'a', ok: true, critical: null, label: 'Uitsluitend verzuimdatum en uren registreren en Jaydens POP vastleggen met zijn eigen inzage.', feedback: 'Volledig AVG-conform en respectvol volgens P1-K1-W2.' },
+          { id: 'b', ok: false, critical: null, label: 'Verzuimuren uitstellen en de leerafspraak alleen in je eigen notitieboekje bewaren.', feedback: 'Onvolledige personeelsadministratie zonder inzage en inspraak voor de medewerker.' },
+          { id: 'c', ok: false, critical: 'privacy', label: 'Migraine en medicijnen van Tessa in haar dossier zetten en delen met de ploeg.', feedback: 'KRITIEKE PRIVACYFOUT (AVG): een leidinggevende mag nooit medische klachten vastleggen of delen; dit blokkeert het certificaat tot herstel.' }
         ]
       },
       {
-        id: 's5c', code: 'P1-K1-W3', pdf: 'p. 14 (1/3 P1)',
-        title: 'Stap 5C · Beoordelen & ontwikkelvoorstel',
-        leerpunt: 'Goed functioneren complimenteren én passend opleidingsvoorstel formuleren.',
-        tip: 'In P1-K1-W3 waardeer je sterke prestaties expliciet én vertaal je observaties naar een haalbaar opleidingsvoorstel.',
-        points: 11,
-        situation: 'Tot slot lever je beoordelingsinput en een ontwikkelvoorstel aan je leidinggevende op basis van de piekdienst.',
+        id: 's5c', code: 'P1-K1-W3', pdf: 'p. 14 (1/3 P1)', points: 10,
+        title: 'Stap 5C · Beoordelen en ontwikkelen (P1-W3)',
+        leerpunt: 'Goed functioneren complimenteren én een passend opleidingsvoorstel formuleren.',
+        tip: 'Benoem zowel sterke prestaties als concrete, haalbare maatregelen voor medewerker of team.',
+        situation: 'Tot slot lever je beoordelingsinput en een ontwikkelvoorstel aan op basis van de piekdienst.',
         options: [
-          { id: 'a', ok: true, critical: null, label: 'Complimenteer Sanne (TD-01) feitelijk op haar piekbegeleiding en doe een kernachtig voorstel voor praktijkcoaching (Jayden) + teamtraining de-escalatie', sub: 'Benoemt sterke prestaties én vertaalt observaties naar een concreet scholingsvoorstel.' },
-          { id: 'b', ok: false, critical: null, label: 'Alleen de aandachtspunten bij Jayden rapporteren en geen compliment of opleidingsvoorstel opnemen', sub: 'Houdt de rapportage kort door enkel afwijkingen ten opzichte van de norm te melden.', feedback: 'In P1-K1-W3 complimenteer je goed functioneren én bedenk je passende maatregelen om functioneren en ontwikkelkansen te vergroten.' }
+          { id: 'a', ok: true, critical: null, label: 'Sanne feitelijk complimenteren en gerichte coaching met teamtraining voorstellen.', feedback: 'Compleet volgens P1-K1-W3: terechte waardering én scherp, haalbaar ontwikkelvoorstel.' },
+          { id: 'b', ok: false, critical: null, label: 'Alleen de aandachtspunten van Jayden noteren zonder compliment of opleidingsvoorstel.', feedback: 'Eenzijdige rapportage zonder compliment voor goed functioneren en zonder ontwikkelmaatregel.' },
+          { id: 'c', ok: false, critical: null, label: 'Het hele team verplichten vijf extra vrije avonden te trainen naast het vaste dienstrooster.', feedback: 'Houdt onvoldoende rekening met vitaliteit en duurzame inzetbaarheid van het team.' }
         ]
       }
     ];
 
+    const ALL_STEP_META = [
+      { id: 's1', code: 'B1-K1-W5', pdf: 'p. 9–10', points: 25, title: 'Stap 1 · Twee posten herbezetten & uren controleren', leerpunt: 'Zelf twee uitgevallen posten binnen huisregels herbezetten en vervangingsuren controleren.' }
+    ].concat(MC_STEPS);
+
     let state = null;
 
-    function initState() {
+    function initState(shiftIdx) {
+      const sIdx = typeof shiftIdx === 'number' ? shiftIdx : 0;
       const optOrders = {};
-      STEPS.forEach((st) => { optOrders[st.id] = K.shuffle(st.options); });
+      MC_STEPS.forEach((st) => { optOrders[st.id] = K.shuffle(st.options); });
       state = {
-        idx: 0,
-        answers: {},
-        pendingWrong: null,
+        shiftIdx: sIdx,
+        idx: 0, // 0 = s1 (rooster+uren), 1..6 = MC_STEPS[0..5]
+        slotAssign: { slotA: '', slotB: '' },
+        hoursInput: { repl: '', total: '', budgetStatus: '' },
+        s1Attempts: 0,
+        s1PendingFail: false,
+        stepAttempts: {}, // stepId -> aantal foute pogingen
+        answers: {}, // stepId -> { earned, ok, critical, recovered, attempts }
+        pendingWrong: null, // { stepId, opt }
         optOrders,
         errors: 0,
         finished: false,
@@ -1823,10 +1873,75 @@ body.embed-mode .rules-accordion summary {
       };
     }
 
+    function currentShift() {
+      return SHIFTS[state.shiftIdx];
+    }
+
+    function calcS1Live() {
+      const sh = currentShift();
+      const cA = sh.candidates.find((c) => c.id === state.slotAssign.slotA) || null;
+      const cB = sh.candidates.find((c) => c.id === state.slotAssign.slotB) || null;
+      const filled = (cA ? 1 : 0) + (cB ? 1 : 0);
+      const occupied = 2 + filled;
+      const replHrs = filled * sh.hoursPerSlot;
+      const totalHrs = (32 - 2 * sh.hoursPerSlot) + replHrs;
+      const extraCost = (cA ? cA.rate * sh.hoursPerSlot : 0) + (cB ? cB.rate * sh.hoursPerSlot : 0);
+      const totalCost = sh.fixedCost + extraCost;
+      const bhvTotal = sh.baseBhv + (cA && cA.bhv ? 1 : 0) + (cB && cB.bhv ? 1 : 0);
+      return { cA, cB, filled, occupied, replHrs, totalHrs, totalCost, bhvTotal };
+    }
+
+    function validateStep1() {
+      const sh = currentShift();
+      const live = calcS1Live();
+      if (!live.cA || !live.cB) {
+        return { ok: false, critical: 'safety', title: 'Nog niet beide uitgevallen posten herbezet', text: 'Wijs eerst aan beide open posten een medewerker toe én vul de urencontrole in.' };
+      }
+      if (live.cA.id === live.cB.id) {
+        return { ok: false, critical: 'safety', title: 'Dubbele inzet op twee posten', text: 'Eén medewerker kan niet tegelijk op beide uitgevallen posten staan. Kies twee verschillende collega’s.' };
+      }
+      if (!live.cA.restOk || !live.cB.restOk) {
+        return { ok: false, critical: 'safety', title: 'Rusttijd-huisregel overtreden (Karim TD-06)', text: 'Karim heeft de ochtenddienst al gedraaid en mag niet aansluitend een avonddienst draaien (controleer in de praktijk ATW/cao). Vervang Karim door een beschikbare collega.' };
+      }
+      if (live.cA.external || live.cB.external) {
+        return { ok: false, critical: null, title: 'Begrotings- en bevoegdheidsfout: extern bureau zonder overleg', text: 'Extern inhuren (€52/u) overschrijdt de maximale dienstbegroting (€' + live.totalCost + ' > €' + sh.maxBudget + '). Gebruik eerst beschikbare interne collega’s.' };
+      }
+      // Check post-specifieke eisen
+      const pairs = [[sh.openSlots[0], live.cA], [sh.openSlots[1], live.cB]];
+      for (const [slot, cand] of pairs) {
+        if (slot.forbidOnboarding && cand.onboarding) {
+          return { ok: false, critical: 'safety', title: 'Bevoegdheidsfout op ' + slot.label, text: cand.name + ' zit in onboarding week 3 en mag volgens de huisregels niet op ' + slot.label + ' staan.' };
+        }
+        if (slot.requireBhvOrEhbo && !cand.bhv && !cand.ehbo) {
+          return { ok: false, critical: 'safety', title: 'BHV/EHBO vereist op ' + slot.label, text: cand.name + ' heeft geen BHV- of EHBO-certificaat voor ' + slot.label + '.' };
+        }
+      }
+      if (live.bhvTotal < 2) {
+        return { ok: false, critical: 'safety', title: 'Onvoldoende BHV-dekking (' + live.bhvTotal + '/2)', text: 'Tijdens de festivaldienst zijn minimaal 2 BHV-gecertificeerde medewerkers vereist.' };
+      }
+      // Controleer de eigen urencontrole van de student!
+      const replVal = parseInt(state.hoursInput.repl, 10);
+      const totVal = parseInt(state.hoursInput.total, 10);
+      const budVal = state.hoursInput.budgetStatus;
+      if (Number.isNaN(replVal) || Number.isNaN(totVal) || !budVal) {
+        return { ok: false, critical: null, title: 'Urencontrole nog niet volledig ingevuld', text: 'Bereken en vul zowel de vervangingsuren, de totaal gedekte diensturen als de budgetstatus in.' };
+      }
+      if (replVal !== sh.expectedReplHours) {
+        return { ok: false, critical: null, title: 'Vervangingsuren kloppen niet (' + replVal + 'u ingevuld)', text: 'Reken opnieuw voor ' + sh.short + ': 2 uitgevallen posten × ' + sh.hoursPerSlot + ' uur vanaf ' + sh.outageTime + ' = ' + sh.expectedReplHours + ' vervangingsuren.' };
+      }
+      if (totVal !== sh.expectedTotalHours) {
+        return { ok: false, critical: null, title: 'Totaal gedekte diensturen kloppen niet (' + totVal + 'u)', text: 'Met alle 4 posten gedekt over een volledige 8-uursdienst kom je uit op ' + sh.expectedTotalHours + ' gedekte diensturen.' };
+      }
+      if (budVal !== 'binnen') {
+        return { ok: false, critical: null, title: 'Budgetbeoordeling klopt niet', text: 'Met € ' + live.totalCost + ' blijf je onder het maximum van € ' + sh.maxBudget + ' (binnen budget).' };
+      }
+      return { ok: true, live };
+    }
+
     function computeSummary() {
       let score = 0;
       const openCritical = [];
-      STEPS.forEach((st) => {
+      ALL_STEP_META.forEach((st) => {
         const ans = state.answers[st.id];
         if (!ans) return;
         score += ans.earned;
@@ -1835,25 +1950,28 @@ body.embed-mode .rules-accordion summary {
         }
       });
       const pct = Math.min(100, Math.round(score));
-      const hasOpenSafety = openCritical.some((c) => c.kind === 'safety');
+      const s1Ans = state.answers.s1;
+      const rosterValid = Boolean(s1Ans && (s1Ans.ok || s1Ans.recovered));
+      const hasOpenSafety = openCritical.some((c) => c.kind === 'safety') || (state.finished && !rosterValid);
       const hasOpenPrivacy = openCritical.some((c) => c.kind === 'privacy');
       const passedScore = pct >= 80;
-      const certUnlocked = state.finished && passedScore && openCritical.length === 0;
-      return { pct, openCritical, hasOpenSafety, hasOpenPrivacy, passedScore, certUnlocked };
+      // Certificaat ALLEEN bij >=80%, 0 open kritieke fouten ÉN een geldig herbezet rooster+uren!
+      const certUnlocked = state.finished && passedScore && openCritical.length === 0 && rosterValid;
+      return { pct, openCritical, hasOpenSafety, hasOpenPrivacy, passedScore, rosterValid, certUnlocked };
     }
 
     function renderSVG(sum) {
-      const s1Ans = state.answers.s1;
-      const postCovered = s1Ans ? (s1Ans.ok || s1Ans.recovered || s1Ans.optId === 'c') : false;
-      const occTxt = postCovered ? '4/4 (100%)' : '3/4 (75% · Ziek)';
+      const sh = currentShift();
+      const live = calcS1Live();
+      const s1Done = Boolean(state.answers.s1 && (state.answers.s1.ok || state.answers.s1.recovered));
+      const postCovered = s1Done || live.occupied === 4;
+      const occTxt = live.occupied + '/4 (' + (live.occupied * 25) + '%)';
       const safetyOk = !sum.hasOpenSafety;
       const privacyOk = !sum.hasOpenPrivacy;
 
-      // 100% zuivere vector-iconen in de SVG (geen losse Unicode emoji's!)
       const safetyIcon = safetyOk
         ? '<path d="M492 94 l3 3 6-6" fill="none" stroke="#86EFAC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
         : '<polygon points="494,87 500,87 504,91 504,97 500,101 494,101 490,97 490,91" fill="none" stroke="#FDBA74" stroke-width="1.8"/><line x1="497" y1="90.5" x2="497" y2="95.5" stroke="#FDBA74" stroke-width="1.8"/><circle cx="497" cy="98" r="1" fill="#FDBA74"/>';
-
       const privacyIcon = privacyOk
         ? '<path d="M492 134 l3 3 6-6" fill="none" stroke="#86EFAC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
         : '<rect x="492" y="133" width="10" height="8" rx="1.5" fill="none" stroke="#E9D5FF" stroke-width="1.7"/><path d="M494 133 v-2.5 a3 3 0 0 1 6 0 v2.5" fill="none" stroke="#E9D5FF" stroke-width="1.7"/>';
@@ -1861,25 +1979,26 @@ body.embed-mode .rules-accordion summary {
       return (
         '<svg viewBox="0 0 850 232" role="img" aria-label="Festival commandocentrum Zomerfestival ArenaPark">' +
           '<rect x="0" y="0" width="850" height="232" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.5"></rect>' +
-          '<text x="24" y="30" font-size="13.5" font-weight="800" fill="#FFFFFF">FESTIVAL-COMMANDOCENTRUM · ZOMERFESTIVAL ARENAPARK</text>' +
+          '<text x="24" y="30" font-size="13" font-weight="800" fill="#FFFFFF">COMMANDOCENTRUM · ' + K.esc(sh.name.toUpperCase()) + '</text>' +
           '<text x="660" y="30" font-size="12" font-weight="800" fill="' + (sum.pct >= 80 ? '#86EFAC' : '#FDE047') + '">SCORE: ' + sum.pct + '% (NORM ≥80%)</text>' +
 
           '<rect x="24" y="44" width="246" height="122" rx="9" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>' +
-          '<text x="36" y="61" font-size="9.5" font-weight="800" fill="#94A3B8">TERREINOVERZICHT (LIVE PINS)</text>' +
+          '<text x="36" y="61" font-size="9.5" font-weight="800" fill="#94A3B8">TERREINOVERZICHT (2 OPEN POSTEN)</text>' +
           '<rect x="78" y="68" width="136" height="22" rx="4" fill="#334155"/>' +
           '<text x="146" y="83" text-anchor="middle" font-size="9" font-weight="800" fill="#E2E8F0">HOOFDPODIUM</text>' +
           '<rect x="44" y="96" width="204" height="44" rx="6" fill="#0B1220" stroke="#475569" stroke-dasharray="4 3"/>' +
-          '<text x="146" y="121" text-anchor="middle" font-size="9" fill="#94A3B8">Publieksplein (800 bezoekers)</text>' +
+          '<text x="146" y="121" text-anchor="middle" font-size="9" fill="#94A3B8">Uitval vanaf ' + K.esc(sh.outageTime) + ' (' + sh.hoursPerSlot + 'u/post)</text>' +
           '<circle cx="56" cy="80" r="6" fill="#22C55E"/><text x="56" y="96" text-anchor="middle" font-size="7.5" fill="#CBD5E1">MK</text>' +
-          '<circle class="' + (!safetyOk ? 'svg-pulse' : '') + '" cx="146" cy="148" r="6" fill="' + (safetyOk ? '#22C55E' : '#F97316') + '"/><text x="146" y="161" text-anchor="middle" font-size="7.5" fill="#CBD5E1">Entree</text>' +
-          '<circle class="' + (!postCovered ? 'svg-pulse' : '') + '" cx="238" cy="116" r="6.5" fill="' + (postCovered ? '#22C55E' : '#F97316') + '"/><text x="238" y="133" text-anchor="middle" font-size="7.5" fill="' + (postCovered ? '#86EFAC' : '#FDBA74') + '">Nood</text>' +
+          '<circle class="' + (!live.cA ? 'svg-pulse' : '') + '" cx="146" cy="148" r="6" fill="' + (live.cA ? '#22C55E' : '#F97316') + '"/><text x="146" y="161" text-anchor="middle" font-size="7.5" fill="#CBD5E1">' + K.esc(sh.openSlots[0].postId === 'entree' ? 'Entree' : 'Nood') + '</text>' +
+          '<circle class="' + (!live.cB ? 'svg-pulse' : '') + '" cx="238" cy="116" r="6.5" fill="' + (live.cB ? '#22C55E' : '#F97316') + '"/><text x="238" y="133" text-anchor="middle" font-size="7.5" fill="' + (live.cB ? '#86EFAC' : '#FDBA74') + '">' + K.esc(sh.openSlots[1].postId === 'ronde' ? 'Ronde' : 'Nood') + '</text>' +
 
-          '<rect x="284" y="44" width="174" height="122" rx="9" fill="#1E293B" stroke="' + (postCovered ? '#22C55E' : '#F97316') + '" stroke-width="2"/>' +
-          '<circle class="' + (!postCovered ? 'svg-pulse' : '') + '" cx="304" cy="64" r="6" fill="' + (postCovered ? '#22C55E' : '#F97316') + '"/>' +
-          '<text x="318" y="68" font-size="10" font-weight="800" fill="#94A3B8">BEZETTING</text>' +
-          '<text x="298" y="98" font-size="14" font-weight="800" fill="' + (postCovered ? '#86EFAC' : '#FDBA74') + '">' + K.esc(occTxt) + '</text>' +
-          '<text x="298" y="118" font-size="9.8" fill="#FDE047">8u verzuim Tessa (TD-03)</text>' +
-          '<text x="298" y="148" font-size="9.5" fill="#CBD5E1">Oproep Loes (TD-07) gereed</text>' +
+          '<rect x="284" y="44" width="174" height="122" rx="9" fill="#1E293B" stroke="' + (s1Done ? '#22C55E' : '#F97316') + '" stroke-width="2"/>' +
+          '<circle class="' + (!postCovered ? 'svg-pulse' : '') + '" cx="304" cy="64" r="6" fill="' + (s1Done ? '#22C55E' : '#F97316') + '"/>' +
+          '<text x="318" y="68" font-size="10" font-weight="800" fill="#94A3B8">BEZETTING &amp; UREN</text>' +
+          '<text x="298" y="96" font-size="13.5" font-weight="800" fill="' + (live.occupied === 4 ? '#86EFAC' : '#FDBA74') + '">' + K.esc(occTxt) + '</text>' +
+          '<text x="298" y="116" font-size="9.6" fill="#FDE047">' + (s1Done ? ('Vervanging: ' + live.replHrs + 'u · 32u gedekt') : ('Open posten: ' + live.filled + '/2 gekozen')) + '</text>' +
+          '<text x="298" y="134" font-size="9.6" fill="#CBD5E1">Kosten: € ' + live.totalCost + ' / € ' + sh.maxBudget + '</text>' +
+          '<text x="298" y="151" font-size="9.2" fill="' + (live.bhvTotal >= 2 ? '#86EFAC' : '#FDBA74') + '">BHV in dienst: ' + live.bhvTotal + ' / min. 2</text>' +
 
           '<rect x="470" y="44" width="174" height="122" rx="9" fill="#1E293B" stroke="' + (safetyOk && privacyOk ? '#22C55E' : (!privacyOk ? '#A855F7' : '#F97316')) + '" stroke-width="2"/>' +
           '<text x="484" y="66" font-size="10" font-weight="800" fill="#94A3B8">KRITIEKE POORTEN</text>' +
@@ -1892,11 +2011,11 @@ body.embed-mode .rules-accordion summary {
 
           '<rect x="656" y="44" width="170" height="122" rx="9" fill="#1E293B" stroke="' + (sum.certUnlocked ? '#22C55E' : '#38BDF8') + '" stroke-width="2"/>' +
           '<text x="670" y="66" font-size="10" font-weight="800" fill="#94A3B8">OEFENCERTIFICAAT</text>' +
-          '<text x="670" y="98" font-size="12.5" font-weight="800" fill="' + (sum.certUnlocked ? '#86EFAC' : '#7DD3FC') + '">' + (sum.certUnlocked ? 'ONTGRENDELD' : (state.finished ? 'GEBLOKKEERD / <80%' : 'IN UITVOERING')) + '</text>' +
-          '<text x="670" y="122" font-size="9.5" fill="#CBD5E1">Eis: ≥80% score</text>' +
-          '<text x="670" y="139" font-size="9.5" fill="#CBD5E1">+ 0 open blokkades</text>' +
+          '<text x="670" y="98" font-size="12.2" font-weight="800" fill="' + (sum.certUnlocked ? '#86EFAC' : '#7DD3FC') + '">' + (sum.certUnlocked ? 'ONTGRENDELD' : (state.finished ? 'NIET VRIJGEGEVEN' : 'IN UITVOERING')) + '</text>' +
+          '<text x="670" y="122" font-size="9.4" fill="#CBD5E1">Eis: ≥80% + passend rooster</text>' +
+          '<text x="670" y="139" font-size="9.4" fill="#CBD5E1">+ 0 open blokkades</text>' +
 
-          STEPS.map((st, i) => {
+          ALL_STEP_META.map((st, i) => {
             const cx = 64 + i * 120;
             const ans = state.answers[st.id];
             const isCur = (!state.finished && i === state.idx) || state.repairModeStepId === st.id;
@@ -1914,17 +2033,17 @@ body.embed-mode .rules-accordion summary {
     }
 
     function renderBreakdownTable() {
-      const rows = STEPS.map((st) => {
+      const rows = ALL_STEP_META.map((st) => {
         const ans = state.answers[st.id] || { earned: 0, ok: false, critical: null, recovered: false };
         let badge = '<span class="badge badge-warn">Aandachtspunt</span>';
         if (ans.critical && !ans.recovered) {
           badge = ans.critical === 'privacy'
             ? '<span class="badge badge-privacy">AVG-blokkade</span>'
-            : '<span class="badge badge-alarm">Veiligheidsblokkade</span>';
+            : '<span class="badge badge-alarm">Veiligheids-/roosterblokkade</span>';
         } else if (ans.ok && !ans.recovered) {
           badge = '<span class="badge badge-ok">Volledig</span>';
         } else if (ans.recovered) {
-          badge = '<span class="badge badge-info">Hersteld (75%)</span>';
+          badge = '<span class="badge badge-info">' + (ans.earned > 0 ? 'Hersteld (40%)' : 'Hersteld (0 pt · 2+ fout)') + '</span>';
         }
         return (
           '<tr>' +
@@ -1948,8 +2067,9 @@ body.embed-mode .rules-accordion summary {
     }
 
     function renderCertificate(sum) {
+      const sh = currentShift();
       const logoSrc = window.KD23422_LOGO || '';
-      const wpSummary = STEPS.map((st) => {
+      const wpSummary = ALL_STEP_META.map((st) => {
         const a = state.answers[st.id] || { earned: 0 };
         return st.code + ': ' + a.earned + '/' + st.points;
       }).join(' · ');
@@ -1966,104 +2086,164 @@ body.embed-mode .rules-accordion summary {
             '</div>' +
           '</div>' +
           '<h2 class="cert-title">Oefencertificaat — Leidinggeven op basis van vakmanschap</h2>' +
-          '<p style="margin-top:0;color:#5C6775;">Hierbij wordt verklaard dat onderstaande student de afsluitende praktijkopdracht <strong>Zomerfestival ArenaPark (Team Delta)</strong> met goed gevolg heeft afgerond.</p>' +
+          '<p style="margin-top:0;color:#5C6775;">Hierbij wordt verklaard dat onderstaande student de afsluitende praktijkopdracht <strong>Zomerfestival ArenaPark — ' + K.esc(sh.short) + ' (Team Delta)</strong> met goed gevolg heeft afgerond.</p>' +
           '<div class="cert-form">' +
-            '<div>' +
-              '<label for="cert-name">Naam student (voor inlevering in Canvas)</label>' +
-              '<input id="cert-name" type="text" placeholder="Vul je volledige naam in" value="' + K.esc(state.studentName) + '" data-cert-field="studentName">' +
-            '</div>' +
-            '<div>' +
-              '<label for="cert-class">Klas / groep (optioneel)</label>' +
-              '<input id="cert-class" type="text" placeholder="Bijv. VHC-P1-4A" value="' + K.esc(state.studentClass) + '" data-cert-field="studentClass">' +
-            '</div>' +
-            '<div>' +
-              '<label for="cert-date">Datum</label>' +
-              '<input id="cert-date" type="date" value="' + K.esc(state.certDate) + '" data-cert-field="certDate">' +
-            '</div>' +
+            '<div><label for="cert-name">Naam student (voor inlevering in Canvas)</label><input id="cert-name" type="text" placeholder="Vul je volledige naam in" value="' + K.esc(state.studentName) + '" data-cert-field="studentName"></div>' +
+            '<div><label for="cert-class">Klas / groep (optioneel)</label><input id="cert-class" type="text" placeholder="Bijv. VHC-P1-4A" value="' + K.esc(state.studentClass) + '" data-cert-field="studentClass"></div>' +
+            '<div><label for="cert-date">Datum</label><input id="cert-date" type="date" value="' + K.esc(state.certDate) + '" data-cert-field="certDate"></div>' +
           '</div>' +
           '<div class="cert-stats">' +
             '<div><div class="meter-label">Kwalificatiedossier</div><strong>KD 23422 (Gewijzigd 2025)</strong></div>' +
             '<div><div class="meter-label">Profiel &amp; opleidingscode</div><strong>P1 (27047) · mbo-niv. 4</strong></div>' +
             '<div><div class="meter-label">Eindscore praktijkopdracht</div><strong style="color:#15803D;font-size:1.15rem;">' + sum.pct + '% (norm ≥ 80%)</strong></div>' +
-            '<div><div class="meter-label">Veiligheid &amp; AVG-poort</div><strong style="color:#15803D;">Alle controles behaald</strong></div>' +
+            '<div><div class="meter-label">Rooster, veiligheid &amp; AVG</div><strong style="color:#15803D;">Alle controles behaald</strong></div>' +
           '</div>' +
           '<p style="font-size:0.82rem;color:#475569;margin:8px 0 4px;"><strong>Score per werkproces:</strong> ' + K.esc(wpSummary) + '</p>' +
           '<p style="font-size:0.8rem;color:#5C6775;margin:0 0 14px;">Fictieve oefencasus Team Delta — controleer in de beroepspraktijk altijd actuele wet- en regelgeving (Arbowet, ATW, AVG, Awgb, Wpbr).</p>' +
           '<div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;">' +
             '<button type="button" class="btn btn-primary" data-print-cert>' + K.icon('printer', 'ui-ico-sm') + ' Printen / Opslaan als PDF</button>' +
-            '<button type="button" class="btn btn-secondary" data-reset-btn>' + K.icon('reset', 'ui-ico-sm') + ' Praktijkopdracht opnieuw doen</button>' +
+            '<button type="button" class="btn btn-secondary" data-switch-shift>' + K.icon('reset', 'ui-ico-sm') + ' Oefen gewijzigde dienst</button>' +
           '</div>' +
         '</div>' +
         '<div class="hide-when-cert-print">' + renderBreakdownTable() + '</div>'
       );
     }
 
+    function renderStep1Panel(isRepair) {
+      const sh = currentShift();
+      const live = calcS1Live();
+      const fixedHtml = sh.fixedPosts.map((fp) =>
+        '<div class="post-control-card ok">' +
+          '<div style="font-weight:800;font-size:0.87rem;">' + K.esc(fp.label) + '</div>' +
+          '<div class="req-note">Vast bezet: <strong>' + K.esc(fp.staff) + '</strong> (' + K.esc(fp.badge) + ')</div>' +
+        '</div>'
+      ).join('');
+
+      const openHtml = sh.openSlots.map((sl) => {
+        const cur = state.slotAssign[sl.id];
+        const opts = ['<option value="">— Kies vervanger (' + sh.hoursPerSlot + 'u vanaf ' + sh.outageTime + ') —</option>'].concat(
+          sh.candidates.map((c) => '<option value="' + c.id + '"' + (cur === c.id ? ' selected' : '') + '>' + K.esc(c.name + ' · ' + c.info) + '</option>')
+        ).join('');
+        return (
+          '<div class="post-control-card ' + (cur ? 'ok' : 'alarm') + '">' +
+            '<label for="ex6-' + sl.id + '">' + K.esc(sl.label) + ' (' + K.esc(sl.dropped) + ')</label>' +
+            '<div class="req-note">Eis: ' + K.esc(sl.req) + '</div>' +
+            '<select id="ex6-' + sl.id + '" data-ex6-slot="' + sl.id + '">' + opts + '</select>' +
+          '</div>'
+        );
+      }).join('');
+
+      return (
+        '<div class="surface-card hide-when-cert-print" style="background:#F8FAFC;">' +
+          '<div class="step-prompt">' +
+            '<span>' + (isRepair ? 'Herstel rooster &amp; uren · ' : '') + 'Stap 1 · Twee uitgevallen posten herbezetten &amp; uren controleren</span>' +
+            '<span class="badge badge-info">B1-K1-W5 · 25 pt</span>' +
+          '</div>' +
+          '<p style="margin:4px 0 10px;font-size:0.92rem;"><strong>' + K.esc(sh.name) + ':</strong> Vanaf <strong>' + K.esc(sh.outageTime) + '</strong> vallen <strong>twee posten</strong> uit (' + sh.hoursPerSlot + ' uur per post). Herbezet zelf beide posten binnen huisregels en budget, en controleer de dienst- en vervangingsuren.</p>' +
+          '<div class="post-controls">' + fixedHtml + openHtml + '</div>' +
+          '<div class="post-controls" style="margin-top:8px;">' +
+            '<div class="post-control-card">' +
+              '<label for="ex6-hrs-repl">Urencontrole 1: Totaal vervangingsuren (2 posten)</label>' +
+              '<div class="req-note">Tel de openstaande uren vanaf ' + K.esc(sh.outageTime) + ' op.</div>' +
+              '<input id="ex6-hrs-repl" type="number" min="0" max="40" placeholder="Aantal uren" value="' + K.esc(state.hoursInput.repl) + '" data-ex6-hrs="repl" style="width:100%;min-height:44px;padding:8px 10px;border:1.5px solid #D5DBE3;border-radius:6px;">' +
+            '</div>' +
+            '<div class="post-control-card">' +
+              '<label for="ex6-hrs-tot">Urencontrole 2: Totaal gedekte diensturen (4 posten)</label>' +
+              '<div class="req-note">Volledige dekking over de 8-uursdienst.</div>' +
+              '<input id="ex6-hrs-tot" type="number" min="0" max="60" placeholder="Aantal uren" value="' + K.esc(state.hoursInput.total) + '" data-ex6-hrs="total" style="width:100%;min-height:44px;padding:8px 10px;border:1.5px solid #D5DBE3;border-radius:6px;">' +
+            '</div>' +
+            '<div class="post-control-card">' +
+              '<label for="ex6-hrs-bud">Urencontrole 3: Budgetstatus (max € ' + sh.maxBudget + ')</label>' +
+              '<div class="req-note">Lees de actuele loonkosten af in het commandocentrum.</div>' +
+              '<select id="ex6-hrs-bud" data-ex6-hrs="budgetStatus">' +
+                '<option value="">— Kies beoordeling —</option>' +
+                '<option value="binnen"' + (state.hoursInput.budgetStatus === 'binnen' ? ' selected' : '') + '>Binnen budget (≤ € ' + sh.maxBudget + ')</option>' +
+                '<option value="boven"' + (state.hoursInput.budgetStatus === 'boven' ? ' selected' : '') + '>Boven budget (> € ' + sh.maxBudget + ')</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">' +
+            '<button type="button" class="btn btn-primary" data-check-s1>' + K.icon('check', 'ui-ico-sm') + ' Controleer herbezetting &amp; uren</button>' +
+            (state.s1PendingFail && !isRepair
+              ? '<button type="button" class="btn btn-secondary" data-skip-s1>Doorgaan zonder passend rooster (0 pt + blokkade)</button>'
+              : '') +
+          '</div>' +
+          K.tipBoxHTML('Let op de eis per post (BHV/EHBO op Nooduitgang, geen week-3 onboarding, geen collega met eerdere ochtenddienst) en reken 2 × ' + sh.hoursPerSlot + ' vervangingsuren.') +
+        '</div>'
+      );
+    }
+
     function render() {
+      const sh = currentShift();
       const sum = computeSummary();
       const answeredCount = Object.keys(state.answers).length;
-      const pctProg = state.finished ? 100 : Math.round((answeredCount / STEPS.length) * 100);
-      const activeStep = state.repairModeStepId
-        ? STEPS.find((s) => s.id === state.repairModeStepId)
-        : (!state.finished ? STEPS[state.idx] : null);
-      const letters = ['A', 'B', 'C', 'D'];
+      const pctProg = state.finished ? 100 : Math.round((answeredCount / ALL_STEP_META.length) * 100);
+      const isRepairS1 = state.repairModeStepId === 's1';
+      const activeMcStep = state.repairModeStepId && !isRepairS1
+        ? MC_STEPS.find((s) => s.id === state.repairModeStepId)
+        : (!state.finished && state.idx > 0 ? MC_STEPS[state.idx - 1] : null);
+      const letters = ['A', 'B', 'C'];
 
       let mainPanel = '';
-      if (activeStep) {
+      if (isRepairS1 || (!state.finished && state.idx === 0)) {
+        mainPanel = renderStep1Panel(isRepairS1);
+      } else if (activeMcStep) {
         const isRepair = Boolean(state.repairModeStepId);
-        const pw = state.pendingWrong && state.pendingWrong.stepId === activeStep.id ? state.pendingWrong : null;
+        const pw = state.pendingWrong && state.pendingWrong.stepId === activeMcStep.id ? state.pendingWrong : null;
         mainPanel = (
           '<div class="surface-card hide-when-cert-print" style="background:#F8FAFC;">' +
             '<div class="step-prompt">' +
-              '<span>' + (isRepair ? 'Herstel kritieke fout · ' : '') + K.esc(activeStep.title) + '</span>' +
-              '<span class="badge badge-info">' + K.esc(activeStep.code + ' · ' + activeStep.pdf) + '</span>' +
+              '<span>' + (isRepair ? 'Herstel kritieke fout · ' : '') + K.esc(activeMcStep.title) + '</span>' +
+              '<span class="badge badge-info">' + K.esc(activeMcStep.code + ' · ' + activeMcStep.points + ' pt') + '</span>' +
             '</div>' +
-            '<p style="margin:6px 0 10px;font-size:0.93rem;">' + K.esc(activeStep.situation) + '</p>' +
+            '<p style="margin:6px 0 10px;font-size:0.93rem;">' + K.esc(activeMcStep.situation) + '</p>' +
             (pw
               ? K.feedbackHTML(
                   pw.opt.critical === 'privacy' ? 'privacy' : 'alarm',
-                  pw.opt.critical ? (pw.opt.critical === 'privacy' ? 'Kritieke privacy-/integriteitsfout!' : 'Kritieke veiligheidsfout!') : 'Onjuiste beslissing',
+                  pw.opt.critical ? (pw.opt.critical === 'privacy' ? 'Kritieke privacy-/integriteitsfout!' : 'Kritieke veiligheidsfout!') : 'Onjuiste keuze',
                   pw.opt.feedback,
                   '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">' +
-                    '<button type="button" class="btn btn-primary btn-sm" data-retry-step>' + K.icon('reset', 'ui-ico-sm') + ' Direct herstellen (kies opnieuw)</button>' +
-                    (!isRepair
-                      ? '<button type="button" class="btn btn-secondary btn-sm" data-accept-risk>Doorgaan zonder herstel (' + (pw.opt.critical ? 'blokkeert certificaat' : '0 punten') + ')</button>'
-                      : '') +
+                    '<button type="button" class="btn btn-primary btn-sm" data-retry-step>' + K.icon('reset', 'ui-ico-sm') + ' Herstel keuze</button>' +
+                    (!isRepair ? '<button type="button" class="btn btn-secondary btn-sm" data-accept-risk>Doorgaan zonder herstel</button>' : '') +
                   '</div>',
                   'shake'
                 )
               : '<div class="choice-grid">' +
-                  state.optOrders[activeStep.id].map((opt, idx) =>
+                  state.optOrders[activeMcStep.id].map((opt, idx) =>
                     '<button type="button" class="choice-card" data-step-opt="' + opt.id + '">' +
                       '<span class="card-head"><span class="choice-letter">' + letters[idx] + '</span><span>' + K.esc(opt.label) + '</span></span>' +
-                      '<span class="card-sub">' + K.esc(opt.sub) + '</span>' +
                     '</button>'
                   ).join('') +
                 '</div>' +
-                K.tipBoxHTML(activeStep.tip)
+                K.tipBoxHTML(activeMcStep.tip)
             ) +
           '</div>'
         );
       } else if (state.finished) {
         if (sum.certUnlocked) {
           mainPanel = renderCertificate(sum);
-        } else if (sum.passedScore && sum.openCritical.length > 0) {
+        } else if (sum.passedScore && (sum.openCritical.length > 0 || !sum.rosterValid)) {
+          const blockers = sum.openCritical.slice();
+          if (!sum.rosterValid && !blockers.some((b) => b.stepId === 's1')) {
+            blockers.unshift({ stepId: 's1', title: 'Stap 1 · Passend 2-postenrooster & urencontrole ontbreekt', kind: 'safety', code: 'B1-K1-W5' });
+          }
           mainPanel = (
             '<div class="surface-card anim-shake" data-certificate-blocked="true" style="border:2px dashed #C2410C;background:#FFF7ED;">' +
               K.feedbackHTML(
                 sum.hasOpenPrivacy && !sum.hasOpenSafety ? 'privacy' : 'alarm',
-                'Certificaat geblokkeerd (score ' + sum.pct + '% ≥ 80%, maar ' + sum.openCritical.length + ' kritieke fout(en) open)',
-                'Hoewel je score 80% of hoger is, wordt het oefencertificaat pas vrijgegeven nadat elke openstaande kritieke veiligheids- of privacyfout (AVG) is hersteld.'
+                'Certificaat geblokkeerd (score ' + sum.pct + '% ≥ 80%, maar ' + blockers.length + ' kritieke blokkade(s) open)',
+                'Het oefencertificaat wordt pas vrijgegeven met een passend 2-postenrooster + urencontrole én zonder openstaande veiligheids- of AVG-fout.'
               ) +
               '<div style="display:flex;flex-direction:column;gap:10px;margin:12px 0;">' +
-                sum.openCritical.map((c) =>
+                blockers.map((c) =>
                   '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#FFFFFF;padding:12px;border-radius:8px;border:1.5px solid #FDBA74;">' +
-                    '<div><strong>' + K.icon(c.kind === 'privacy' ? 'lock' : 'alarm', 'ui-ico-sm') + ' ' + (c.kind === 'privacy' ? 'Privacy/AVG-blokkade: ' : 'Veiligheidsblokkade: ') + K.esc(c.title) + '</strong><div style="font-size:0.84rem;color:#5C6775;">' + K.esc(c.code) + '</div></div>' +
-                    '<button type="button" class="btn btn-primary btn-sm" data-repair-step="' + c.stepId + '">' + K.icon('wrench', 'ui-ico-sm') + ' Herstel kritieke fout</button>' +
+                    '<div><strong>' + K.icon(c.kind === 'privacy' ? 'lock' : 'alarm', 'ui-ico-sm') + ' ' + K.esc(c.title) + '</strong><div style="font-size:0.84rem;color:#5C6775;">' + K.esc(c.code) + '</div></div>' +
+                    '<button type="button" class="btn btn-primary btn-sm" data-repair-step="' + c.stepId + '">' + K.icon('wrench', 'ui-ico-sm') + ' Herstel blokkade</button>' +
                   '</div>'
                 ).join('') +
               '</div>' +
               renderBreakdownTable() +
-              '<button type="button" class="btn btn-secondary" data-reset-btn>' + K.icon('reset', 'ui-ico-sm') + ' Volledig opnieuw beginnen</button>' +
+              '<button type="button" class="btn btn-secondary" data-reset-btn>' + K.icon('reset', 'ui-ico-sm') + ' Opnieuw beginnen</button>' +
             '</div>'
           );
         } else {
@@ -2071,32 +2251,38 @@ body.embed-mode .rules-accordion summary {
             '<div class="surface-card" data-certificate-failed="true">' +
               K.feedbackHTML(
                 'warn',
-                'Nog geen oefencertificaat — score ' + sum.pct + '% (minimaal 80% vereist)',
-                'Je eindscore ligt onder de 80%-grens' + (sum.openCritical.length > 0 ? ' en er staan nog ' + sum.openCritical.length + ' kritieke fout(en) open' : '') + '. Bekijk per werkproces waar punten lagen en probeer opnieuw.'
+                'Geen oefencertificaat — score ' + sum.pct + '% (minimaal 80% + passend rooster vereist)',
+                'Gokken, doorproberen (2+ fouten op een stap = 0 pt) of fouten zonder passend 2-postenrooster leveren geen certificaat op. Bekijk het resultaat per werkproces en start opnieuw.'
               ) +
               renderBreakdownTable() +
-              '<button type="button" class="btn btn-primary" data-reset-btn style="margin-top:8px;">' + K.icon('reset', 'ui-ico-sm') + ' Praktijkopdracht opnieuw starten</button>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">' +
+                '<button type="button" class="btn btn-primary" data-reset-btn>' + K.icon('reset', 'ui-ico-sm') + ' Zelfde dienst opnieuw</button>' +
+                '<button type="button" class="btn btn-secondary" data-switch-shift>Andere dienst (gewijzigde casus)</button>' +
+              '</div>' +
             '</div>'
           );
         }
       }
 
       root.innerHTML =
-        K.makeHudHTML('ex6', 'B1-K1 & P1-K1 · Integraal', 'PDF p. 8–10, 13–14', state.finished ? ('Afgerond · ' + sum.pct + '%') : ('Stap ' + (state.idx + 1) + ' van ' + STEPS.length), pctProg, state.errors) +
+        K.makeHudHTML('ex6', 'B1-K1 & P1-K1 · Integraal', 'PDF p. 8–10, 13–14', state.finished ? ('Afgerond · ' + sum.pct + '%') : ('Stap ' + (state.idx + 1) + ' van ' + ALL_STEP_META.length), pctProg, state.errors) +
         '<section class="surface-card">' +
           '<div class="hide-when-cert-print">' +
-            '<div class="ex-heading-row"><h2>Oefening 6 · Afsluitende praktijkopdracht (Zomerfestival ArenaPark)</h2></div>' +
-            '<p class="ex-lead"><strong>Nu doen:</strong> Doorloop de 7 beslisstappen als teamleider van Team Delta. Vanaf 80% én 0 openstaande kritieke veiligheids-/AVG-fouten ontgrendel je het printbare oefencertificaat.</p>' +
-            K.coreRulesChipsHTML(['Norm certificaat: ≥80%', 'Veiligheidsfout = blokkade', 'AVG-/selectiefout = blokkade', 'Direct herstel = 75% pt']) +
+            '<div class="ex-heading-row">' +
+              '<h2>Oefening 6 · Afsluitende praktijkopdracht (' + K.esc(sh.short) + ')</h2>' +
+              '<button type="button" class="btn btn-secondary btn-sm" data-switch-shift>Wissel dienst (' + (state.shiftIdx === 0 ? 'naar Dienst B' : 'naar Dienst A') + ')</button>' +
+            '</div>' +
+            '<p class="ex-lead"><strong>Nu doen:</strong> Herbezet zelf twee uitgevallen posten, controleer de uren en rond alle 7 stappen af. Norm: ≥80%, passend rooster én 0 kritieke fouten (herkansingen verlagen de score).</p>' +
+            K.coreRulesChipsHTML(['Norm: ≥80% + passend rooster', '1e herstel = 40% pt · 2+ fout = 0 pt', 'Veiligheid/AVG = blokkade', 'Actief: ' + sh.short]) +
             K.rulesStripHTML(
               [
-                'Ziekmelding werkt zichtbaar door in bezetting en uren; interne oproepkracht Loes (TD-07, €34/u) is beschikbaar.',
-                'Kritieke veiligheidsfouten (onbemande nooduitgang, ontbrekende PBM/bevoegdheid, terrein verlaten bij uitstroom) blokkeren het certificaat tot herstel.',
-                'Kritieke privacy-/integriteitsfouten (medische diagnose in dossier of discriminerende selectiecriteria) blokkeren het certificaat tot herstel.'
+                'Beide uitgevallen posten moeten zelf binnen huisregels en budget (€1.080) herbezet worden, inclusief urencontrole.',
+                '1e poging goed = 100% punten; 1 fout + direct herstel = 40% punten; 2+ fouten op dezelfde stap = 0 punten (doorproberen levert geen certificaat op).',
+                'Kritieke veiligheidsfouten en AVG-/selectiefouten blokkeren het certificaat tot herstel.'
               ],
               [
-                'Controleer in de echte beroepspraktijk altijd Arbowet, Arbeidstijdenwet (ATW), Wpbr, Awgb en AVG.',
-                'Alle personeelskaarten en casusgegevens in deze praktijkopdracht zijn 100% fictief.'
+                'Controleer in de beroepspraktijk altijd Arbowet, Arbeidstijdenwet (ATW), Wpbr, Awgb en AVG.',
+                'Alle personeelskaarten en dienstgegevens zijn 100% fictief.'
               ]
             ) +
             '<div class="svg-stage">' + renderSVG(sum) + '</div>' +
@@ -2105,9 +2291,9 @@ body.embed-mode .rules-accordion summary {
           mainPanel +
           '<div class="hide-when-cert-print">' +
             K.glossaryHTML([
-              ['Kritieke fout (blokkade)', 'Ernstige veiligheids- of AVG-overtreding die herstel vereist voordat het oefencertificaat wordt vrijgegeven.'],
-              ['80%-norm oefencertificaat', 'Minimaal 80% score op de afsluitende praktijkopdracht zonder openstaande kritieke blokkades.'],
-              ['Direct herstellen', 'Na foutfeedback direct bijsturen levert 75% herstelpunten op en heft een kritieke blokkade op.']
+              ['Herbezetting & urencontrole', 'Zelf uitgevallen posten vullen met bevoegde collega’s en vervangingsuren + budget controleren.'],
+              ['Kritieke fout (blokkade)', 'Ernstige veiligheids-, rooster- of AVG-fout die herstel vereist voordat een certificaat vrijkomt.'],
+              ['80%-certificaatnorm', 'Minimaal 80% score zonder doorproberen, met geldig rooster en 0 open blokkades.']
             ]) +
           '</div>' +
         '</section>';
@@ -2121,11 +2307,11 @@ body.embed-mode .rules-accordion summary {
         state.repairModeStepId = null;
         const sum = computeSummary();
         if (sum.certUnlocked) {
-          state.feedback = { kind: 'ok', title: 'Kritieke fout hersteld — Oefencertificaat ontgrendeld!', text: 'Alle kritieke veiligheids- en privacycontroles zijn behaald met een eindscore van ' + sum.pct + '%. Vul je naam in en sla het certificaat op als PDF.' };
+          state.feedback = { kind: 'ok', title: 'Blokkade hersteld — Oefencertificaat ontgrendeld!', text: 'Eindscore ' + sum.pct + '% met passend rooster en 0 open blokkades. Vul je naam in voor de PDF.' };
           K.markExerciseDone(6, sum.pct);
           K.playTone('win');
         } else {
-          state.feedback = { kind: 'info', title: 'Blokkade hersteld', text: sum.openCritical.length > 0 ? 'Herstel nog de overige openstaande kritieke fout(en).' : 'Bekijk het eindoverzicht.' };
+          state.feedback = { kind: 'info', title: 'Blokkade hersteld', text: sum.openCritical.length > 0 ? 'Herstel nog de overige open blokkade(s).' : 'Bekijk je eindresultaat hieronder.' };
           K.playTone('ok');
         }
         state.fbAnim = 'in';
@@ -2133,21 +2319,18 @@ body.embed-mode .rules-accordion summary {
         return;
       }
 
-      if (state.idx + 1 < STEPS.length) {
+      if (state.idx + 1 < ALL_STEP_META.length) {
         state.idx += 1;
       } else {
         state.finished = true;
         const sum = computeSummary();
         if (sum.certUnlocked) {
-          state.feedback = { kind: 'ok', title: 'Praktijkopdracht geslaagd (' + sum.pct + '%) — Oefencertificaat ontgrendeld!', text: 'Vul hieronder je naam in en klik op ‘Printen / Opslaan als PDF’ voor inlevering in Canvas.' };
+          state.feedback = { kind: 'ok', title: 'Praktijkopdracht geslaagd (' + sum.pct + '%) — Oefencertificaat ontgrendeld!', text: 'Vul hieronder je naam in en klik op ‘Printen / Opslaan als PDF’ voor Canvas.' };
           K.markExerciseDone(6, sum.pct);
           K.playTone('win');
-        } else if (sum.passedScore && sum.openCritical.length > 0) {
-          state.feedback = null;
-          K.playTone('err');
         } else {
           state.feedback = null;
-          K.playTone('warn');
+          K.playTone(sum.passedScore ? 'err' : 'warn');
         }
       }
       render();
@@ -2155,32 +2338,118 @@ body.embed-mode .rules-accordion summary {
 
     function bindEvents() {
       root.querySelectorAll('[data-reset-btn]').forEach((btn) => {
-        btn.addEventListener('click', () => { initState(); K.playTone('info'); render(); });
+        btn.addEventListener('click', () => { initState(state.shiftIdx); K.playTone('info'); render(); });
       });
 
-      const activeStep = state.repairModeStepId
-        ? STEPS.find((s) => s.id === state.repairModeStepId)
-        : (!state.finished ? STEPS[state.idx] : null);
+      root.querySelectorAll('[data-switch-shift]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          initState(state.shiftIdx === 0 ? 1 : 0);
+          K.playTone('info');
+          render();
+        });
+      });
 
-      if (activeStep) {
+      // Stap 1: 2 posten + urencontrole
+      root.querySelectorAll('[data-ex6-slot]').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          state.slotAssign[sel.getAttribute('data-ex6-slot')] = sel.value;
+          state.fbAnim = '';
+          render();
+          K.focusSection(root, '[data-ex6-slot="' + sel.getAttribute('data-ex6-slot') + '"]');
+        });
+      });
+
+      root.querySelectorAll('[data-ex6-hrs]').forEach((inp) => {
+        const evt = inp.tagName === 'SELECT' ? 'change' : 'input';
+        inp.addEventListener(evt, () => {
+          state.hoursInput[inp.getAttribute('data-ex6-hrs')] = inp.value;
+        });
+      });
+
+      const checkS1 = root.querySelector('[data-check-s1]');
+      if (checkS1) {
+        checkS1.addEventListener('click', () => {
+          const res = validateStep1();
+          if (!res.ok) {
+            state.errors += 1;
+            state.s1Attempts += 1;
+            state.s1PendingFail = true;
+            state.feedback = { kind: res.critical ? 'alarm' : 'warn', title: res.title, text: res.text };
+            state.fbAnim = 'shake';
+            K.playTone('err');
+            render();
+            K.focusSection(root, '[data-feedback-box]');
+            return;
+          }
+          const earned = state.s1Attempts === 0 ? 25 : (state.s1Attempts === 1 ? 10 : 0);
+          state.answers.s1 = {
+            earned,
+            ok: state.s1Attempts === 0,
+            critical: null,
+            recovered: state.s1Attempts > 0,
+            attempts: state.s1Attempts
+          };
+          state.s1PendingFail = false;
+          state.feedback = {
+            kind: 'ok',
+            title: 'Herbezetting & urencontrole goedgekeurd (' + earned + '/25 pt)',
+            text: state.s1Attempts === 0
+              ? 'Beide posten zijn veilig bezet binnen budget (€ ' + res.live.totalCost + ') en de urencontrole klopt direct.'
+              : (earned > 0 ? 'Hersteld na 1 fout (40% herstelpunten).' : 'Hersteld na meerdere pogingen (0 punten, roosterblokkade wel opgeheven).')
+          };
+          state.fbAnim = 'in';
+          K.playTone('ok');
+          advanceOrFinish();
+          K.focusSection(root, '[data-feedback-box]');
+        });
+      }
+
+      const skipS1 = root.querySelector('[data-skip-s1]');
+      if (skipS1) {
+        skipS1.addEventListener('click', () => {
+          state.answers.s1 = { earned: 0, ok: false, critical: 'safety', recovered: false, attempts: state.s1Attempts };
+          state.s1PendingFail = false;
+          state.feedback = { kind: 'alarm', title: 'Doorgegaan zonder passend rooster (0/25 pt + blokkade)', text: 'Zonder geldig 2-postenrooster en urencontrole blijft het certificaat geblokkeerd.' };
+          state.fbAnim = 'in';
+          advanceOrFinish();
+        });
+      }
+
+      // Stappen 2..7 (MC met strikte anti-gokpuntentelling: 1e fout -> 40%, 2+ fouten -> 0 pt)
+      const activeMcStep = state.repairModeStepId && state.repairModeStepId !== 's1'
+        ? MC_STEPS.find((s) => s.id === state.repairModeStepId)
+        : (!state.finished && state.idx > 0 ? MC_STEPS[state.idx - 1] : null);
+
+      if (activeMcStep) {
         root.querySelectorAll('[data-step-opt]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const opt = activeStep.options.find((o) => o.id === btn.getAttribute('data-step-opt'));
-            const prev = state.answers[activeStep.id];
-            const wasWrongBefore = Boolean(state.pendingWrong && state.pendingWrong.stepId === activeStep.id) || Boolean(prev && !prev.ok);
+            const opt = activeMcStep.options.find((o) => o.id === btn.getAttribute('data-step-opt'));
+            const prevFails = state.stepAttempts[activeMcStep.id] || 0;
 
             if (opt.ok) {
-              const earned = wasWrongBefore ? Math.round(activeStep.points * 0.75) : activeStep.points;
-              state.answers[activeStep.id] = { optId: opt.id, earned, ok: true, critical: null, recovered: wasWrongBefore };
+              const earned = prevFails === 0 ? activeMcStep.points : (prevFails === 1 ? Math.round(activeMcStep.points * 0.4) : 0);
+              state.answers[activeMcStep.id] = {
+                optId: opt.id,
+                earned,
+                ok: prevFails === 0,
+                critical: null,
+                recovered: prevFails > 0,
+                attempts: prevFails
+              };
               state.pendingWrong = null;
-              state.feedback = { kind: 'ok', title: activeStep.title + ' — goed uitgevoerd (' + earned + '/' + activeStep.points + ' pt)', text: wasWrongBefore ? 'Hersteld! Kritieke blokkade opgeheven en herstelpunten toegekend.' : 'Volledige score behaald op deze stap.' };
+              state.feedback = {
+                kind: 'ok',
+                title: activeMcStep.title + ' — ' + earned + '/' + activeMcStep.points + ' pt',
+                text: opt.feedback + (prevFails === 1 ? ' (Hersteld: 40% punten.)' : (prevFails >= 2 ? ' (Na 2+ fouten: 0 punten, blokkade wel hersteld.)' : ''))
+              };
               state.fbAnim = 'in';
               K.playTone('ok');
               advanceOrFinish();
               K.focusSection(root, '[data-feedback-box]');
             } else {
               state.errors += 1;
-              state.pendingWrong = { stepId: activeStep.id, opt };
+              state.stepAttempts[activeMcStep.id] = prevFails + 1;
+              state.pendingWrong = { stepId: activeMcStep.id, opt };
               state.fbAnim = 'shake';
               K.playTone('err');
               render();
@@ -2192,9 +2461,8 @@ body.embed-mode .rules-accordion summary {
         const retryBtn = root.querySelector('[data-retry-step]');
         if (retryBtn) {
           retryBtn.addEventListener('click', () => {
-            state.answers[activeStep.id] = { optId: state.pendingWrong.opt.id, earned: 0, ok: false, critical: state.pendingWrong.opt.critical, recovered: false };
             state.pendingWrong = null;
-            state.feedback = { kind: 'info', title: 'Herstel je keuze voor ' + activeStep.title, text: 'Kies nu de veilige, AVG-conforme en onderbouwde handeling.' };
+            state.feedback = { kind: 'info', title: 'Kies opnieuw voor ' + activeMcStep.title, text: 'Let op: bij 1 herstel ontvang je 40% van de punten; bij 2 of meer fouten op deze stap 0 punten.' };
             state.fbAnim = 'in';
             render();
             K.focusSection(root, '[data-feedback-box]');
@@ -2205,9 +2473,20 @@ body.embed-mode .rules-accordion summary {
         if (acceptBtn) {
           acceptBtn.addEventListener('click', () => {
             const pw = state.pendingWrong;
-            state.answers[activeStep.id] = { optId: pw.opt.id, earned: 0, ok: false, critical: pw.opt.critical, recovered: false };
+            state.answers[activeMcStep.id] = {
+              optId: pw.opt.id,
+              earned: 0,
+              ok: false,
+              critical: pw.opt.critical,
+              recovered: false,
+              attempts: state.stepAttempts[activeMcStep.id] || 1
+            };
             state.pendingWrong = null;
-            state.feedback = { kind: pw.opt.critical === 'privacy' ? 'privacy' : 'warn', title: pw.opt.critical ? 'Openstaand kritiek risico geregistreerd' : 'Doorgegaan zonder herstel (0 punten)', text: pw.opt.critical ? 'Let op: deze kritieke fout blokkeert het certificaat totdat je haar aan het einde herstelt.' : 'Je gaat verder naar de volgende stap.' };
+            state.feedback = {
+              kind: pw.opt.critical === 'privacy' ? 'privacy' : 'warn',
+              title: pw.opt.critical ? 'Openstaande kritieke blokkade geregistreerd (0 pt)' : 'Doorgegaan zonder herstel (0 pt)',
+              text: pw.opt.critical ? 'Deze fout blokkeert het certificaat tot herstel.' : 'Je gaat verder naar de volgende stap.'
+            };
             state.fbAnim = 'in';
             advanceOrFinish();
           });
@@ -2218,7 +2497,7 @@ body.embed-mode .rules-accordion summary {
         btn.addEventListener('click', () => {
           state.repairModeStepId = btn.getAttribute('data-repair-step');
           state.pendingWrong = null;
-          state.feedback = { kind: 'info', title: 'Herstel openstaande kritieke fout', text: 'Kies de veilige of AVG-conforme aanpak om de certificaatblokkade op te heffen.' };
+          state.feedback = { kind: 'info', title: 'Herstel openstaande blokkade', text: 'Voer de juiste beroepshandeling uit om de blokkade op te heffen.' };
           state.fbAnim = 'in';
           render();
         });
@@ -2241,7 +2520,7 @@ body.embed-mode .rules-accordion summary {
       }
     }
 
-    initState();
+    initState(0);
     render();
   };
 })();
