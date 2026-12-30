@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 3 · Voortgang bewaken & bijsturen — MBO College Zuidoost</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
 :root {
   /* MBO College Zuidoost huisstijl (uitsluitend merkkleuren) */
@@ -55,7 +52,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif;
   color: var(--brand-text);
   background: var(--brand-bg);
   line-height: 1.5;
@@ -155,6 +152,16 @@ button, input, select, textarea {
 
 .svg-bar-anim {
   transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dashFlow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+.svg-flow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 1.6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1708,169 +1715,353 @@ body.embed-mode .rules-accordion summary {
   window.KD23422_EXERCISES.ex3 = function mountEx3(root) {
     const K = window.KD23422;
 
-    const ALERTS = {
-      sick: {
-        id: 'sick',
-        zone: 'Post 3: Nooduitgang Oost',
-        title: 'Ziekmelding tijdens dienst (17:30)',
-        tip: 'Een nooduitgang mag tijdens drukte niet onbemand blijven; controleer in Team Delta-kaarten wie bevoegd en inzetbaar is vanaf 16:00.',
-        desc: 'Tessa Bakker (TD-03) meldt zich om 17:30 plotseling ziek en gaat naar huis. Nooduitgang Oost staat onbemand (bezetting 3/4, 4,5 diensturen open, 4,5 verzuimuren bijgeschreven).',
-        options: [
-          { id: 'a', ok: true, label: 'Direct tijdelijke dekking via mobiele ronde + interne oproepkracht Loes (TD-07) inzetten en verzuim registreren', sub: 'De nooduitgang blijft bewaakt, BHV/EHBO is geborgd en uren/verzuim worden direct bijgewerkt.' },
-          { id: 'b', ok: true, label: 'Nadia (TD-04, EHBO) doorschuiven naar Nooduitgang Oost en Loes (TD-07) op de Mobiele ronde inzetten', sub: 'Interne herverdeling met behoud van postbevoegdheden en directe registratie van verzuimuren.' },
-          { id: 'c', ok: false, label: 'Nooduitgang Oost tot 22:00 op cameratoezicht laten draaien om extra kosten te besparen', sub: 'De meldkamer houdt de deur op beeld in de gaten; geen extra uren nodig.' }
-        ],
-        errMsg: 'Kritiek veiligheidsrisico: een onbemande nooduitgang tijdens publieksdrukte is onacceptabel. Zet direct bevoegde interne dekking (Loes of herverdeling + Loes) in.'
+    // H87: Eén live diensttijdlijn waarop voortgang, uitval en kwaliteit veranderen;
+    // dreigende vertraging vraagt EERST herverdelen en DAARNA nacontrole; 2 dienstvarianten bij opnieuw spelen!
+    const SCENARIOS = [
+      {
+        id: 'dienstA',
+        name: 'Dienst A · Avondpiek (14:00–22:00)',
+        short: 'Avondpiek 14:00–22:00',
+        nowTime: '17:35',
+        axisLabels: ['14:00', '16:00', '18:00', '20:00', '22:00'],
+        initialLog: '17:30 · Uitval Tessa (TD-03) op Nooduitgang Oost + +18 min vertraging bij avondinloop.',
+        delayMinutes: 18,
+        sickInfo: 'Tessa (TD-03) ziek · 4,5u open',
+        budgetInfo: '32u begroot → 38u (+6u)',
+        events: {
+          delay: {
+            id: 'delay',
+            zone: 'Voortgang · Dreigende vertraging (+18 min)',
+            short: 'Vertraging +18m',
+            title: 'Dreigende vertraging bij avondinloop (herverdelen + nacontrole)',
+            tip: 'Los vertraging nooit op door veiligheidscontroles over te slaan: herverdeel eerst taken veilig en voer daarna een gerichte nacontrole uit.',
+            descStage1: 'De wachtrij bij Post 2 (Hoofdentree) loopt +18 min uit. Als je niets doet vertragen de zaalopening én de toegangscontrole. Hoe herverdeel je de ploeg veilig?',
+            stage1Options: [
+              { id: 'ok', ok: true, label: 'Mobiele ronde tijdelijk laten bijspringen bij voorscreening en rijverdeling onder regie van de meldkamer.', feedback: 'Herverdeling gestart! De vertraging zakt op de tijdlijn naar +6 min, maar kwaliteit en doorloop vragen nu een directe nacontrole.' },
+              { id: 'wrong1', ok: false, qualityDrop: true, label: 'Tassencontrole en pascontrole tien minuten overslaan zodat de wachtrij direct weg is.', feedback: 'Kwaliteits- en veiligheidsfout: controles schrappen verlaagt de kwaliteit op de tijdlijn direct. Herverdeel met behoud van veiligheidsnormen.' },
+              { id: 'wrong2', ok: false, qualityDrop: false, label: 'De bestaande postverdeling ongewijzigd laten tot de drukte vanzelf afneemt na aanvang.', feedback: 'Zonder herverdeling loopt de vertraging verder op en ontstaat onrust bij de entree.' }
+            ],
+            descStage2: '15 minuten na de herverdeling: de wachtrij slinkt (+6 min). Welke nacontrole voer je uit voordat je de post weer vrijgeeft?',
+            stage2Options: [
+              { id: 'ok', ok: true, label: 'Doorloop, scan-kwaliteit en werkdruk bij entree fysiek nameten, terugkoppelen en loggen in rapport.', feedback: 'Nacontrole akkoord! Vertraging is terug op 0 min, kwaliteit stijgt en de mobiele ronde keert veilig terug op schema.' },
+              { id: 'wrong1', ok: false, qualityDrop: true, label: 'Zonder nameting aannemen dat de rij weg is en direct door naar de afsluiting van de avond.', feedback: 'Zonder nacontrole weet je niet of de voorscreening kwalitatief goed loopt en of de achterstand echt weg is.' },
+              { id: 'wrong2', ok: false, qualityDrop: false, label: 'Alleen achteraf op de camerabeelden tellen hoeveel bezoekers er ongeveer zijn binnengekomen.', feedback: 'Een ruwe telling achteraf vervangt geen tijdige operationele nacontrole op kwaliteit en doorloop.' }
+            ]
+          },
+          sick: {
+            id: 'sick',
+            zone: 'Uitval · Post 3 Nooduitgang Oost',
+            short: 'Uitval Post 3',
+            title: 'Ziekmelding Tessa (TD-03) om 17:30',
+            tip: 'Een nooduitgang mag niet onbemand blijven; controleer in Team Delta-kaarten wie bevoegd en inzetbaar is vanaf 16:00.',
+            desc: 'Tessa (TD-03) meldt zich om 17:30 ziek (4,5u open, bezetting zakt naar 3/4 op de tijdlijn). Welke bijsturing kies je?',
+            options: [
+              { id: 'ok1', ok: true, label: 'Nadia (TD-04, EHBO) doorschuiven naar Nooduitgang Oost en Loes (TD-07) oproepen voor de ronde.', feedback: 'Veilig herbezet (4/4): bevoegdheden geborgd en 4,5 verzuimuren geregistreerd op de tijdlijn.' },
+              { id: 'ok2', ok: true, label: 'Direct tijdelijke overbrugging regelen, oproepkracht Loes (TD-07) op Post 3 inzetten en verzuim loggen.', feedback: 'Veilig herbezet (4/4): Nooduitgang direct gedekt met BHV/EHBO en uren zichtbaar verwerkt.' },
+              { id: 'wrong', ok: false, qualityDrop: true, label: 'Nooduitgang Oost tot 22:00 alleen op cameratoezicht laten draaien om extra loonkosten te vermijden.', feedback: 'Kritieke veiligheidsfout: een onbemande nooduitgang tijdens publieksdrukte is onacceptabel.' }
+            ]
+          },
+          pbm: {
+            id: 'pbm',
+            zone: 'Kwaliteit · PBM-vest voorplein',
+            short: 'PBM Voorplein',
+            title: 'Arbo & PBM-afwijking op buitenplein',
+            tip: 'Grijp direct én respectvol 1-op-1 in bij ontbrekende persoonlijke beschermingsmiddelen.',
+            desc: 'Jayden (TD-05) begeleidt verkeer op het buitenplein zonder high-visibility veiligheidsvest.',
+            options: [
+              { id: 'ok', ok: true, label: 'Jayden 1-op-1 aanspreken, direct het veiligheidsvest laten aantrekken en het risico kort uitleggen.', feedback: 'Arbo-kwaliteit direct hersteld met respectvolle, sociaal veilige voorbeeldrol.' },
+              { id: 'wrong1', ok: false, qualityDrop: true, label: 'Wachten tot de evaluatie na de dienst zodat het verkeer op het voorplein nu door kan rijden.', feedback: 'Uitstellen vergroot direct het aanrijdingsgevaar op het buitenplein.' },
+              { id: 'wrong2', ok: false, qualityDrop: false, label: 'Via het open portofoonkanaal streng roepen dat hij een slordige veiligheidsfout maakt.', feedback: 'Openbaar afbranden over de portofoon schaadt de sociale veiligheid in Team Delta.' }
+            ]
+          },
+          pauze: {
+            id: 'pauze',
+            zone: 'Kwaliteit · Arbo-pauze Meldkamer',
+            short: 'Pauze MK',
+            title: 'Monitordienst Bilal (TD-02) overschrijdt 4 uur',
+            tip: 'Alleen een meldkamer-bevoegde collega (check Team Delta-kaarten) mag op Post 1 aflossen.',
+            desc: 'Bilal (TD-02) draait al 4,5 uur onafgebroken achter de meldkamerschermen zonder pauze.',
+            options: [
+              { id: 'ok', ok: true, label: 'Meldkamer-bevoegde Sanne (TD-01) 30 minuten laten aflossen zodat Bilal zijn pauze kan nemen.', feedback: 'Alertheid en Arbo-pauze hersteld zonder verlies van meldkamerbevoegdheid.' },
+              { id: 'wrong1', ok: false, qualityDrop: true, label: 'Jayden (TD-05, onboarding week 3) 30 minuten zelfstandig op de meldkamer zetten tijdens de pauze.', feedback: 'Onveilig: Jayden is niet meldkamer-bevoegd en mag niet zelfstandig op Post 1 staan.' },
+              { id: 'wrong2', ok: false, qualityDrop: false, label: 'Bilal vragen nog twee uur vol te houden tot de rustige eindfase van de avond begint.', feedback: 'Pauzes overslaan verlaagt alertheid en vergroot de kans op fouten in de meldkamer.' }
+            ]
+          },
+          budget: {
+            id: 'budget',
+            zone: 'Begroting · Uitloop +6u (>5%-marge)',
+            short: 'Begroting +6u',
+            title: 'Dreigende uren- en budgetoverschrijding',
+            tip: 'Meld verwachte afwijkingen boven 5% vooraf bij je leidinggevende en houd het publiek veilig.',
+            desc: 'Het hoofdprogramma loopt 1,5 uur uit: de verwachte inzet stijgt van 32u naar 38u (+6u, boven 5%-marge).',
+            options: [
+              { id: 'ok', ok: true, label: 'Urenverschil direct melden bij je leidinggevende, akkoord vragen en vastleggen in dienstrapport.', feedback: 'Transparante begrotingsbewaking volgens B1-K1-W6 met behoud van veilige uitstroom.' },
+              { id: 'wrong1', ok: false, qualityDrop: false, label: 'De extra uren zonder melding spreiden over rustigere diensten later in dezelfde maandstaat.', feedback: 'Afwijkingen verbergen is strijdig met betrouwbare begrotingsbewaking.' },
+              { id: 'wrong2', ok: false, qualityDrop: true, label: 'Om 22:00 stipt alle posten afsluiten terwijl bezoekers nog naar de uitgang lopen.', feedback: 'Onveilig: laat bezoekers nooit onbeheerd achter om binnen begrote uren te blijven.' }
+            ]
+          }
+        }
       },
-      pbm: {
-        id: 'pbm',
-        zone: 'Post 2: Hoofdentree (buitenplein)',
-        title: 'Arbo & PBM-afwijking gesignaleerd',
-        tip: 'Let op zowel fysieke veiligheid (Arbo/PBM direct herstellen) als sociale veiligheid (hoe spreek je een collega aan?).',
-        desc: 'Op CCTV-2 zie je dat Jayden (TD-05) bij het opkomende avondverkeer op het voorplein werkt zonder high-visibility veiligheidsvest (fictieve PBM-huisregel).',
-        options: [
-          { id: 'a', ok: true, label: 'Direct 1-op-1 aanspreken, veiligheidsvest laten aantrekken en veiligheidsreden kort toelichten', sub: 'Handhaaft de Arbo-/PBM-afspraak direct met respectvolle voorbeeldrol.' },
-          { id: 'b', ok: false, label: 'Wachten tot de evaluatie aan het einde van de avond om de inloop niet te onderbreken', sub: 'Zo houd je de wachtrij bij de hoofdentree soepel in beweging.' },
-          { id: 'c', ok: false, label: 'Via het open portofoonkanaal geïrriteerd roepen dat hij een slordige veiligheidsfout maakt', sub: 'Zo hoort meteen het hele team dat vesten op het voorplein verplicht zijn.' }
-        ],
-        errMsg: 'Bij ontbrekende PBM grijp je direct én respectvol in. Uitstellen verhoogt aanrijdingsgevaar; afbranden op open kanaal schaadt de sociale veiligheid.'
-      },
-      pauze: {
-        id: 'pauze',
-        zone: 'Post 1: Meldkamer',
-        title: 'Arbo-pauze & alertheid bewaken',
-        tip: 'Alleen een meldkamer-bevoegde collega (check Team Delta-kaarten) mag Bilal op de meldkamer aflossen.',
-        desc: 'Bilal (TD-02) zit al 4,5 uur onafgebroken achter de meldkamermonitoren zonder pauze (fictieve huisregel: max. 4 uur aaneengesloten monitordienst).',
-        options: [
-          { id: 'a', ok: true, label: 'Meldkamer-bevoegde Sanne (TD-01) 30 minuten laten aflossen voor pauze', sub: 'Alertheid, kwaliteit en de Arbo-pauze worden geborgd zonder bevoegdheidsverlies.' },
-          { id: 'b', ok: false, label: 'Jayden (TD-05, onboarding week 3) 30 minuten alleen op de meldkamer zetten', sub: 'Bilal kan dan direct pauzeren terwijl de telefoon bemand blijft.' },
-          { id: 'c', ok: false, label: 'Bilal vragen nog 2 uur door te gaan tot de rustige eindfase begint', sub: 'Voorkomt een extra overdracht tijdens het drukke blok.' }
-        ],
-        errMsg: 'Een onbevoegde collega op de meldkamer zetten of pauzes overslaan leidt tot fouten. Laat meldkamer-bevoegde Sanne aflossen.'
-      },
-      budget: {
-        id: 'budget',
-        zone: 'Begrotingsmonitor',
-        title: 'Dreigende uren- en budgetoverschrijding',
-        tip: 'In B1-K1-W6 vergelijk je gerealiseerde uren met begroot, meld je afwijkingen boven marge tijdig en laat je publiek niet onveilig achter.',
-        desc: 'Het hoofdprogramma loopt 1,5 uur uit: verwachte inzet stijgt van 32u naar 38u (+6 uur / +€192, boven de 5%-marge van de teamleider).',
-        options: [
-          { id: 'a', ok: true, label: 'Begrote vs. verwachte uren vergelijken, direct melden bij leidinggevende en aanpassing registreren', sub: 'Transparante begrotingsbewaking volgens B1-K1-W6 met schriftelijke vastlegging.' },
-          { id: 'b', ok: false, label: 'Extra uren stilzwijgend boeken en volgende week bij de maandafsluiting toelichten', sub: 'De leidinggevende hoeft tijdens de avonddienst niet gebeld te worden.' },
-          { id: 'c', ok: false, label: 'Om 22:00 stipt alle posten sluiten terwijl het publiek nog uitstroomt', sub: 'Zo blijft de gerealiseerde inzet exact op 32 begrote uren.' }
-        ],
-        errMsg: 'Meld verwachte begrotingsafwijkingen tijdig bij je leidinggevende, overleg over goedkeuring en registreer de aanpassing.'
+      {
+        id: 'dienstB',
+        name: 'Dienst B · Weekendpiek (15:00–23:00)',
+        short: 'Weekendpiek 15:00–23:00',
+        nowTime: '18:20',
+        axisLabels: ['15:00', '17:00', '19:00', '21:00', '23:00'],
+        initialLog: '18:15 · Uitval Nadia (TD-04) op Mobiele ronde + +20 min vertraging bij zaalwissel.',
+        delayMinutes: 20,
+        sickInfo: 'Nadia (TD-04) uitval · 4,75u open',
+        budgetInfo: '32u begroot → 37u (+5u)',
+        events: {
+          delay: {
+            id: 'delay',
+            zone: 'Voortgang · Dreigende vertraging (+20 min)',
+            short: 'Vertraging +20m',
+            title: 'Dreigende vertraging bij zaalwissel & veiligheidscontrole',
+            tip: 'Herverdeel eerst op basis van prioriteit en bevoegdheid, en borg het resultaat daarna met een nacontrole.',
+            descStage1: 'De grote zaalwissel loopt +20 min achter op de diensttijdlijn. Bezoekers stromen tegelijk in en uit. Hoe herverdeel je de inzet veilig?',
+            stage1Options: [
+              { id: 'ok', ok: true, label: 'Uitstroomroute met één extra post begeleiden, instroom kort doseren en duidelijke route aangeven.', feedback: 'Herverdeling werkt! De vertraging daalt naar +6 min op de tijdlijn. Voer nu de verplichte nacontrole uit.' },
+              { id: 'wrong1', ok: false, qualityDrop: true, label: 'Beide stromen gelijktijdig door dezelfde deur laten lopen zonder toegangscheck voor maximale snelheid.', feedback: 'Kwaliteits- en veiligheidsfout: tegengestelde stromen zonder controle geven direct knelgevaar.' },
+              { id: 'wrong2', ok: false, qualityDrop: false, label: 'Wachten met bijsturen tot alle bezoekers van de eerste voorstelling zelf de weg gevonden hebben.', feedback: 'Afwachten laat de vertraging verder oplopen en veroorzaakt opstoppingen in de hal.' }
+            ],
+            descStage2: '15 minuten later: de zaalwissel loopt weer (+6 min). Welke nacontrole rondt de bijsturing goed af?',
+            stage2Options: [
+              { id: 'ok', ok: true, label: 'Controleren of vluchtwegen vrij zijn, instroom op schema ligt en tijdslijn + rapport bijwerken.', feedback: 'Nacontrole geslaagd! Zaalwissel weer op schema (0 min vertraging) en kwaliteit volledig hersteld.' },
+              { id: 'wrong1', ok: false, qualityDrop: true, label: 'Direct terugtrekken zonder de gangpaden of nooddeuren na de drukte opnieuw te controleren.', feedback: 'Zonder nacontrole blijven achtergebleven spullen of vertraagde zones onopgemerkt.' },
+              { id: 'wrong2', ok: false, qualityDrop: false, label: 'Via CH-1 snel vragen of het wel goed gaat zonder zelf de tijdlijn of posten na te lopen.', feedback: 'Een snelle kreet over de portofoon is geen volledige nacontrole op kwaliteit en voortgang.' }
+            ]
+          },
+          sick: {
+            id: 'sick',
+            zone: 'Uitval · Post 4 Mobiele ronde',
+            short: 'Uitval Post 4',
+            title: 'Uitval Nadia (TD-04) om 18:15',
+            tip: 'Laat een veiligheidsronde niet vervallen en zet geen collega in die de ochtenddienst al draaide (Karim).',
+            desc: 'Nadia (TD-04) valt om 18:15 uit op de Mobiele ronde (bezetting 3/4 op tijdlijn). Welke herbezetting kies je?',
+            options: [
+              { id: 'ok1', ok: true, label: 'Beschikbare reserve Loes (TD-07) direct oproepen voor de Mobiele ronde en uitvaluren registreren.', feedback: 'Bezetting terug op 4/4 binnen rusttijd- en bevoegdheidsregels, met uren geregistreerd.' },
+              { id: 'ok2', ok: true, label: 'Tessa (TD-03) tijdelijk koppelen aan de ronde tot Loes (TD-07) overneemt en uitval loggen.', feedback: 'Veilige overbrugging met Loes als interne vervanger en nette urenregistratie.' },
+              { id: 'wrong', ok: false, qualityDrop: true, label: 'Karim (TD-06) vragen direct aan te sluiten na zijn ochtenddienst zodat de ronde weer vol is.', feedback: 'Rusttijdfout: Karim heeft al een ochtenddienst gedraaid en mag niet aansluitend doorwerken.' }
+            ]
+          },
+          pbm: {
+            id: 'pbm',
+            zone: 'Kwaliteit · PBM laadperron',
+            short: 'PBM Perron',
+            title: 'PBM-afwijking bij leveranciersinrit',
+            tip: 'Zichtbaarheid rondom rijdend materieel is direct verplicht; spreek 1-op-1 aan.',
+            desc: 'Jayden (TD-05) begeleidt een bestelbus bij het laadperron zonder veiligheidsvest.',
+            options: [
+              { id: 'ok', ok: true, label: 'Levering even laten stoppen, Jayden 1-op-1 zijn vest laten aantrekken en daarna veilig hervatten.', feedback: 'Direct veilig opgelost zonder gezichtsverlies; PBM-kwaliteit op de tijdlijn hersteld.' },
+              { id: 'wrong1', ok: false, qualityDrop: true, label: 'De bestelbus eerst laten uitladen en Jayden na afloop vertellen dat een vest voortaan verplicht is.', feedback: 'Onveilig: tijdens het manoeuvreren is het aanrijdingsrisico het hoogst.' },
+              { id: 'wrong2', ok: false, qualityDrop: false, label: 'Op het open kanaal melden dat Jayden zijn uitrusting alweer niet op orde heeft bij de inrit.', feedback: 'Openbaar terechtwijzen schaadt de sociale veiligheid en leerhouding.' }
+            ]
+          },
+          pauze: {
+            id: 'pauze',
+            zone: 'Kwaliteit · Arbo-pauze Meldkamer',
+            short: 'Pauze MK',
+            title: 'Monitordienst Sanne (TD-01) overschrijdt 4 uur',
+            tip: 'Kies een meldkamer-bevoegde collega (check Team Delta-kaarten) als aflosser.',
+            desc: 'Sanne (TD-01) zit al 4,5 uur onafgebroken op de Meldkamer (Post 1) zonder pauze.',
+            options: [
+              { id: 'ok', ok: true, label: 'Meldkamer-bevoegde Bilal (TD-02) 30 minuten laten aflossen op Post 1 voor Sannes pauze.', feedback: 'Arbo-pauze en meldkamerkwaliteit volledig geborgd met bevoegde aflossing.' },
+              { id: 'wrong1', ok: false, qualityDrop: true, label: 'Jayden (TD-05) tijdelijk op de meldkamer zetten terwijl Sanne kort pauze neemt.', feedback: 'Onbevoegd: Jayden zit in onboarding week 3 en mist meldkamerbevoegdheid.' },
+              { id: 'wrong2', ok: false, qualityDrop: false, label: 'Sanne vragen zonder pauze door te werken tot het eindsignaal om 23:00.', feedback: 'Overslaan van Arbo-pauzes vergroot vermoeidheid en kans op meldkamerfouten.' }
+            ]
+          },
+          budget: {
+            id: 'budget',
+            zone: 'Begroting · Uitloop +5u (>5%-marge)',
+            short: 'Begroting +5u',
+            title: 'Verwachte urenuitloop weekendpiek',
+            tip: 'Vergelijk begroot vs. verwacht en stem tijdig af boven 5%-marge.',
+            desc: 'Door de vertraagde zaalwissel en extra uitstroom loopt de inzet op van 32u naar 37u (+5u, >5%).',
+            options: [
+              { id: 'ok', ok: true, label: 'Begrotingsverschil direct bespreken met je leidinggevende en goedgekeurde uren vastleggen.', feedback: 'Zorgvuldige begrotingsbewaking volgens B1-K1-W6 met transparante rapportage.' },
+              { id: 'wrong1', ok: false, qualityDrop: false, label: 'De vijf extra uren pas aan het einde van de maand melden om nu tijd te besparen.', feedback: 'Te laat melden voorkomt tijdig bijsturen op de afdelingsbegroting.' },
+              { id: 'wrong2', ok: false, qualityDrop: true, label: 'Posten een uur eerder afbouwen terwijl het laatste publiek het terrein nog verlaat.', feedback: 'Onveilig: publieksveiligheid gaat boven blind besparen op uren.' }
+            ]
+          }
+        }
       }
-    };
+    ];
 
-    const ORDER = ['sick', 'pbm', 'pauze', 'budget'];
+    const ORDER = ['delay', 'sick', 'pbm', 'pauze', 'budget'];
     let state = null;
 
-    function initState() {
-      const optOrders = {};
-      ORDER.forEach((k) => { optOrders[k] = K.shuffle(ALERTS[k].options); });
+    function initState(scenIdx) {
+      const idx = typeof scenIdx === 'number' ? scenIdx : 0;
+      const sc = SCENARIOS[idx];
+      const optOrders = {
+        delay1: K.shuffle(sc.events.delay.stage1Options),
+        delay2: K.shuffle(sc.events.delay.stage2Options),
+        sick: K.shuffle(sc.events.sick.options),
+        pbm: K.shuffle(sc.events.pbm.options),
+        pauze: K.shuffle(sc.events.pauze.options),
+        budget: K.shuffle(sc.events.budget.options)
+      };
       state = {
-        resolved: { sick: false, pbm: false, pauze: false, budget: false },
-        activeId: 'sick',
+        scenIdx: idx,
+        activeId: 'delay',
+        delayStage: 0, // 0=dreigende vertraging, 1=herverdeeld (nacontrole vereist!), 2=nacontrole OK
+        resolved: { delay: false, sick: false, pbm: false, pauze: false, budget: false },
+        qualityPenalty: 0,
         optOrders,
         errors: 0,
-        log: ['17:30 · Ziekmelding Tessa (TD-03) op Post 3 (Nooduitgang Oost).'],
+        log: [sc.initialLog],
         feedback: null,
         fbAnim: ''
       };
     }
 
-    function cctvMonitor(id, x, y, w, h, camLbl, title, isOk, sceneSvg, statusTxt) {
-      const isSel = state.activeId === id;
-      const borderCol = isSel ? '#38BDF8' : (isOk ? '#22C55E' : '#F97316');
-      const badgeBg = isOk ? '#15803D' : '#C2410C';
-      return (
-        '<g class="svg-clickable" tabindex="0" role="button" data-zone="' + id + '" aria-label="' + K.esc(title + ': ' + statusTxt) + '">' +
-          '<rect class="slot-bg" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="9" fill="#0B1220" stroke="' + borderCol + '" stroke-width="' + (isSel ? 3.2 : 1.8) + '"></rect>' +
-          '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (w - 2) + '" height="22" rx="8" fill="#1E293B"/>' +
-          '<circle class="' + (isOk ? '' : 'svg-pulse') + '" cx="' + (x + 13) + '" cy="' + (y + 12) + '" r="4" fill="' + (isOk ? '#22C55E' : '#F97316') + '"/>' +
-          '<text x="' + (x + 22) + '" y="' + (y + 16) + '" font-size="9.8" font-weight="800" fill="#E2E8F0">' + K.esc(camLbl) + '</text>' +
-          sceneSvg +
-          '<rect x="' + (x + 8) + '" y="' + (y + h - 25) + '" width="' + (w - 16) + '" height="18" rx="4" fill="' + badgeBg + '"/>' +
-          '<text x="' + (x + w / 2) + '" y="' + (y + h - 12.5) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">' + K.esc(statusTxt) + '</text>' +
-        '</g>'
-      );
+    function curScen() {
+      return SCENARIOS[state.scenIdx];
+    }
+
+    function calcMetrics() {
+      const sc = curScen();
+      const delayMin = state.delayStage === 0 ? sc.delayMinutes : (state.delayStage === 1 ? 6 : 0);
+      const occupied = state.resolved.sick ? 4 : 3;
+      // Kwaliteit verandert live door elke beslissing (én zakt zichtbaar bij foutieve shortcuts!)
+      let qual = 52;
+      if (state.delayStage >= 1) qual += 8;
+      if (state.delayStage === 2) qual += 10;
+      if (state.resolved.sick) qual += 10;
+      if (state.resolved.pbm) qual += 10;
+      if (state.resolved.pauze) qual += 10;
+      qual = Math.max(30, Math.min(100, qual - state.qualityPenalty));
+      return { delayMin, occupied, qual };
     }
 
     function renderSVG() {
+      const sc = curScen();
+      const m = calcMetrics();
       const r = state.resolved;
-      const occupied = r.sick ? 4 : 3;
 
-      const sPauze =
-        '<rect x="38" y="84" width="162" height="44" rx="5" fill="#172554" opacity="0.7"/>' +
-        '<text x="119" y="109" text-anchor="middle" font-family="monospace" font-size="20" font-weight="800" fill="' + (r.pauze ? '#86EFAC' : '#FDBA74') + '">' + (r.pauze ? '00:15 OK' : '04:30 !!') + '</text>' +
-        '<text x="119" y="123" text-anchor="middle" font-size="8.8" fill="#CBD5E1">' + (r.pauze ? 'Sanne lost Bilal af' : 'Bilal zonder pauze') + '</text>';
+      // X-as van diensttijdlijn: x=176 tot x=816 (breedte 640px voor 8 uur = 80px/uur)
+      const axisTicks = sc.axisLabels.map((lbl, i) => {
+        const tx = 176 + i * 160;
+        return (
+          '<line x1="' + tx + '" y1="68" x2="' + tx + '" y2="250" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/>' +
+          '<text x="' + tx + '" y="62" text-anchor="middle" font-size="9.2" font-weight="700" fill="#94A3B8">' + K.esc(lbl) + '</text>'
+        );
+      }).join('');
 
-      const vestSvg = r.pbm
-        ? '<rect x="305" y="100" width="18" height="20" rx="3" fill="#FACC15"/><line x1="305" y1="107" x2="323" y2="107" stroke="#FFFFFF" stroke-width="2"/><line x1="305" y1="113" x2="323" y2="113" stroke="#FFFFFF" stroke-width="2"/>'
-        : '<rect x="305" y="100" width="18" height="20" rx="3" fill="#475569"/>';
-      const sPbm =
-        '<rect x="242" y="84" width="162" height="44" rx="5" fill="#1E293B"/>' +
-        '<line x1="242" y1="122" x2="404" y2="122" stroke="#64748B" stroke-width="1.5"/>' +
-        '<polygon points="266,122 273,104 280,122" fill="#F97316"/>' +
-        '<line x1="269" y1="114" x2="277" y2="114" stroke="#FFFFFF" stroke-width="2"/>' +
-        '<circle cx="314" cy="93" r="6" fill="#E2E8F0"/>' + vestSvg +
-        '<text x="366" y="104" text-anchor="middle" font-size="9" font-weight="800" fill="' + (r.pbm ? '#86EFAC' : '#FDBA74') + '">' + (r.pbm ? 'VEST AAN' : 'GEEN VEST') + '</text>' +
-        '<text x="366" y="116" text-anchor="middle" font-size="8.5" fill="#CBD5E1">Jayden</text>';
+      // Live "NU"-lijn op de tijdlijn (rond 17:35 / 18:20 -> x=460)
+      const nowX = 460;
 
-      const guardAtDoor = r.sick
-        ? '<circle cx="556" cy="97" r="6" fill="#86EFAC"/><rect x="548" y="104" width="16" height="19" rx="3" fill="#22C55E"/>'
-        : '<circle class="svg-pulse" cx="556" cy="108" r="10" fill="#EA580C" opacity="0.35"/><text x="556" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#FDBA74">!</text>';
-      const sSick =
-        '<rect x="446" y="84" width="162" height="44" rx="5" fill="#1E293B"/>' +
-        '<rect x="464" y="92" width="38" height="36" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>' +
-        '<rect x="468" y="86" width="30" height="10" rx="2" fill="#15803D"/>' +
-        '<text x="483" y="94" text-anchor="middle" font-size="7" font-weight="800" fill="#FFFFFF">EXIT</text>' +
-        guardAtDoor +
-        '<text x="556" y="126" text-anchor="middle" font-size="8.4" fill="#CBD5E1">' + (r.sick ? 'Vervanging actief' : 'Tessa ziek 17:30') + '</text>';
+      // Spoor 1: VOORTGANG & VERTRAGING
+      const delayW = state.delayStage === 0 ? 185 : (state.delayStage === 1 ? 76 : 0);
+      const delayCol = state.delayStage === 0 ? '#EA580C' : (state.delayStage === 1 ? '#D97706' : '#15803D');
+      const delayStatusTxt = state.delayStage === 0
+        ? ('+' + m.delayMin + ' min VERTRAGING · HERVERDEEL')
+        : (state.delayStage === 1 ? '+6 min · NACONTROLE NODIG' : 'OP SCHEMA · NACONTROLE OK ✓');
 
-      const sBudget =
-        '<rect x="650" y="84" width="162" height="44" rx="5" fill="#1E293B"/>' +
-        '<text x="660" y="98" font-size="9" font-weight="700" fill="#CBD5E1">Begroot 32u · Nu 38u</text>' +
-        '<rect x="660" y="104" width="142" height="12" rx="6" fill="#334155"/>' +
-        '<rect x="660" y="104" width="110" height="12" rx="6" fill="#38BDF8"/>' +
-        '<rect x="770" y="104" width="32" height="12" rx="4" fill="' + (r.budget ? '#22C55E' : '#F97316') + '"/>' +
-        '<text x="731" y="125" text-anchor="middle" font-size="8.5" font-weight="700" fill="' + (r.budget ? '#86EFAC' : '#FDBA74') + '">' + (r.budget ? '+6u goedgekeurd' : '+6u boven 5%-marge') + '</text>';
+      // Spoor 2: BEZETTING & UITVAL
+      const sickCol = r.sick ? '#15803D' : '#EA580C';
+      const pauzeCol = r.pauze ? '#15803D' : '#D97706';
+
+      // Spoor 3: KWALITEIT, PBM & BEGROTING
+      const pbmCol = r.pbm ? '#15803D' : '#EA580C';
+      const budCol = r.budget ? '#15803D' : '#D97706';
+      const qualBarW = Math.round((m.qual / 100) * 140);
+
+      const chipBorder = (id, done) => (state.activeId === id ? '#38BDF8' : (done ? '#22C55E' : '#F97316'));
 
       return (
-        '<svg viewBox="0 0 850 262" role="img" aria-label="Live meldkamer camerawand ArenaPark Zuidoost">' +
-          '<rect x="0" y="0" width="850" height="262" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.5"></rect>' +
-          '<text x="24" y="32" font-size="13.5" font-weight="800" fill="#F8FAFC">MELDKAMER CAMERAWAND · ARENAPARK ZUIDOOST · 17:35</text>' +
-          '<text x="645" y="32" font-size="12" font-weight="800" fill="' + (occupied === 4 ? '#86EFAC' : '#FDBA74') + '">BEZETTING: ' + occupied + '/4 POSTEN</text>' +
-          cctvMonitor('pauze', 24, 48, 190, 114, 'CAM 1 · MELDKAMER', 'Post 1: Meldkamer', r.pauze, sPauze, r.pauze ? 'PAUZE GEREGELD' : 'PAUZE OVERSCHREDEN') +
-          cctvMonitor('pbm', 228, 48, 190, 114, 'CAM 2 · VOORPLEIN', 'Post 2: Hoofdentree', r.pbm, sPbm, r.pbm ? 'PBM HERSTELD' : 'PBM-VEST ONTBREEKT') +
-          cctvMonitor('sick', 432, 48, 190, 114, 'CAM 3 · NOODUITGANG', 'Post 3: Nooduitgang', r.sick, sSick, r.sick ? 'HERBEZET (4/4)' : 'ONBEMAND (ZIEK)') +
-          cctvMonitor('budget', 636, 48, 190, 114, 'SYS · BEGROTING', 'Begrotingsmonitor', r.budget, sBudget, r.budget ? 'OVERLEGD & GELOGD' : '+6U BOVEN MARGE') +
-          '<rect x="24" y="176" width="802" height="72" rx="9" fill="#1E293B" stroke="#334155"></rect>' +
-          '<text x="40" y="198" font-size="11.5" font-weight="800" fill="#E2E8F0">Zichtbare doorwerking ziekmelding &amp; voortgang:</text>' +
-          '<text x="40" y="218" font-size="11" fill="' + (r.sick ? '#86EFAC' : '#FDBA74') + '">● Actieve postbezetting: ' + occupied + '/4 (' + (occupied * 25) + '%)</text>' +
-          '<text x="40" y="236" font-size="11" fill="#FDE047">● Verzuimuren Tessa (TD-03): 4.5u geregistreerd</text>' +
-          '<text x="355" y="218" font-size="11" fill="' + (r.budget ? '#86EFAC' : '#FDBA74') + '">● Urenbegroting: ' + (r.budget ? '38u (goedgekeurd)' : '38u / 32u (+6u)') + '</text>' +
-          '<text x="355" y="236" font-size="11" fill="#7DD3FC">● Open afwijkingen: ' + ORDER.filter((k) => !r[k]).length + ' van 4</text>' +
-          '<text x="625" y="218" font-size="11" fill="#E2E8F0">● Logboekregels: ' + state.log.length + '</text>' +
-          '<text x="625" y="236" font-size="11" font-weight="700" fill="' + (ORDER.every((k) => r[k]) ? '#86EFAC' : '#CBD5E1') + '">' + (ORDER.every((k) => r[k]) ? 'Dienst weer stabiel' : 'Bijsturing vereist') + '</text>' +
+        '<svg viewBox="0 0 850 296" role="img" aria-label="Eén geïntegreerde diensttijdlijn voor voortgang, uitval en kwaliteit ArenaPark">' +
+          '<rect x="0" y="0" width="850" height="296" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>' +
+          // Headerbalk + 3 live KPI-tellers
+          '<text x="20" y="29" font-size="12.5" font-weight="800" fill="#F8FAFC">DIENSTTIJDLIJN · ' + K.esc(sc.name.toUpperCase()) + '</text>' +
+          '<rect x="448" y="12" width="124" height="24" rx="5" fill="' + (m.delayMin === 0 ? '#14532D' : '#7C2D12') + '"/>' +
+          '<text x="510" y="27.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + (m.delayMin === 0 ? '#86EFAC' : '#FDBA74') + '">Vertraging: +' + m.delayMin + 'm</text>' +
+          '<rect x="580" y="12" width="118" height="24" rx="5" fill="' + (m.occupied === 4 ? '#14532D' : '#7C2D12') + '"/>' +
+          '<text x="639" y="27.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + (m.occupied === 4 ? '#86EFAC' : '#FDBA74') + '">Bezetting: ' + m.occupied + '/4</text>' +
+          '<rect x="706" y="12" width="126" height="24" rx="5" fill="' + (m.qual >= 85 ? '#14532D' : '#1E293B') + '" stroke="' + (m.qual >= 85 ? '#22C55E' : '#38BDF8') + '"/>' +
+          '<text x="769" y="27.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + (m.qual >= 85 ? '#86EFAC' : '#7DD3FC') + '">Kwaliteit: ' + m.qual + '%</text>' +
+
+          // Tijdlijnraster
+          '<rect x="16" y="48" width="818" height="206" rx="9" fill="#1E293B" stroke="#334155"/>' +
+          axisTicks +
+
+          // SPOOR 1: VOORTGANG & VERTRAGING (y=72..126)
+          '<text x="28" y="92" font-size="10.2" font-weight="800" fill="#E2E8F0">1. VOORTGANG</text>' +
+          '<text x="28" y="106" font-size="8.6" fill="#94A3B8">Doorloop &amp; nacontrole</text>' +
+          '<rect x="176" y="78" width="640" height="38" rx="6" fill="#0B1220" stroke="#334155"/>' +
+          // Geplande voortgang tot NU
+          '<rect x="180" y="84" width="276" height="26" rx="4" fill="#0369A1"/>' +
+          '<text x="190" y="100.5" font-size="9" font-weight="700" fill="#E0F2FE">Geplande voortgang op schema</text>' +
+          // Klikbare vertragings- & nacontroleblok op spoor 1
+          '<g class="svg-clickable" tabindex="0" role="button" data-zone="delay" aria-label="Voortgang en dreigende vertraging: ' + delayStatusTxt + '">' +
+            '<rect class="slot-bg" x="' + (nowX + 4) + '" y="82" width="' + (state.delayStage === 2 ? 344 : Math.max(210, delayW + 90)) + '" height="30" rx="5" fill="' + delayCol + '" stroke="' + chipBorder('delay', r.delay) + '" stroke-width="' + (state.activeId === 'delay' ? 2.6 : 1.5) + '"/>' +
+            (state.delayStage < 2 ? '<circle class="svg-pulse" cx="' + (nowX + 18) + '" cy="97" r="4.5" fill="#FFFFFF"/>' : '') +
+            '<text x="' + (nowX + (state.delayStage < 2 ? 30 : 16)) + '" y="100.5" font-size="9.4" font-weight="800" fill="#FFFFFF">' + K.esc(delayStatusTxt) + '</text>' +
+          '</g>' +
+
+          // SPOOR 2: BEZETTING & UITVAL (y=132..186)
+          '<text x="28" y="152" font-size="10.2" font-weight="800" fill="#E2E8F0">2. UITVAL &amp; PAUZE</text>' +
+          '<text x="28" y="166" font-size="8.6" fill="#94A3B8">Bezetting &amp; Arbo-norm</text>' +
+          '<rect x="176" y="136" width="640" height="38" rx="6" fill="#0B1220" stroke="#334155"/>' +
+          // Klikbare Arbo-pauze blok (14:00-17:30)
+          '<g class="svg-clickable" tabindex="0" role="button" data-zone="pauze" aria-label="Arbo-pauze Meldkamer">' +
+            '<rect class="slot-bg" x="182" y="140" width="268" height="30" rx="5" fill="' + pauzeCol + '" stroke="' + chipBorder('pauze', r.pauze) + '" stroke-width="' + (state.activeId === 'pauze' ? 2.6 : 1.5) + '"/>' +
+            (!r.pauze ? '<circle class="svg-pulse" cx="195" cy="155" r="4.5" fill="#FFFFFF"/>' : '') +
+            '<text x="' + (r.pauze ? 192 : 206) + '" y="158.5" font-size="9.2" font-weight="800" fill="#FFFFFF">' + (r.pauze ? 'MK PAUZE GEREGELD (BEVOEGDE AFLOSSING ✓)' : 'MK 4,5u ZONDER PAUZE — AFLOSSEN!') + '</text>' +
+          '</g>' +
+          // Klikbare Uitval blok (17:30-22:00)
+          '<g class="svg-clickable" tabindex="0" role="button" data-zone="sick" aria-label="Uitval op post: ' + K.esc(sc.sickInfo) + '">' +
+            '<rect class="slot-bg" x="' + (nowX + 4) + '" y="140" width="344" height="30" rx="5" fill="' + sickCol + '" stroke="' + chipBorder('sick', r.sick) + '" stroke-width="' + (state.activeId === 'sick' ? 2.6 : 1.5) + '"/>' +
+            (!r.sick ? '<circle class="svg-pulse" cx="' + (nowX + 18) + '" cy="155" r="4.5" fill="#FFFFFF"/>' : '') +
+            '<text x="' + (nowX + (r.sick ? 16 : 30)) + '" y="158.5" font-size="9.2" font-weight="800" fill="#FFFFFF">' + (r.sick ? 'HERBEZET (4/4) · VERZUIMUREN GELOGD ✓' : ('UITVAL: ' + K.esc(sc.sickInfo.toUpperCase()))) + '</text>' +
+          '</g>' +
+
+          // SPOOR 3: KWALITEIT, PBM & BEGROTING (y=194..246)
+          '<text x="28" y="210" font-size="10.2" font-weight="800" fill="#E2E8F0">3. KWALITEIT</text>' +
+          '<rect x="28" y="218" width="140" height="10" rx="5" fill="#334155"/>' +
+          '<rect data-bar-qual class="svg-bar-anim" x="28" y="218" width="' + qualBarW + '" height="10" rx="5" fill="' + (m.qual >= 85 ? '#22C55E' : (m.qual < 55 ? '#EA580C' : '#38BDF8')) + '"/>' +
+          '<rect x="176" y="194" width="640" height="38" rx="6" fill="#0B1220" stroke="#334155"/>' +
+          // Klikbare PBM blok
+          '<g class="svg-clickable" tabindex="0" role="button" data-zone="pbm" aria-label="PBM veiligheidsvest controle">' +
+            '<rect class="slot-bg" x="182" y="198" width="268" height="30" rx="5" fill="' + pbmCol + '" stroke="' + chipBorder('pbm', r.pbm) + '" stroke-width="' + (state.activeId === 'pbm' ? 2.6 : 1.5) + '"/>' +
+            (!r.pbm ? '<circle class="svg-pulse" cx="195" cy="213" r="4.5" fill="#FFFFFF"/>' : '') +
+            '<text x="' + (r.pbm ? 192 : 206) + '" y="216.5" font-size="9.2" font-weight="800" fill="#FFFFFF">' + (r.pbm ? 'PBM-VEST HERSTELD 1-OP-1 ✓' : 'PBM-AFWIJKING: JAYDEN ZONDER VEST!') + '</text>' +
+          '</g>' +
+          // Klikbare Begroting blok
+          '<g class="svg-clickable" tabindex="0" role="button" data-zone="budget" aria-label="Begrotingsbewaking: ' + K.esc(sc.budgetInfo) + '">' +
+            '<rect class="slot-bg" x="' + (nowX + 4) + '" y="198" width="344" height="30" rx="5" fill="' + budCol + '" stroke="' + chipBorder('budget', r.budget) + '" stroke-width="' + (state.activeId === 'budget' ? 2.6 : 1.5) + '"/>' +
+            (!r.budget ? '<circle class="svg-pulse" cx="' + (nowX + 18) + '" cy="213" r="4.5" fill="#FFFFFF"/>' : '') +
+            '<text x="' + (nowX + (r.budget ? 16 : 30)) + '" y="216.5" font-size="9.2" font-weight="800" fill="#FFFFFF">' + (r.budget ? 'BEGROTING OVERLEGD & GELOGD ✓' : ('BEGROTING: ' + K.esc(sc.budgetInfo.toUpperCase()))) + '</text>' +
+          '</g>' +
+
+          // Verticale NU-marker over alle 3 sporen
+          '<line x1="' + nowX + '" y1="68" x2="' + nowX + '" y2="246" stroke="#FACC15" stroke-width="2.2"/>' +
+          '<rect x="' + (nowX - 28) + '" y="238" width="56" height="14" rx="4" fill="#FACC15"/>' +
+          '<text x="' + nowX + '" y="248" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0F172A">NU ' + K.esc(sc.nowTime) + '</text>' +
+
+          // Compacte onderbalk samenvatting
+          '<text x="24" y="278" font-size="10.2" font-weight="700" fill="#CBD5E1">Klik een tijdlijnblok om direct bij te sturen · Open punten: ' + ORDER.filter((k) => !r[k]).length + ' van 5 · Logregels: ' + state.log.length + '</text>' +
+          '<text x="826" y="278" text-anchor="end" font-size="10.2" font-weight="800" fill="' + (ORDER.every((k) => r[k]) ? '#86EFAC' : '#FDBA74') + '">' + (ORDER.every((k) => r[k]) ? 'DIENST STABIEL & GECONTROLEERD ✓' : (state.delayStage === 1 ? 'NACONTROLE VERTRAGING VEREIST' : 'BIJSTURING VEREIST')) + '</text>' +
         '</svg>'
       );
     }
 
     function render() {
-      const doneCount = ORDER.filter((k) => state.resolved[k]).length;
-      const pct = Math.round((doneCount / ORDER.length) * 100);
-      const allDone = doneCount === ORDER.length;
-      const cur = ALERTS[state.activeId];
+      const sc = curScen();
+      const doneSteps = (state.delayStage === 1 ? 0.5 : (state.delayStage === 2 ? 1 : 0)) + ['sick', 'pbm', 'pauze', 'budget'].filter((k) => state.resolved[k]).length;
+      const pct = Math.round((doneSteps / 5) * 100);
+      const allDone = ORDER.every((k) => state.resolved[k]);
+      const cur = sc.events[state.activeId];
 
       const zoneBtns = ORDER.map((id) => {
-        const a = ALERTS[id];
+        const ev = sc.events[id];
         const isOk = state.resolved[id];
         const isSel = state.activeId === id;
+        const badgeExtra = id === 'delay' && state.delayStage === 1 ? ' (Nacontrole)' : '';
         return (
           '<button type="button" class="btn btn-sm ' + (isSel ? 'btn-tech' : 'btn-secondary') + '" data-zone="' + id + '">' +
-            K.icon(isOk ? 'check' : 'warn', 'ui-ico-sm') + ' ' + K.esc(a.zone) +
+            K.icon(isOk ? 'check' : 'warn', 'ui-ico-sm') + ' ' + K.esc(ev.short + badgeExtra) +
           '</button>'
         );
       }).join('');
@@ -1878,22 +2069,45 @@ body.embed-mode .rules-accordion summary {
       let activePanel = '';
       if (!allDone && cur) {
         const letters = ['A', 'B', 'C'];
+        let promptTitle = cur.zone + ' — ' + cur.title;
+        let desc = cur.desc || '';
+        let opts = [];
+        let optAttr = 'data-opt';
+        let badgeTxt = state.resolved[cur.id] ? 'Hersteld' : 'Actie nodig';
+
+        if (cur.id === 'delay') {
+          if (state.delayStage === 0) {
+            promptTitle = 'Stap 1/2 · Dreigende vertraging: eerst herverdelen';
+            desc = cur.descStage1;
+            opts = state.optOrders.delay1;
+            optAttr = 'data-delay-opt';
+            badgeTxt = '1. Herverdelen';
+          } else if (state.delayStage === 1) {
+            promptTitle = 'Stap 2/2 · Nacontrole na herverdeling uitvoeren';
+            desc = cur.descStage2;
+            opts = state.optOrders.delay2;
+            optAttr = 'data-delay-check';
+            badgeTxt = '2. Nacontrole vereist';
+          }
+        } else {
+          opts = state.optOrders[cur.id];
+        }
+
         activePanel = (
           '<div class="surface-card" style="background:#F8FAFC;margin-top:8px;">' +
             '<div class="step-prompt">' +
-              '<span>' + K.esc(cur.zone + ' — ' + cur.title) + '</span>' +
-              '<span class="badge ' + (state.resolved[cur.id] ? 'badge-ok' : 'badge-alarm') + '">' +
-                K.icon(state.resolved[cur.id] ? 'check' : 'alarm', 'ui-ico-sm') + (state.resolved[cur.id] ? ' Hersteld' : ' Actie nodig') +
+              '<span>' + K.esc(promptTitle) + '</span>' +
+              '<span class="badge ' + (state.resolved[cur.id] ? 'badge-ok' : (cur.id === 'delay' && state.delayStage === 1 ? 'badge-warn' : 'badge-alarm')) + '">' +
+                K.icon(state.resolved[cur.id] ? 'check' : 'alarm', 'ui-ico-sm') + ' ' + K.esc(badgeTxt) +
               '</span>' +
             '</div>' +
-            '<p style="margin:4px 0 10px;font-size:0.92rem;">' + K.esc(cur.desc) + '</p>' +
+            '<p style="margin:4px 0 10px;font-size:0.92rem;">' + K.esc(desc) + '</p>' +
             (state.resolved[cur.id]
-              ? K.feedbackHTML('ok', 'Afwijking al hersteld', 'Selecteer een andere openstaande monitor om verder te gaan.')
+              ? K.feedbackHTML('ok', 'Onderdeel volledig bijgestuurd', 'Kies een ander openstaand blok op de diensttijdlijn om verder te gaan.')
               : '<div class="choice-grid">' +
-                  state.optOrders[cur.id].map((opt, idx) =>
-                    '<button type="button" class="choice-card" data-opt="' + opt.id + '">' +
+                  opts.map((opt, idx) =>
+                    '<button type="button" class="choice-card" ' + optAttr + '="' + opt.id + '">' +
                       '<span class="card-head"><span class="choice-letter">' + letters[idx] + '</span><span>' + K.esc(opt.label) + '</span></span>' +
-                      '<span class="card-sub">' + K.esc(opt.sub) + '</span>' +
                     '</button>'
                   ).join('') +
                 '</div>' +
@@ -1904,20 +2118,23 @@ body.embed-mode .rules-accordion summary {
       }
 
       root.innerHTML =
-        K.makeHudHTML('ex3', 'B1-K1-W6 · Voortgang & bijsturen', 'PDF p. 10', doneCount + ' van 4 opgelost', pct, state.errors) +
+        K.makeHudHTML('ex3', 'B1-K1-W6 · Voortgang & bijsturen', 'PDF p. 10', ORDER.filter((k) => state.resolved[k]).length + ' van 5 opgelost', pct, state.errors) +
         '<section class="surface-card">' +
-          '<div class="ex-heading-row"><h2>Oefening 3 · Voortgang bewaken &amp; operationeel bijsturen</h2></div>' +
-          '<p class="ex-lead"><strong>Nu doen:</strong> Klik op een openstaande monitor op de camerawand (of de tabknoppen eronder) en kies een veilige, onderbouwde bijsturing.</p>' +
-          K.coreRulesChipsHTML(['Uitval direct intern dekken', 'PBM-vest verplicht voorplein', 'Max. 4u meldkamer (MK-aflossing)', '>5% uren vooraf melden']) +
+          '<div class="ex-heading-row">' +
+            '<h2>Oefening 3 · Diensttijdlijn bewaken &amp; bijsturen</h2>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-switch-scen>Wissel dienst (' + (state.scenIdx === 0 ? 'naar Weekendpiek' : 'naar Avondpiek') + ')</button>' +
+          '</div>' +
+          '<p class="ex-lead"><strong>Nu doen:</strong> Klik op een openstaand blok op de diensttijdlijn. Een dreigende vertraging vraagt eerst <strong>herverdelen</strong> en daarna een <strong>nacontrole</strong>.</p>' +
+          K.coreRulesChipsHTML(['Vertraging: herverdelen → nacontrole', 'Uitval direct intern dekken', 'PBM & Arbo-pauze bewaken', 'Actief: ' + sc.short]) +
           K.rulesStripHTML(
             [
-              'Elke onbemande veiligheidspost door uitval wordt direct herbezet binnen interne bevoegdheden.',
-              'High-visibility PBM-vest is verplicht op het buitenplein tijdens verkeersdoorstroming.',
-              'Maximaal 4 uur aaneengesloten monitordienst in de meldkamer; aflossing alleen door MK-bevoegde collega.',
-              'Urenoverschrijding >5% vooraf melden en afstemmen met leidinggevende + vastleggen in dienstrapport.'
+              'Dreigende vertraging los je op door taken veilig te herverdelen (zonder kwaliteit te schrappen) gevolgd door een nacontrole.',
+              'Elke onbemande veiligheidspost door uitval wordt direct herbezet binnen interne bevoegdheden en rusttijden.',
+              'High-visibility PBM-vest is verplicht rondom verkeer; max. 4u aaneengesloten op de meldkamer (alleen MK-bevoegde aflossing).',
+              'Urenoverschrijding >5% vooraf melden bij je leidinggevende en vastleggen in het dienstrapport.'
             ],
             [
-              'Controleer de actuele Arbowet (art. 3 & 8: veilig werken, PBM-toezicht) en Arbeidstijdenwet (pauzenormen).',
+              'Controleer de actuele Arbowet (art. 3 & 8: veilig werken, PBM-toezicht) en Arbeidstijdenwet (pauze- en rustnormen).',
               'Controleer de bedrijfsprocedure voor budgetoverschrijdingen en meldkameroverdracht.'
             ]
           ) +
@@ -1929,20 +2146,48 @@ body.embed-mode .rules-accordion summary {
             state.log.map((l) => '<li>' + K.esc(l) + '</li>').join('') +
           '</ul></div>' +
           K.glossaryHTML([
-            ['Interventie', 'Gericht ingrijpen door de leidinggevende zodra uitvoering afwijkt van planning, veiligheid of kwaliteit.'],
-            ['PBM (Persoonlijke Beschermingsmiddelen)', 'Middelen zoals een veiligheidsvest die risico’s voor de medewerker beperken.'],
-            ['Begrotingsbewaking', 'Doorlopend vergelijken van gerealiseerde uren/kosten met de begroting en tijdig afwijkingen melden.'],
-            ['Dienstrapport', 'Chronologische vastlegging van bijzonderheden, afwijkingen en maatregelen tijdens een dienst.']
+            ['Herverdelen & nacontrole', 'Bij dreigende vertraging eerst inzet veilig herschikken en na korte tijd nameten of doorloop en kwaliteit echt kloppen.'],
+            ['PBM (Persoonlijke Beschermingsmiddelen)', 'Middelen zoals een veiligheidsvest die risico’s voor de medewerker direct beperken.'],
+            ['Begrotingsbewaking', 'Doorlopend vergelijken van gerealiseerde uren met de begroting en tijdig afwijkingen boven marge melden.'],
+            ['Dienstrapport', 'Chronologische vastlegging van uitval, vertraging, maatregelen en nacontroles tijdens een dienst.']
           ]) +
         '</section>';
 
+      const m = calcMetrics();
       K.animateProgress(root, 'ex3_prog', pct);
+      K.animateSvgBar(root, '[data-bar-qual]', 'ex3_qual', Math.round((m.qual / 100) * 140));
       bindEvents();
+    }
+
+    function finishCheck() {
+      const sc = curScen();
+      const nextOpen = ORDER.find((k) => !state.resolved[k]);
+      if (nextOpen) {
+        state.activeId = nextOpen;
+        K.playTone('ok');
+      } else {
+        state.feedback = {
+          kind: 'ok',
+          title: 'Oefening 3 voltooid (' + sc.short + ')! Tijdlijn volledig hersteld',
+          text: 'Vertraging is herverdeeld én nagecontroleerd, bezetting staat op 4/4, kwaliteit is hersteld en de begroting is overlegd en gelogd.'
+        };
+        K.markExerciseDone(3, Math.max(70, 100 - state.errors * 5));
+        K.playTone('win');
+      }
     }
 
     function bindEvents() {
       const resetBtn = root.querySelector('[data-reset-btn]');
-      if (resetBtn) resetBtn.addEventListener('click', () => { initState(); K.playTone('info'); render(); });
+      if (resetBtn) resetBtn.addEventListener('click', () => { initState(state.scenIdx); K.playTone('info'); render(); });
+
+      const switchBtn = root.querySelector('[data-switch-scen]');
+      if (switchBtn) {
+        switchBtn.addEventListener('click', () => {
+          initState(state.scenIdx === 0 ? 1 : 0);
+          K.playTone('info');
+          render();
+        });
+      }
 
       root.querySelectorAll('[data-zone]').forEach((el) => {
         const pick = () => { state.activeId = el.getAttribute('data-zone'); state.fbAnim = ''; render(); };
@@ -1950,13 +2195,68 @@ body.embed-mode .rules-accordion summary {
         el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
       });
 
+      const sc = curScen();
+
+      // Vertraging Stap 1: Herverdelen
+      root.querySelectorAll('[data-delay-opt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const opt = sc.events.delay.stage1Options.find((o) => o.id === btn.getAttribute('data-delay-opt'));
+          if (!opt.ok) {
+            state.errors += 1;
+            if (opt.qualityDrop) state.qualityPenalty = Math.min(20, state.qualityPenalty + 10);
+            state.feedback = { kind: 'alarm', title: 'Onveilige of ineffectieve aanpak van de vertraging', text: opt.feedback };
+            state.fbAnim = 'shake';
+            K.playTone('err');
+            render();
+            K.focusSection(root, '[data-feedback-box]');
+            return;
+          }
+          state.delayStage = 1;
+          state.qualityPenalty = 0;
+          state.log.push(sc.nowTime + ' · [Voortgang] Herverdeeld: ' + opt.label);
+          state.feedback = { kind: 'info', title: 'Stap 1/2 geslaagd — voer nu de nacontrole uit!', text: opt.feedback };
+          state.fbAnim = 'in';
+          K.playTone('ok');
+          render();
+          K.focusSection(root, '[data-feedback-box]');
+        });
+      });
+
+      // Vertraging Stap 2: Nacontrole
+      root.querySelectorAll('[data-delay-check]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const opt = sc.events.delay.stage2Options.find((o) => o.id === btn.getAttribute('data-delay-check'));
+          if (!opt.ok) {
+            state.errors += 1;
+            if (opt.qualityDrop) state.qualityPenalty = Math.min(20, state.qualityPenalty + 8);
+            state.feedback = { kind: 'alarm', title: 'Nacontrole onvolledig', text: opt.feedback };
+            state.fbAnim = 'shake';
+            K.playTone('err');
+            render();
+            K.focusSection(root, '[data-feedback-box]');
+            return;
+          }
+          state.delayStage = 2;
+          state.qualityPenalty = 0;
+          state.resolved.delay = true;
+          state.log.push('17:50 · [Nacontrole] Gecontroleerd & akkoord: ' + opt.label);
+          state.feedback = { kind: 'ok', title: 'Vertraging herverdeeld én nagecontroleerd (0 min)!', text: opt.feedback };
+          state.fbAnim = 'in';
+          finishCheck();
+          render();
+          K.focusSection(root, '[data-feedback-box]');
+        });
+      });
+
+      // Overige 4 spoorblokken (uitval, PBM, pauze, begroting)
       root.querySelectorAll('[data-opt]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const cur = ALERTS[state.activeId];
+          const cur = sc.events[state.activeId];
           const opt = cur.options.find((o) => o.id === btn.getAttribute('data-opt'));
           if (!opt.ok) {
             state.errors += 1;
-            state.feedback = { kind: 'alarm', title: 'Onveilige of onvolledige bijsturing', text: cur.errMsg };
+            if (opt.qualityDrop) state.qualityPenalty = Math.min(20, state.qualityPenalty + 10);
+            state.feedback = { kind: 'alarm', title: 'Onveilige of onvolledige bijsturing', text: opt.feedback };
             state.fbAnim = 'shake';
             K.playTone('err');
             render();
@@ -1964,25 +2264,18 @@ body.embed-mode .rules-accordion summary {
             return;
           }
           state.resolved[cur.id] = true;
-          state.log.push('17:' + (36 + state.log.length) + ' · [' + cur.zone + '] Bijgestuurd: ' + opt.label);
-          const nextOpen = ORDER.find((k) => !state.resolved[k]);
-          if (nextOpen) {
-            state.activeId = nextOpen;
-            state.feedback = { kind: 'ok', title: cur.zone + ' veilig bijgestuurd en geregistreerd!', text: 'Camerawand en dienstrapport zijn bijgewerkt. Ga verder met ' + ALERTS[nextOpen].zone + '.' };
-            K.playTone('ok');
-          } else {
-            state.feedback = { kind: 'ok', title: 'Oefening 3 voltooid! Alle 4 afwijkingen veilig bijgestuurd en geregistreerd', text: 'De bezetting is weer 4/4, PBM- en Arbo-pauzeregels zijn hersteld en de urenoverschrijding is tijdig overlegd en vastgelegd.' };
-            K.markExerciseDone(3, Math.max(70, 100 - state.errors * 5));
-            K.playTone('win');
-          }
+          state.qualityPenalty = 0;
+          state.log.push(sc.nowTime + ' · [' + cur.short + '] Bijgestuurd: ' + opt.label);
+          state.feedback = { kind: 'ok', title: cur.zone + ' veilig bijgestuurd!', text: opt.feedback };
           state.fbAnim = 'in';
+          finishCheck();
           render();
           K.focusSection(root, '[data-feedback-box]');
         });
       });
     }
 
-    initState();
+    initState(0);
     render();
   };
 })();

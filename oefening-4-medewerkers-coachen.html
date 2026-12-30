@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 4 · Medewerkers coachen — MBO College Zuidoost</title>
-  
-  
-  
   <style>
 :root {
   /* MBO College Zuidoost huisstijl (uitsluitend merkkleuren) */
@@ -55,7 +52,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif;
   color: var(--brand-text);
   background: var(--brand-bg);
   line-height: 1.5;
@@ -155,6 +152,16 @@ button, input, select, textarea {
 
 .svg-bar-anim {
   transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dashFlow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+.svg-flow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 1.6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1708,69 +1715,75 @@ body.embed-mode .rules-accordion summary {
   window.KD23422_EXERCISES.ex4 = function mountEx4(root) {
     const K = window.KD23422;
 
-    // ECHT VERTAKKEND GESPREK: geen uitleg vooraf op de knoppen (pas NA keuze!),
-    // en twee verschillende openingsreacties splitsen het gesprek in twee andere vervolgroutes (tak 'open' vs tak 'defensive')!
+    // H87 + H33: Expressieve lichaamstaal in SVG + kort tekstalternatief na opening,
+    // geen vooraf-spoilers, echte vertakking naar contactherstel en gewogen resultaat.
+    const BODY_ALTS = {
+      neutral: 'Afwachtend: schouders licht gespannen, handen aan balie, kijkt naar scherm.',
+      open: 'Open houding: ontspannen schouders, open gebaar en direct oogcontact.',
+      defensive: 'Gesloten houding: armen gekruist, opgetrokken schouders en wegkijkende blik.',
+      repaired: 'Contact hersteld: armen zakken los, schouders ontspannen en oogcontact keert terug.'
+    };
+
     const CASES = [
       {
         id: 'jayden',
         staffName: 'Jayden Koster (TD-05)',
         shortName: 'Jayden',
-        context: 'Onboarding · week 3 · Post 2 (Hoofdentree)',
+        roleBadge: 'Onboarding wk 3 · Hoofdentree',
+        workplaceLabel: 'BEZOEKERSBALIE',
         signals: [
           { id: 's1', label: 'Aarzelt bij digitale bezoekersregistratie', relevant: true },
           { id: 's2', label: 'Gebruikt portofoon niet bij korte rijvorming', relevant: true },
           { id: 's3', label: 'Draagt netjes zijn uniform en bezoekerspas', relevant: false }
         ],
         tips: {
-          1: 'Selecteer direct op het paneel de twee observaties waaruit blijkt dat Jayden ondersteuning nodig heeft.',
-          2: 'Jouw openingsvraag bepaalt hoe Jayden reageert en welke vervolgstap daarna haalbaar is.',
-          3: 'Kies bij een open reactie een maatwerk-leerafspraak; bij een defensieve reactie moet je eerst het vertrouwen herstellen.',
-          4: 'Nu het vertrouwen deels is hersteld, kies je een concrete, praktische leerafspraak op maat.'
+          1: 'Klik op het paneel de twee observaties aan die wijzen op behoefte aan ondersteuning.',
+          2: 'Jouw openingsvraag bepaalt Jaydens lichaamstaal, zijn reactie en wat daarna haalbaar is.',
+          3: 'Bij gesloten lichaamstaal werkt een opdracht nog niet: erken eerst je toon en herstel het contact.',
+          4: 'Nu het contact hersteld is, kies je een concrete, praktische leerafspraak op maat.'
         },
         openPrompt: 'Je spreekt Jayden op een rustig moment 1-op-1. Welke openingsvraag stel je?',
         openOptions: [
           {
             id: 'open', branch: 'open', deltaTrust: 25,
             label: '“Ik zag dat de registratie en portofoon net lastig waren; hoe ervaar je de eerste weken?”',
-            reaction: '“Fijn dat je het vraagt. Onder druk verlies ik overzicht in het systeem, maar samen oefenen helpt mij snel.”',
-            explain: 'Open LSD-opening: Jayden voelt zich gehoord en deelt direct zijn leerstijl. Een concrete begeleidingsafspraak is nu meteen haalbaar.'
+            reaction: '“Fijn dat je het vraagt. Onder druk verlies ik overzicht in het scherm, maar samen oefenen helpt mij snel.”',
+            explain: 'Open LSD-opening: Jaydens houding ontspant en hij deelt direct zijn leerstijl. Een concrete leerafspraak is nu direct haalbaar.'
           },
           {
-            id: 'direct', branch: 'defensive', deltaTrust: -20,
+            id: 'direct', branch: 'defensive', deltaTrust: -22,
             label: '“Waarom lukt die registratie na drie weken nog steeds niet? De wachtrij loopt zo op.”',
             reaction: '“Sorry… ik probeer het echt, maar zo voel ik alleen maar extra druk en durf ik niets meer te vragen.”',
-            explain: 'Scherp corrigerende opening: het gesprek vertakt! Jayden reageert defensief (vertrouwen daalt). Een leerafspraak opleggen werkt nu nog niet — herstel eerst de sociale veiligheid.'
+            explain: 'Scherpe correctie: Jayden kruist zijn armen en kijkt weg (vertrouwen daalt). Een leerafspraak opleggen werkt nu niet — herstel eerst het contact.'
           },
           {
-            id: 'overtake', branch: 'defensive', deltaTrust: -15,
+            id: 'overtake', branch: 'defensive', deltaTrust: -18,
             label: '“Laat mij de balie maar even overnemen tot de drukte zakt, dan kijk je ondertussen mee.”',
             reaction: '“Oh… dus je vertrouwt het mij eigenlijk nog niet toe? Dan blijf ik liever op de achtergrond.”',
-            explain: 'Taak direct overnemen zonder vragen: het gesprek vertakt! Jayden wordt onzeker (vertrouwen daalt). Herstel eerst het gesprek voordat een leerafspraak haalbaar is.'
+            explain: 'Taak direct overnemen zonder vragen: Jayden sluit zich zichtbaar af (vertrouwen daalt). Herstel eerst het contact en de sociale veiligheid.'
           }
         ],
-        // Tak B (na defensieve reactie): andere keuzeset — eerst relatie herstellen!
-        repairPrompt: 'Jayden reageert gespannen en klapt dicht. Een directe opdracht werkt nu niet. Hoe herstel je het gesprek?',
+        repairPrompt: 'Jayden staat met gekruiste armen en kijkt weg. Hoe herstel je eerst het contact?',
         repairOptions: [
           {
-            id: 'repair_ok', ok: true, deltaTrust: 30,
+            id: 'repair_ok', ok: true, deltaTrust: 32,
             label: '“Mijn reactie kwam te scherp over; vertel rustig waar jij op dit moment tegenaan loopt.”',
             reaction: '“Dank je. Onder druk raak ik de draad kwijt bij het scherm, maar samen oefenen zou mij echt helpen.”',
-            explain: 'Sterk herstel: door je eigen toon te erkennen en alsnog open te luisteren stijgt het vertrouwen weer. Nu is een praktische begeleidingsafspraak wél haalbaar.'
+            explain: 'Sterk contactherstel: Jaydens lichaamstaal opent weer en het vertrouwen stijgt. Nu is een praktische leerafspraak haalbaar.'
           },
           {
-            id: 'repair_push', ok: false, deltaTrust: -15,
+            id: 'repair_push', ok: false, deltaTrust: -12,
             label: '“Je moet tegen werkdruk kunnen bij beveiliging; morgen wil ik nul fouten zien aan de balie.”',
             reaction: '“Prima, ik zeg wel niets meer en probeer het zelf uit te zoeken.”',
-            explain: 'Extra druk verlaagt het vertrouwen verder en blokkeert het leergesprek. Herstel eerst de toon met ruimte voor zijn verhaal.'
+            explain: 'Extra druk verhardt de gesloten houding en blokkeert het leergesprek. Erken eerst je toon en geef ruimte.'
           },
           {
-            id: 'repair_close', ok: false, deltaTrust: -10,
+            id: 'repair_close', ok: false, deltaTrust: -8,
             label: '“Laat maar zitten voor vandaag, we sluiten het gesprek af en kijken volgende week verder.”',
-            reaction: '“Oké…” (Jayden blijft onzeker teruggaan naar de balie.)',
-            explain: 'Afkappen zonder herstel laat spanning en onzekerheid bestaan. Erken je toon en geef ruimte om rustig uit te praten.'
+            reaction: '“Oké…” (Jayden keert met gespannen schouders terug naar de balie.)',
+            explain: 'Afkappen zonder herstel laat spanning bestaan. Herstel het contact eerst met een open vraag.'
           }
         ],
-        // Begeleidingsafspraak (haalbaar in Tak A direct, of in Tak B na herstel!)
         coachPrompt: 'Jayden geeft aan praktisch te leren door samen te oefenen. Welke vervolgafspraak maak je?',
         coachOptions: [
           {
@@ -1794,7 +1807,8 @@ body.embed-mode .rules-accordion summary {
         id: 'tessa',
         staffName: 'Tessa Bakker (TD-03)',
         shortName: 'Tessa',
-        context: 'Vitaliteit & duurzame inzetbaarheid · ervaren beveiliger (BHV)',
+        roleBadge: 'Ervaren BHV · Sleutelbeheer',
+        workplaceLabel: 'SLEUTELBALIE',
         signals: [
           { id: 's1', label: 'Twee fouten gemaakt bij sleuteluitgifte vandaag', relevant: true },
           { id: 's2', label: 'Teruggetrokken tijdens pauze na 4 drukke diensten op rij', relevant: true },
@@ -1802,9 +1816,9 @@ body.embed-mode .rules-accordion summary {
         ],
         tips: {
           1: 'Selecteer de twee signalen die wijzen op verminderde scherpte en hoge werkbelasting.',
-          2: 'Jouw openingsvraag bepaalt of Tessa zich opent over de werkdruk of zich terugtrekt.',
-          3: 'Respecteer privacygrenzen: focus op werkdruk en duurzame inzetbaarheid, niet op privéproblemen.',
-          4: 'Koppel nu feitelijke feedback op het sleutelprotocol aan tijdelijke verlichting op de piekbalie.'
+          2: 'Jouw openingsvraag bepaalt of Tessa’s houding zich opent of juist sluit.',
+          3: 'Respecteer privacygrenzen en herstel het contact rond werkbelasting op de werkvloer.',
+          4: 'Koppel feitelijke feedback op het sleutelprotocol aan tijdelijke verlichting op de piekbalie.'
         },
         openPrompt: 'Tessa werkt normaal zeer nauwkeurig. Welke openingsvraag stel je in het 1-op-1 gesprek?',
         openOptions: [
@@ -1812,40 +1826,40 @@ body.embed-mode .rules-accordion summary {
             id: 'open', branch: 'open', deltaTrust: 25,
             label: '“Na vier drukke diensten zag ik twee sleutelfoutjes; hoe ervaar je de werkdruk nu?”',
             reaction: '“Eerlijk gezegd hakken vier drukke diensten erin, vooral tijdens het piekuur bij de sleutelbalie.”',
-            explain: 'Belangstellende, feitelijke opening met oog voor vitaliteit: Tessa durft de werkdruk eerlijk te delen. Een passende werkafspraak is direct haalbaar.'
+            explain: 'Belangstellende, feitelijke opening met oog voor vitaliteit: Tessa ontspant en deelt de werkdruk eerlijk. Een werkafspraak is direct haalbaar.'
           },
           {
-            id: 'direct', branch: 'defensive', deltaTrust: -20,
+            id: 'direct', branch: 'defensive', deltaTrust: -22,
             label: '“Twee fouten bij sleutels is echt onder jouw niveau; dat mag morgen niet meer gebeuren.”',
             reaction: '“Ik maak mijn diensten gewoon af, verder hoef je je nergens zorgen over te maken.”',
-            explain: 'Alleen corrigeren op resultaat: het gesprek vertakt! Tessa sluit zich af (vertrouwen daalt). Je mist het vitaliteitssignaal — herstel eerst het gesprek.'
+            explain: 'Alleen corrigeren op fouten: Tessa sluit zich zichtbaar af (armen gekruist, vertrouwen daalt). Herstel eerst het contact.'
           },
           {
-            id: 'overtake', branch: 'defensive', deltaTrust: -15,
+            id: 'overtake', branch: 'defensive', deltaTrust: -18,
             label: '“Spelen er thuis privéproblemen of slaap je slecht? Vertel precies wat er aan de hand is.”',
             reaction: '“Mijn thuissituatie houd ik liever voor mezelf; dat heeft hier niets mee te maken.”',
-            explain: 'Privacygrens overschreden: het gesprek vertakt! Tessa trekt zich terug. Herstel eerst de professionele grens richting werkbelasting.'
+            explain: 'Privacygrens overschreden: Tessa’s lichaamstaal sluit direct dicht. Herstel eerst de professionele grens rond werkdruk.'
           }
         ],
-        repairPrompt: 'Tessa sluit zich af en houdt het gesprek op afstand. Hoe herstel je de professionele ruimte?',
+        repairPrompt: 'Tessa staat gesloten met gekruiste armen en houdt afstand. Hoe herstel je het contact?',
         repairOptions: [
           {
-            id: 'repair_ok', ok: true, deltaTrust: 30,
+            id: 'repair_ok', ok: true, deltaTrust: 32,
             label: '“Sorry, ik wil alleen kijken naar jouw werkbelasting hier op de vloer; wat helpt je vandaag?”',
             reaction: '“Dank je. Vooral het piekuur bij de sleutelbalie na vier zware diensten is even te veel.”',
-            explain: 'Goed hersteld: je respecteert de privacygrens en richt het gesprek weer op werkdruk en vitaliteit. Nu is een taakafspraak haalbaar.'
+            explain: 'Goed contactherstel: je respecteert haar grens en richt je op werkdruk. Tessa opent zich weer voor een concrete afspraak.'
           },
           {
-            id: 'repair_push', ok: false, deltaTrust: -15,
+            id: 'repair_push', ok: false, deltaTrust: -12,
             label: '“Als leidinggevende heb ik recht om te weten wat er speelt, anders kan ik je niet beoordelen.”',
             reaction: '“Dan houd ik het bij korte antwoorden, ik voel me hier niet prettig bij.”',
-            explain: 'Onjuist: een leidinggevende mag geen privézaken of medische details afdwingen. Richt je op werkbelasting en ondersteuning.'
+            explain: 'Onjuist: privézaken of medische details afdwingen schaadt vertrouwen en privacy. Richt je op werkbelasting.'
           },
           {
-            id: 'repair_close', ok: false, deltaTrust: -10,
+            id: 'repair_close', ok: false, deltaTrust: -8,
             label: '“Prima, dan laten we het zo en draai je gewoon de rest van de week op de sleutelbalie door.”',
-            reaction: '“Goed…” (Tessa keert zichtbaar vermoeid terug naar de piekbalie.)',
-            explain: 'Overbelasting negeren vergroot het risico op verzuim én nieuwe fouten. Herstel het gesprek over werkbelasting.'
+            reaction: '“Goed…” (Tessa keert zichtbaar vermoeid terug naar de sleutelbalie.)',
+            explain: 'Overbelasting negeren vergroot het risico op verzuim én nieuwe fouten. Herstel eerst het contact.'
           }
         ],
         coachPrompt: 'Tessa geeft aan dat het piekuur bij de sleutelbalie na vier diensten te zwaar is. Welke afspraak maak je?',
@@ -1881,8 +1895,9 @@ body.embed-mode .rules-accordion summary {
       }));
       state = {
         caseIdx: cIdx,
-        step: 1, // 1=signalen, 2=opening, 3=tak-afhankelijk (coach bij 'open', repair bij 'defensive'), 4=coach na herstel
-        branch: null, // 'open' | 'defensive'
+        step: 1, // 1=signalen, 2=opening, 3=tak ('open'->coach, 'defensive'->repair), 4=coach na contactherstel
+        branch: null,
+        bodyState: 'neutral', // 'neutral' | 'open' | 'defensive' | 'repaired'
         lastReaction: '',
         pickedSignals: [],
         trust: 50,
@@ -1897,117 +1912,186 @@ body.embed-mode .rules-accordion summary {
       };
     }
 
-    function renderAvatar(moodScore) {
-      const mouth = moodScore >= 68
-        ? 'M744 103 Q754 113 764 103'
-        : (moodScore < 42 ? 'M744 109 Q754 100 764 109' : 'M745 105 L763 105');
-      const ringCol = moodScore >= 68 ? '#15803D' : (moodScore < 42 ? '#C2410C' : '#0369A1');
-      const label = moodScore >= 68 ? 'Open & energiek' : (moodScore < 42 ? 'Defensief / gespannen' : 'Afwachtend');
+    function renderEmployeeFigure(c) {
+      const bs = state.bodyState;
+      const isTessa = c.id === 'tessa';
+      const skin = isTessa ? '#F3D2B3' : '#C99770';
+      const hair = isTessa ? '#5B3A29' : '#1E293B';
+      const badgeCol = bs === 'open' ? '#15803D' : (bs === 'defensive' ? '#C2410C' : (bs === 'repaired' ? '#0369A1' : '#475569'));
+      const bgTint = bs === 'defensive' ? '#FFF7ED' : (bs === 'open' ? '#F0FDF4' : (bs === 'repaired' ? '#F0F9FF' : '#FFFFFF'));
+
+      // Dynamische lichaamstaal: schouders, hoofdhoek, ogen/blik, wenkbrauwen, mond & armen!
+      const headOffsetX = bs === 'defensive' ? 4 : 0;
+      const headOffsetY = bs === 'defensive' ? 3 : 0;
+      const eyeShiftX = bs === 'defensive' ? 3.5 : 0;
+      const browsSvg = bs === 'defensive'
+        ? '<path d="M' + (82 + headOffsetX) + ' ' + (101 + headOffsetY) + ' L' + (91 + headOffsetX) + ' ' + (104 + headOffsetY) + ' M' + (108 + headOffsetX) + ' ' + (101 + headOffsetY) + ' L' + (99 + headOffsetX) + ' ' + (104 + headOffsetY) + '" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>'
+        : '<path d="M82 101 Q87 99 91 101 M99 101 Q104 99 108 101" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/>';
+
+      const mouthSvg = bs === 'open'
+        ? '<path d="M87 117 Q95 124 103 117" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>'
+        : (bs === 'defensive'
+          ? '<path d="M' + (88 + headOffsetX) + ' ' + (120 + headOffsetY) + ' Q' + (95 + headOffsetX) + ' ' + (115 + headOffsetY) + ' ' + (102 + headOffsetX) + ' ' + (120 + headOffsetY) + '" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>'
+          : (bs === 'repaired'
+            ? '<path d="M88 117 Q95 121 102 117" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>'
+            : '<line x1="89" y1="118" x2="101" y2="118" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>'));
+
+      // Schouders + armen: gekruist bij defensief, open gebaar bij open, ontspannen bij repaired!
+      let bodyAndArms = '';
+      if (bs === 'defensive') {
+        bodyAndArms =
+          // Opgetrokken schouders + spanning-boogjes
+          '<path d="M58 148 Q95 130 132 148 L128 192 L62 192 Z" fill="#1E3A5F"/>' +
+          '<path class="svg-pulse" d="M50 134 Q55 126 62 132 M140 134 Q135 126 128 132" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"/>' +
+          // Gekruiste armen voor de borst
+          '<path d="M62 152 L116 172 L112 183 L58 164 Z" fill="#0F2744" stroke="#64748B" stroke-width="1"/>' +
+          '<path d="M128 152 L74 172 L78 183 L132 164 Z" fill="#17355A" stroke="#64748B" stroke-width="1"/>' +
+          '<circle cx="114" cy="177" r="5" fill="' + skin + '"/>' +
+          '<circle cx="76" cy="177" r="5" fill="' + skin + '"/>';
+      } else if (bs === 'open') {
+        bodyAndArms =
+          // Ontspannen schouders + open armen / handen zichtbaar
+          '<path d="M60 152 Q95 138 130 152 L126 192 L64 192 Z" fill="#1E3A5F"/>' +
+          '<path d="M62 156 L46 176 L54 182 L70 166 Z" fill="#17355A"/>' +
+          '<path d="M128 156 L144 176 L136 182 L120 166 Z" fill="#17355A"/>' +
+          '<circle cx="48" cy="179" r="5.5" fill="' + skin + '"/>' +
+          '<circle cx="142" cy="179" r="5.5" fill="' + skin + '"/>';
+      } else if (bs === 'repaired') {
+        bodyAndArms =
+          // Schouders gezakt, armen ontspannen langs het lichaam (niet gekruist)
+          '<path d="M61 153 Q95 140 129 153 L125 192 L65 192 Z" fill="#1E3A5F"/>' +
+          '<path d="M63 158 L56 184 L65 186 L71 164 Z" fill="#17355A"/>' +
+          '<path d="M127 158 L134 184 L125 186 L119 164 Z" fill="#17355A"/>' +
+          '<circle cx="60" cy="186" r="5" fill="' + skin + '"/>' +
+          '<circle cx="130" cy="186" r="5" fill="' + skin + '"/>';
+      } else {
+        bodyAndArms =
+          // Afwachtende werkhouding aan balie
+          '<path d="M61 151 Q95 138 129 151 L126 192 L64 192 Z" fill="#1E3A5F"/>' +
+          '<path d="M64 156 L58 184 L67 185 L73 163 Z" fill="#17355A"/>' +
+          '<path d="M126 156 L132 184 L123 185 L117 163 Z" fill="#17355A"/>';
+      }
+
+      // Werkplekdetails op achtergrond (bezoekersbalie of sleutelkast)
+      const bgProp = isTessa
+        ? '<rect x="134" y="84" width="28" height="36" rx="3" fill="#E2E8F0" stroke="#94A3B8"/><circle cx="142" cy="94" r="2.2" fill="#15803D"/><circle cx="152" cy="94" r="2.2" fill="#EA580C"/><circle cx="142" cy="105" r="2.2" fill="#15803D"/><circle cx="152" cy="105" r="2.2" fill="#EA580C"/>'
+        : '<rect x="28" y="96" width="26" height="16" rx="2.5" fill="#1E293B"/><rect x="31" y="99" width="20" height="10" rx="1.5" fill="#38BDF8"/>';
+
+      const statusLabel = {
+        neutral: 'Afwachtend',
+        open: 'Open & ontspannen',
+        defensive: 'Gesloten / defensief',
+        repaired: 'Contact hersteld'
+      }[bs];
+
       return (
-        '<circle cx="754" cy="95" r="24" fill="#F8FAFC" stroke="' + ringCol + '" stroke-width="3"/>' +
-        '<circle cx="746" cy="90" r="2.6" fill="#36404D"/>' +
-        '<circle cx="762" cy="90" r="2.6" fill="#36404D"/>' +
-        '<path d="' + mouth + '" fill="none" stroke="#36404D" stroke-width="2.5" stroke-linecap="round"/>' +
-        '<text x="754" y="133" text-anchor="middle" font-size="9" font-weight="800" fill="' + ringCol + '">' + label + '</text>'
+        '<rect x="20" y="58" width="152" height="206" rx="10" fill="' + bgTint + '" stroke="' + badgeCol + '" stroke-width="' + (bs === 'defensive' ? 2.4 : 1.6) + '"/>' +
+        '<text x="96" y="75" text-anchor="middle" font-size="9" font-weight="800" fill="#0369A1">' + K.esc(c.workplaceLabel) + '</text>' +
+        bgProp +
+        // Uniform & lichaamstaal
+        bodyAndArms +
+        // Kraag + beveiligingsbadge + schouderportofoon
+        '<polygon points="86,143 95,154 104,143" fill="#FFFFFF"/>' +
+        '<rect x="108" y="154" width="11" height="7" rx="1.5" fill="#FACC15"/>' +
+        '<rect x="65" y="146" width="7" height="13" rx="2" fill="#0F172A"/>' +
+        // Hoofd, haar, gezichtsuitdrukking
+        '<ellipse cx="' + (95 + headOffsetX) + '" cy="' + (109 + headOffsetY) + '" rx="17" ry="19" fill="' + skin + '"/>' +
+        (isTessa
+          ? '<path d="M' + (77 + headOffsetX) + ' ' + (106 + headOffsetY) + ' Q' + (95 + headOffsetX) + ' ' + (80 + headOffsetY) + ' ' + (113 + headOffsetX) + ' ' + (106 + headOffsetY) + ' L' + (115 + headOffsetX) + ' ' + (122 + headOffsetY) + ' L' + (109 + headOffsetX) + ' ' + (116 + headOffsetY) + ' L' + (81 + headOffsetX) + ' ' + (116 + headOffsetY) + ' L' + (75 + headOffsetX) + ' ' + (122 + headOffsetY) + ' Z" fill="' + hair + '"/>'
+          : '<path d="M' + (78 + headOffsetX) + ' ' + (104 + headOffsetY) + ' Q' + (95 + headOffsetX) + ' ' + (84 + headOffsetY) + ' ' + (112 + headOffsetX) + ' ' + (104 + headOffsetY) + ' Q' + (95 + headOffsetX) + ' ' + (96 + headOffsetY) + ' ' + (78 + headOffsetX) + ' ' + (104 + headOffsetY) + ' Z" fill="' + hair + '"/>') +
+        browsSvg +
+        '<circle cx="' + (87 + headOffsetX + eyeShiftX) + '" cy="' + (108 + headOffsetY) + '" r="2.3" fill="#1E293B"/>' +
+        '<circle cx="' + (103 + headOffsetX + eyeShiftX) + '" cy="' + (108 + headOffsetY) + '" r="2.3" fill="#1E293B"/>' +
+        mouthSvg +
+        // Balierand onderaan
+        '<rect x="28" y="191" width="136" height="12" rx="3" fill="#CBD5E1"/>' +
+        // Naam + statuspil lichaamstaal
+        '<text x="96" y="218" text-anchor="middle" font-size="10.2" font-weight="800" fill="#36404D">' + K.esc(c.shortName) + '</text>' +
+        '<rect x="30" y="226" width="132" height="22" rx="5" fill="' + badgeCol + '"/>' +
+        '<text x="96" y="240.5" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">' + K.esc(statusLabel) + '</text>' +
+        '<text x="96" y="258" text-anchor="middle" font-size="7.8" fill="#5C6775">' + K.esc(c.roleBadge) + '</text>'
       );
     }
 
-    function renderWorkplaceVignette() {
-      if (state.caseIdx === 0) {
-        return (
-          '<rect x="26" y="64" width="128" height="162" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
-          '<text x="90" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369A1">BEZOEKERSBALIE</text>' +
-          '<rect x="38" y="148" width="104" height="32" rx="5" fill="#CBD5E1"/>' +
-          '<rect x="66" y="132" width="32" height="18" rx="3" fill="#1E293B"/>' +
-          '<rect x="70" y="135" width="24" height="11" rx="1.5" fill="#38BDF8"/>' +
-          '<circle cx="88" cy="108" r="11" fill="#36404D"/>' +
-          '<path d="M72 132 Q88 119 104 132" fill="#0369A1"/>' +
-          '<rect x="112" y="128" width="9" height="16" rx="2" fill="#475569"/>' +
-          '<text x="90" y="198" text-anchor="middle" font-size="9" font-weight="700" fill="#36404D">Jayden (wk 3)</text>' +
-          '<text x="90" y="212" text-anchor="middle" font-size="8.4" fill="#5C6775">Rijvorming bij inloop</text>'
-        );
-      }
-      return (
-        '<rect x="26" y="64" width="128" height="162" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
-        '<text x="90" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369A1">SLEUTELBEHEER</text>' +
-        '<rect x="44" y="92" width="42" height="48" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>' +
-        '<circle cx="55" cy="104" r="3" fill="#15803D"/><circle cx="72" cy="104" r="3" fill="#C2410C"/>' +
-        '<circle cx="55" cy="118" r="3" fill="#15803D"/><circle cx="72" cy="118" r="3" fill="#C2410C"/>' +
-        '<circle cx="55" cy="131" r="3" fill="#15803D"/>' +
-        '<circle cx="116" cy="112" r="11" fill="#36404D"/>' +
-        '<path d="M100 138 Q116 124 132 138" fill="#0369A1"/>' +
-        '<text x="90" y="198" text-anchor="middle" font-size="9" font-weight="700" fill="#36404D">Tessa (4e dienst)</text>' +
-        '<text x="90" y="212" text-anchor="middle" font-size="8.4" fill="#5C6775">2 sleutelfouten vandaag</text>'
-      );
+    function wrapLines(txt, maxLen) {
+      if (txt.length <= maxLen) return [txt, ''];
+      const cut = txt.lastIndexOf(' ', maxLen);
+      const idx = cut > 18 ? cut : maxLen;
+      return [txt.slice(0, idx).trim(), txt.slice(idx).trim().slice(0, maxLen + 4)];
     }
 
     function renderSVG() {
       const c = CASES[state.caseIdx];
       const sigList = state.shuffles[state.caseIdx].signals;
-      const trustW = Math.max(0, Math.min(170, Math.round(state.trust * 1.7)));
-      const vitW = Math.max(0, Math.min(170, Math.round(state.vitality * 1.7)));
-      const avgMood = Math.round((state.trust + state.vitality) / 2);
+      const trustW = Math.max(0, Math.min(280, Math.round(state.trust * 2.8)));
+      const vitW = Math.max(0, Math.min(280, Math.round(state.vitality * 2.8)));
+      const altTxt = BODY_ALTS[state.bodyState];
 
       const sigBoxes = sigList.map((s, idx) => {
-        const y = 78 + idx * 50;
+        const y = 76 + idx * 46;
         const picked = state.pickedSignals.includes(s.id);
         const clickable = state.step === 1 && !state.done;
         const fill = picked ? '#DCFCE7' : '#FFFFFF';
         const stroke = picked ? '#15803D' : (clickable ? '#0369A1' : '#94A3B8');
         const badgeSvg = picked
-          ? '<path d="M182 ' + (y + 20) + ' l3 3 5-6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-          : '<text x="186" y="' + (y + 23.5) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369A1">' + (idx + 1) + '</text>';
+          ? '<path d="M198 ' + (y + 19) + ' l3 3 5-6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+          : '<text x="202" y="' + (y + 22.5) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0369A1">' + (idx + 1) + '</text>';
 
         return (
           '<g class="' + (clickable ? 'svg-clickable' : '') + '" ' + (clickable ? 'tabindex="0" role="button"' : '') + ' data-sig="' + s.id + '" aria-label="Observatiesignaal: ' + K.esc(s.label) + (picked ? ' (geselecteerd)' : '') + '">' +
-            '<rect class="slot-bg" x="168" y="' + y + '" width="294" height="42" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (clickable ? 2.2 : 1.5) + '"></rect>' +
-            '<circle cx="186" cy="' + (y + 21) + '" r="9" fill="' + (picked ? '#15803D' : '#E0F2FE') + '"/>' +
+            '<rect class="slot-bg" x="184" y="' + y + '" width="298" height="39" rx="7" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (clickable ? 2.1 : 1.4) + '"></rect>' +
+            '<circle cx="202" cy="' + (y + 19.5) + '" r="8.5" fill="' + (picked ? '#15803D' : '#E0F2FE') + '"/>' +
             badgeSvg +
-            '<text x="202" y="' + (y + 24.5) + '" font-size="10.2" font-weight="700" fill="#36404D">' + K.esc(s.label) + '</text>' +
-            (clickable && !picked ? '<rect x="418" y="' + (y + 11) + '" width="36" height="18" rx="4" fill="#E0F2FE"/><text x="436" y="' + (y + 23) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0369A1">KLIK</text>' : '') +
+            '<text x="217" y="' + (y + 23) + '" font-size="9.8" font-weight="700" fill="#36404D">' + K.esc(s.label) + '</text>' +
+            (clickable && !picked ? '<rect x="440" y="' + (y + 10) + '" width="34" height="17" rx="4" fill="#E0F2FE"/><text x="457" y="' + (y + 21.5) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0369A1">KLIK</text>' : '') +
           '</g>'
         );
       }).join('');
 
-      const branchBadge = state.branch === 'defensive'
-        ? 'TAK: DEFENSIEF (HERSTEL NODIG)'
-        : (state.branch === 'open' ? 'TAK: OPEN GESPREK' : ('CASUS ' + (state.caseIdx + 1) + '/2 · STAP ' + state.step));
+      const branchBadge = state.branch === 'defensive' && state.step === 3
+        ? 'TAK: DEFENSIEF (HERSTEL CONTACT)'
+        : (state.branch === 'defensive' && state.step === 4
+          ? 'CONTACT HERSTELD · AFSPRAKEN'
+          : (state.branch === 'open' ? 'TAK: OPEN GESPREK' : ('CASUS ' + (state.caseIdx + 1) + '/2 · STAP ' + state.step)));
 
-      // Live reactieballon van de medewerker in de SVG (netjes afbreken op woordgrens)
       const reactTxt = state.lastReaction
         ? state.lastReaction
-        : (state.actions.length ? ('Afspraak: ' + state.actions[state.actions.length - 1]) : 'Kies eerst de 2 signalen en open daarna het 1-op-1 gesprek.');
-      let reactLine1 = reactTxt;
-      let reactLine2 = '';
-      if (reactTxt.length > 54) {
-        const cut = reactTxt.lastIndexOf(' ', 54);
-        const splitAt = cut > 20 ? cut : 54;
-        reactLine1 = reactTxt.slice(0, splitAt).trim();
-        reactLine2 = reactTxt.slice(splitAt).trim().slice(0, 58);
-      }
+        : (state.actions.length ? ('Afspraak: ' + state.actions[state.actions.length - 1]) : 'Selecteer eerst 2 signalen en open daarna het 1-op-1 gesprek.');
+      const [r1, r2] = wrapLines(reactTxt, 52);
+      const [a1, a2] = wrapLines('Lichaamstaal: ' + altTxt, 54);
 
       return (
-        '<svg viewBox="0 0 850 245" role="img" aria-label="Werkvloerscène en vertakkend coachingspaneel Team Delta">' +
-          '<rect x="0" y="0" width="850" height="245" rx="12" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.5"></rect>' +
-          '<rect x="14" y="12" width="822" height="34" rx="8" fill="#36404D"></rect>' +
-          '<text x="28" y="34" font-size="13" font-weight="800" fill="#FFFFFF">COACHINGSPANEEL · ' + K.esc(c.staffName.toUpperCase()) + '</text>' +
-          '<text x="615" y="34" font-size="10.8" font-weight="800" fill="' + (state.branch === 'defensive' ? '#FDBA74' : '#BAE6FD') + '">' + K.esc(branchBadge) + '</text>' +
-          renderWorkplaceVignette() +
-          '<text x="168" y="68" font-size="10.4" font-weight="800" fill="#36404D">' + (state.step === 1 ? 'KLIK DIRECT DE 2 ONDERSTEUNINGSSIGNALEN' : 'GEOBSERVEERDE WERKVLOERSIGNALEN') + '</text>' +
+        '<svg viewBox="0 0 850 278" role="img" aria-label="Coachingpaneel ' + K.esc(c.staffName) + '. Lichaamstaal: ' + K.esc(altTxt) + '">' +
+          '<rect x="0" y="0" width="850" height="278" rx="12" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.5"></rect>' +
+          '<rect x="14" y="10" width="822" height="34" rx="8" fill="#36404D"></rect>' +
+          '<text x="26" y="31.5" font-size="12.6" font-weight="800" fill="#FFFFFF">COACHINGSPANEEL · ' + K.esc(c.staffName.toUpperCase()) + '</text>' +
+          '<text x="822" y="31.5" text-anchor="end" font-size="10.4" font-weight="800" fill="' + (state.bodyState === 'defensive' ? '#FDBA74' : '#BAE6FD') + '">' + K.esc(branchBadge) + '</text>' +
+
+          renderEmployeeFigure(c) +
+
+          '<text x="184" y="68" font-size="9.8" font-weight="800" fill="#36404D">' + (state.step === 1 ? 'KLIK DIRECT DE 2 ONDERSTEUNINGSSIGNALEN' : 'GEOBSERVEERDE WERKVLOERSIGNALEN') + '</text>' +
           sigBoxes +
-          '<rect x="476" y="64" width="350" height="90" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>' +
-          '<text x="488" y="84" font-size="10.8" font-weight="800" fill="#36404D">Vertrouwen: ' + state.trust + '%</text>' +
-          '<rect x="488" y="90" width="170" height="11" rx="5.5" fill="#E2E8F0"></rect>' +
-          '<rect data-bar-trust class="svg-bar-anim" x="488" y="90" width="' + trustW + '" height="11" rx="5.5" fill="' + (state.trust >= 68 ? '#15803D' : (state.trust < 42 ? '#C2410C' : '#0369A1')) + '"></rect>' +
-          '<text x="488" y="122" font-size="10.8" font-weight="800" fill="#36404D">Vitaliteit &amp; leerruimte: ' + state.vitality + '%</text>' +
-          '<rect x="488" y="128" width="170" height="11" rx="5.5" fill="#E2E8F0"></rect>' +
-          '<rect data-bar-vit class="svg-bar-anim" x="488" y="128" width="' + vitW + '" height="11" rx="5.5" fill="' + (state.vitality >= 68 ? '#15803D' : (state.vitality < 42 ? '#C2410C' : '#0369A1')) + '"></rect>' +
-          renderAvatar(avgMood) +
-          // Spraakballon medewerker-reactie (bepaalt de vervolgtak!)
-          '<rect x="476" y="164" width="350" height="62" rx="9" fill="' + (state.branch === 'defensive' && state.step === 3 ? '#FFF7ED' : '#FFFFFF') + '" stroke="' + (state.branch === 'defensive' && state.step === 3 ? '#F97316' : '#CBD5E1') + '" stroke-width="1.5"></rect>' +
-          '<text x="488" y="179" font-size="9.6" font-weight="800" fill="' + (state.branch === 'defensive' && state.step === 3 ? '#9A3412' : '#0369A1') + '">REACTIE VAN ' + K.esc(c.shortName.toUpperCase()) + '</text>' +
-          '<text x="488" y="196" font-size="9.8" font-weight="700" fill="#36404D">' + K.esc(reactLine1) + '</text>' +
-          (reactLine2 ? '<text x="488" y="211" font-size="9.8" font-weight="700" fill="#36404D">' + K.esc(reactLine2) + '</text>' : '') +
+
+          // Kort tekstalternatief lichaamstaal direct onder de signalen (altijd leesbaar!)
+          '<rect x="184" y="216" width="298" height="48" rx="8" fill="' + (state.bodyState === 'defensive' ? '#FFF7ED' : '#FFFFFF') + '" stroke="' + (state.bodyState === 'defensive' ? '#EA580C' : '#CBD5E1') + '" stroke-width="1.5"/>' +
+          '<text x="195" y="235" font-size="9.2" font-weight="800" fill="' + (state.bodyState === 'defensive' ? '#9A3412' : '#0369A1') + '">' + K.esc(a1) + '</text>' +
+          (a2 ? '<text x="195" y="250" font-size="9.2" font-weight="700" fill="#36404D">' + K.esc(a2) + '</text>' : '') +
+
+          // Rechtsboven: Vertrouwen & Vitaliteit meters
+          '<rect x="496" y="58" width="336" height="96" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>' +
+          '<text x="510" y="79" font-size="10.4" font-weight="800" fill="#36404D">Vertrouwen &amp; contact: ' + state.trust + '%</text>' +
+          '<rect x="510" y="86" width="280" height="12" rx="6" fill="#E2E8F0"></rect>' +
+          '<rect data-bar-trust class="svg-bar-anim" x="510" y="86" width="' + trustW + '" height="12" rx="6" fill="' + (state.trust >= 68 ? '#15803D' : (state.trust < 42 ? '#C2410C' : '#0369A1')) + '"></rect>' +
+          '<text x="510" y="121" font-size="10.4" font-weight="800" fill="#36404D">Vitaliteit &amp; leerruimte: ' + state.vitality + '%</text>' +
+          '<rect x="510" y="128" width="280" height="12" rx="6" fill="#E2E8F0"></rect>' +
+          '<rect data-bar-vit class="svg-bar-anim" x="510" y="128" width="' + vitW + '" height="12" rx="6" fill="' + (state.vitality >= 68 ? '#15803D' : (state.vitality < 42 ? '#C2410C' : '#0369A1')) + '"></rect>' +
+
+          // Rechtsonder: Spraakballon medewerker-reactie
+          '<rect x="496" y="166" width="336" height="98" rx="9" fill="' + (state.bodyState === 'defensive' ? '#FFF7ED' : '#FFFFFF') + '" stroke="' + (state.bodyState === 'defensive' ? '#EA580C' : '#CBD5E1') + '" stroke-width="1.6"></rect>' +
+          '<text x="510" y="185" font-size="9.5" font-weight="800" fill="' + (state.bodyState === 'defensive' ? '#9A3412' : '#0369A1') + '">REACTIE VAN ' + K.esc(c.shortName.toUpperCase()) + '</text>' +
+          '<text x="510" y="205" font-size="9.8" font-weight="700" fill="#36404D">' + K.esc(r1) + '</text>' +
+          (r2 ? '<text x="510" y="222" font-size="9.8" font-weight="700" fill="#36404D">' + K.esc(r2) + '</text>' : '') +
+          '<text x="510" y="248" font-size="8.6" font-weight="700" fill="#5C6775">' + (state.bodyState === 'defensive' ? '→ Vervolg geblokkeerd tot contact hersteld is.' : (state.bodyState === 'repaired' ? '→ Contact hersteld: leerafspraak nu haalbaar.' : '→ Jouw houding bepaalt het vervolg.')) + '</text>' +
         '</svg>'
       );
     }
@@ -2018,13 +2102,14 @@ body.embed-mode .rules-accordion summary {
       const letters = ['A', 'B', 'C'];
       const doneCasesCount = Object.keys(state.completedCases).length;
       const pct = state.done ? 100 : Math.min(95, doneCasesCount * 50 + (state.step - 1) * 14);
+      const altTxt = BODY_ALTS[state.bodyState];
 
       let nowDo = 'Beide coaching- en onboardinggesprekken zijn afgerond.';
       let stepUI = '';
 
       if (!state.done) {
         if (state.step === 1) {
-          nowDo = 'Klik direct op het werkvloerpaneel de 2 observatiesignalen bij ' + c.staffName + ' aan.';
+          nowDo = 'Klik direct op het paneel de 2 observatiesignalen bij ' + c.staffName + ' aan.';
         } else if (state.step === 2) {
           nowDo = c.openPrompt;
           stepUI = (
@@ -2037,11 +2122,11 @@ body.embed-mode .rules-accordion summary {
             '</div>'
           );
         } else if (state.step === 3 && state.branch === 'defensive') {
-          // VERTAKTE ROUTE: relatieherstel (andere keuzes dan bij open reactie!)
           nowDo = c.repairPrompt;
           stepUI = (
             '<div class="surface-card" style="background:#FFF7ED;border:1.5px dashed #F97316;margin-top:8px;" data-branch-step="defensive-repair">' +
-              '<div class="step-prompt"><span>Vertakking · Eerst vertrouwen herstellen bij ' + K.esc(c.shortName) + '</span><span class="badge badge-alarm">Defensieve reactie</span></div>' +
+              '<div class="step-prompt"><span>Vertakking · Contact herstellen bij ' + K.esc(c.shortName) + '</span><span class="badge badge-alarm">Gesloten lichaamstaal</span></div>' +
+              '<p style="margin:2px 0 6px;font-size:0.88rem;color:#9A3412;" data-body-alt><strong>Lichaamstaal:</strong> ' + K.esc(altTxt) + '</p>' +
               '<p style="margin:2px 0 10px;font-size:0.9rem;"><strong>' + K.esc(c.shortName) + ' zegt:</strong> <em>' + K.esc(state.lastReaction) + '</em></p>' +
               '<div class="choice-grid">' +
                 sh.repair.map((o, idx) =>
@@ -2053,11 +2138,11 @@ body.embed-mode .rules-accordion summary {
             '</div>'
           );
         } else if ((state.step === 3 && state.branch === 'open') || state.step === 4) {
-          // BEGELEIDINGSAFSPRAAK (direct bereikbaar via Tak 'open', of pas na herstel in Tak 'defensive')
           nowDo = c.coachPrompt;
           stepUI = (
             '<div class="surface-card" style="background:#F8FAFC;margin-top:8px;" data-branch-step="coach">' +
-              '<div class="step-prompt"><span>Vervolgstap · Begeleiding op maat (' + K.esc(c.shortName) + ')</span><span class="badge badge-ok">' + (state.step === 4 ? 'Na relatieherstel' : 'Open gesprek') + '</span></div>' +
+              '<div class="step-prompt"><span>Vervolgstap · Begeleiding op maat (' + K.esc(c.shortName) + ')</span><span class="badge badge-ok">' + (state.step === 4 ? 'Na contactherstel' : 'Open gesprek') + '</span></div>' +
+              '<p style="margin:2px 0 6px;font-size:0.88rem;color:#0369A1;" data-body-alt><strong>Lichaamstaal:</strong> ' + K.esc(altTxt) + '</p>' +
               '<p style="margin:2px 0 10px;font-size:0.9rem;"><strong>' + K.esc(c.shortName) + ' zegt:</strong> <em>' + K.esc(state.lastReaction) + '</em></p>' +
               '<div class="choice-grid">' +
                 sh.coach.map((o, idx) =>
@@ -2075,16 +2160,16 @@ body.embed-mode .rules-accordion summary {
         K.makeHudHTML('ex4', 'B1-K1-W2 · Medewerkers coachen', 'PDF p. 8', 'Casus ' + (state.caseIdx + 1) + '/2 · Stap ' + state.step, pct, state.errors) +
         '<section class="surface-card">' +
           '<div class="ex-heading-row">' +
-            '<h2>Oefening 4 · Medewerkers coachen op de werkvloer</h2>' +
+            '<h2>Oefening 4 · Medewerkers coachen &amp; contact herstellen</h2>' +
             '<button type="button" class="btn btn-secondary btn-sm" data-switch-case>Wissel casus (' + (state.caseIdx === 0 ? 'naar Tessa' : 'naar Jayden') + ')</button>' +
           '</div>' +
           '<p class="ex-lead"><strong>Nu doen:</strong> ' + K.esc(nowDo) + '</p>' +
-          K.coreRulesChipsHTML(['Onboarding wk 1–4: praktijkmaatje', '1-op-1 op rustig moment', 'Reactie bepaalt vervolgtak', 'Uitleg na keuze']) +
+          K.coreRulesChipsHTML(['Onboarding wk 1–4: praktijkmaatje', '1-op-1 op rustig moment', 'Lichaamstaal & reactie bepalen vervolg', 'Uitleg pas na keuze']) +
           K.rulesStripHTML(
             [
               'Nieuwe medewerkers in onboarding (week 1–4) krijgen een praktijkmaatje en korte visuele instructies.',
               'Coaching en feedback vinden 1-op-1 op een rustig moment plaats (sociaal veilige werkomgeving).',
-              'De reactie van de medewerker bepaalt wat daarna haalbaar is: bij defensief gedrag herstel je eerst het vertrouwen.'
+              'Let op non-verbale signalen (lichaamstaal) en reactie: bij een defensieve houding herstel je eerst het contact.'
             ],
             [
               'Controleer de Arbowet (psychosociale arbeidsbelasting / werkdruk) en privacygrenzen bij welzijnsgesprekken.',
@@ -2096,7 +2181,7 @@ body.embed-mode .rules-accordion summary {
           stepUI +
           (!state.done ? K.tipBoxHTML(c.tips[state.step]) : '') +
           K.glossaryHTML([
-            ['Onboarding', 'Gestructureerd inwerken en begeleiden van een nieuwe medewerker in team, taken en werkafspraken.'],
+            ['Non-verbale communicatie (lichaamstaal)', 'Houding, oogcontact en armpositie laten direct zien of een medewerker zich veilig of defensief voelt.'],
             ['LSD-gesprekstechniek', 'Luisteren, Samenvatten en Doorvragen: zonder oordeel verhelderen wat een medewerker ervaart.'],
             ['Feed-up / Feedback / Feedforward', 'Waar werken we naartoe (feed-up), hoe gaat het nu (feedback) en wat is de concrete vervolgstap (feedforward).'],
             ['Duurzame inzetbaarheid & vitaliteit', 'Zorgen dat medewerkers gezond, gemotiveerd en energiek hun werk kunnen blijven doen.']
@@ -2104,8 +2189,8 @@ body.embed-mode .rules-accordion summary {
         '</section>';
 
       K.animateProgress(root, 'ex4_prog', pct);
-      K.animateSvgBar(root, '[data-bar-trust]', 'ex4_trust', Math.max(0, Math.min(170, Math.round(state.trust * 1.7))));
-      K.animateSvgBar(root, '[data-bar-vit]', 'ex4_vit', Math.max(0, Math.min(170, Math.round(state.vitality * 1.7))));
+      K.animateSvgBar(root, '[data-bar-trust]', 'ex4_trust', Math.max(0, Math.min(280, Math.round(state.trust * 2.8))));
+      K.animateSvgBar(root, '[data-bar-vit]', 'ex4_vit', Math.max(0, Math.min(280, Math.round(state.vitality * 2.8))));
       bindEvents();
     }
 
@@ -2143,7 +2228,7 @@ body.embed-mode .rules-accordion summary {
           K.playTone('ok');
           if (state.pickedSignals.length === 2) {
             state.step = 2;
-            state.feedback = { kind: 'ok', title: 'Beide ondersteuningssignalen herkend!', text: 'Open nu het 1-op-1 gesprek. Jouw opening bepaalt hoe ' + c.shortName + ' reageert.' };
+            state.feedback = { kind: 'ok', title: 'Beide ondersteuningssignalen herkend!', text: 'Open nu het 1-op-1 gesprek. Let daarna direct op de lichaamstaal en reactie van ' + c.shortName + '.' };
           } else {
             state.feedback = { kind: 'info', title: 'Eerste signaal herkend (1/2)', text: 'Klik nu het tweede ondersteuningssignaal aan.' };
           }
@@ -2155,21 +2240,22 @@ body.embed-mode .rules-accordion summary {
         el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleSig(); } });
       });
 
-      // Stap 2: opening -> ECHT VERTAKKEN ('open' vs 'defensive')!
+      // Stap 2: opening -> lichaamstaal & vertakking ('open' vs 'defensive')
       root.querySelectorAll('[data-open-opt]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const opt = c.openOptions.find((o) => o.id === btn.getAttribute('data-open-opt'));
           state.trust = Math.max(10, Math.min(100, state.trust + opt.deltaTrust));
           state.branch = opt.branch;
+          state.bodyState = opt.branch === 'open' ? 'open' : 'defensive';
           state.lastReaction = opt.reaction;
           state.step = 3;
           if (opt.branch === 'open') {
-            state.feedback = { kind: 'ok', title: c.shortName + ' reageert open — directe vervolgafspraak haalbaar', text: opt.explain };
+            state.feedback = { kind: 'ok', title: c.shortName + ' opent zich — directe vervolgafspraak haalbaar', text: opt.explain };
             state.fbAnim = 'in';
             K.playTone('ok');
           } else {
             state.errors += 1;
-            state.feedback = { kind: 'alarm', title: c.shortName + ' reageert defensief — gesprek vertakt naar relatieherstel', text: opt.explain };
+            state.feedback = { kind: 'alarm', title: c.shortName + ' sluit zich af — gesprek vertakt naar contactherstel', text: opt.explain };
             state.fbAnim = 'shake';
             K.playTone('warn');
           }
@@ -2178,7 +2264,7 @@ body.embed-mode .rules-accordion summary {
         });
       });
 
-      // Stap 3 (Tak B defensief): eerst relatie herstellen voordat coaching haalbaar is!
+      // Stap 3 (Tak defensief): contact herstellen voordat coaching haalbaar is
       root.querySelectorAll('[data-repair-opt]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const opt = c.repairOptions.find((o) => o.id === btn.getAttribute('data-repair-opt'));
@@ -2186,15 +2272,17 @@ body.embed-mode .rules-accordion summary {
           state.lastReaction = opt.reaction;
           if (!opt.ok) {
             state.errors += 1;
-            state.feedback = { kind: 'alarm', title: 'Vertrouwen nog niet hersteld', text: opt.explain };
+            state.bodyState = 'defensive';
+            state.feedback = { kind: 'alarm', title: 'Contact nog niet hersteld', text: opt.explain };
             state.fbAnim = 'shake';
             K.playTone('err');
             render();
             K.focusSection(root, '[data-feedback-box]');
             return;
           }
+          state.bodyState = 'repaired';
           state.step = 4;
-          state.feedback = { kind: 'ok', title: 'Relatie hersteld — nu is een begeleidingsafspraak haalbaar', text: opt.explain };
+          state.feedback = { kind: 'ok', title: 'Contact hersteld — houding ontspant en leerafspraak is nu haalbaar', text: opt.explain };
           state.fbAnim = 'in';
           K.playTone('ok');
           render();
@@ -2202,7 +2290,7 @@ body.embed-mode .rules-accordion summary {
         });
       });
 
-      // Begeleidingsafspraak (Stap 3 bij 'open', Stap 4 na herstel bij 'defensive')
+      // Begeleidingsafspraak
       root.querySelectorAll('[data-coach]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const opt = c.coachOptions.find((o) => o.id === btn.getAttribute('data-coach'));
@@ -2216,6 +2304,7 @@ body.embed-mode .rules-accordion summary {
             K.focusSection(root, '[data-feedback-box]');
             return;
           }
+          state.bodyState = 'open';
           state.actions.push(c.shortName + ': ' + opt.action);
           state.completedCases[c.id] = true;
           const otherIdx = state.caseIdx === 0 ? 1 : 0;
@@ -2223,6 +2312,7 @@ body.embed-mode .rules-accordion summary {
             state.caseIdx = otherIdx;
             state.step = 1;
             state.branch = null;
+            state.bodyState = 'neutral';
             state.lastReaction = '';
             state.pickedSignals = [];
             state.trust = 50;

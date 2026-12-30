@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 2 · Taken verdelen & briefen — MBO College Zuidoost</title>
-  
-  
-  
   <style>
 :root {
   /* MBO College Zuidoost huisstijl (uitsluitend merkkleuren) */
@@ -55,7 +52,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif;
   color: var(--brand-text);
   background: var(--brand-bg);
   line-height: 1.5;
@@ -155,6 +152,16 @@ button, input, select, textarea {
 
 .svg-bar-anim {
   transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dashFlow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+.svg-flow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 1.6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1709,31 +1716,35 @@ body.embed-mode .rules-accordion summary {
     const K = window.KD23422;
 
     const AGENDA_ITEMS = [
-      { id: 'a1', step: 1, short: 'Veiligheid & bijzonderheden uitgangen', label: 'Veiligheid en actuele bijzonderheden bij uitgangen bespreken.' },
-      { id: 'a2', step: 2, short: 'Postverdeling, taken & prioriteiten', label: 'Postverdeling, taken en prioriteiten per post doornemen.' },
-      { id: 'a3', step: 3, short: 'Bevoegdheden, portofoons & vragen', label: 'Bevoegdheden, portofoonkanalen en vragen uit het team behandelen.' },
-      { id: 'a4', step: 4, short: 'Afspraken samenvatten & vastleggen', label: 'Werkafspraken samenvatten en eenduidig vastleggen in verslag.' }
+      { id: 'a1', step: 1, short: 'Veiligheid & uitgangen', label: 'Veiligheid en actuele bijzonderheden bij uitgangen bespreken.' },
+      { id: 'a2', step: 2, short: 'Postverdeling & prioriteiten', label: 'Postverdeling, taken en prioriteiten per post doornemen.' },
+      { id: 'a3', step: 3, short: 'Bevoegdheden & portofoons', label: 'Bevoegdheden, portofoonkanalen en vragen uit het team behandelen.' },
+      { id: 'a4', step: 4, short: 'Werkafspraken vastleggen', label: 'Werkafspraken samenvatten en eenduidig vastleggen in verslag.' }
     ];
 
-    // Twee verschillende bezettingen (Hertest: bij wisselen bezetting wordt de oude instructie onvolledig!)
+    // Twee verschillende bezettingen (H87 + H33: wissel bezetting -> ontbrekende/onvolledige instructie aan werkplek gericht bijstellen)
     const ROSTERS = [
       {
         id: 'bezA',
         name: 'Bezetting A · Standaard bezetting',
         entreeStaff: 'Bilal El Amrani (TD-02)',
+        entreeShort: 'Bilal',
         entreeId: 'bilal',
         entreeIsOnboarding: false,
         expectedInstr: 'instr_self',
+        instrSummary: 'Zelfstandig screenen + CH-2 melding',
         posts: [
-          { id: 'sanne', staff: 'Sanne de Vries (TD-01)', post: 'Post 1: Meldkamer', badge: 'Senior · BHV · MK', needAuth: 'volledig', needCh: 'kan2' },
-          { id: 'bilal', staff: 'Bilal El Amrani (TD-02)', post: 'Post 2: Hoofdentree', badge: 'Ervaren · BHV · EHBO', needAuth: 'volledig', needCh: 'kan1' },
-          { id: 'nadia', staff: 'Nadia Ouali (TD-04)', post: 'Post 3: Nooduitgang Oost', badge: 'Ervaren · EHBO', needAuth: 'basis', needCh: 'kan1' },
-          { id: 'jayden', staff: 'Jayden Koster (TD-05)', post: 'Post 4: Mobiele ronde', badge: 'Onboarding week 3', needAuth: 'begeleid', needCh: 'kan1' }
+          { id: 'sanne', slot: 'mk', staff: 'Sanne de Vries (TD-01)', short: 'Sanne', post: 'Post 1: Meldkamer', badge: 'Senior · BHV · MK', needAuth: 'volledig', needCh: 'kan2', hasBaseInstr: true },
+          { id: 'bilal', slot: 'entree', staff: 'Bilal El Amrani (TD-02)', short: 'Bilal', post: 'Post 2: Hoofdentree', badge: 'Ervaren · BHV · EHBO', needAuth: 'volledig', needCh: 'kan1', hasBaseInstr: false },
+          { id: 'nadia', slot: 'nood', staff: 'Nadia Ouali (TD-04)', short: 'Nadia', post: 'Post 3: Nooduitgang Oost', badge: 'Ervaren · EHBO', needAuth: 'basis', needCh: 'kan1', hasBaseInstr: true },
+          { id: 'jayden', slot: 'ronde', staff: 'Jayden Koster (TD-05)', short: 'Jayden', post: 'Post 4: Mobiele ronde', badge: 'Onboarding week 3', needAuth: 'begeleid', needCh: 'kan1', hasBaseInstr: true }
         ],
         reportFrom: 'Nadia Ouali (TD-04 · Nooduitgang Oost)',
+        reportPostSlot: 'nood',
+        reportShort: 'Bouwhek langs vluchtroute Uitgang West',
         reportMsg: '“Bij Uitgang West staan losse bouwhekken langs de vluchtroute; bezoekers lopen daar soms verkeerd.”',
         reportOptions: [
-          { id: 'ok', label: 'Melding opnemen, halfuur-controle door mobiele ronde plannen en vastleggen in verslag.', feedback: 'Sterke afhandeling: Nadia wordt gehoord, het risico wordt beheerst en de afspraak staat vast.' },
+          { id: 'ok', label: 'Melding opnemen, halfuur-controle door mobiele ronde plannen en vastleggen in verslag.', feedback: 'Sterke afhandeling: Nadia wordt gehoord, het risico wordt beheerst en de afspraak staat vast op het taakbord.' },
           { id: 'wrong1', label: 'Melding parkeren tot morgenochtend zodat iedereen bij de oorspronkelijke postinstructie blijft.', feedback: 'Een vluchtroute-risico uitstellen is onveilig en demotiveert medewerkers om signalen te melden.' },
           { id: 'wrong2', label: 'Mondeling instemmen zonder iemand aan te wijzen of het punt in het verslag op te nemen.', feedback: 'Zonder eigenaar en vastlegging blijft onduidelijk wie controleert en wanneer.' }
         ]
@@ -1742,16 +1753,20 @@ body.embed-mode .rules-accordion summary {
         id: 'bezB',
         name: 'Bezetting B · Gewisselde bezetting',
         entreeStaff: 'Jayden Koster (TD-05)',
+        entreeShort: 'Jayden',
         entreeId: 'jayden',
         entreeIsOnboarding: true,
         expectedInstr: 'instr_guided',
+        instrSummary: 'Met achtervang Sanne + CH-1 overdracht',
         posts: [
-          { id: 'bilal', staff: 'Bilal El Amrani (TD-02)', post: 'Post 1: Meldkamer', badge: 'Ervaren · BHV · MK', needAuth: 'volledig', needCh: 'kan2' },
-          { id: 'jayden', staff: 'Jayden Koster (TD-05)', post: 'Post 2: Hoofdentree', badge: 'Onboarding week 3', needAuth: 'begeleid', needCh: 'kan1' },
-          { id: 'sanne', staff: 'Sanne de Vries (TD-01)', post: 'Post 3: Nooduitgang Oost', badge: 'Senior · BHV · MK', needAuth: 'volledig', needCh: 'kan1' },
-          { id: 'nadia', staff: 'Nadia Ouali (TD-04)', post: 'Post 4: Mobiele ronde', badge: 'Ervaren · EHBO', needAuth: 'basis', needCh: 'kan1' }
+          { id: 'bilal', slot: 'mk', staff: 'Bilal El Amrani (TD-02)', short: 'Bilal', post: 'Post 1: Meldkamer', badge: 'Ervaren · BHV · MK', needAuth: 'volledig', needCh: 'kan2', hasBaseInstr: true },
+          { id: 'jayden', slot: 'entree', staff: 'Jayden Koster (TD-05)', short: 'Jayden', post: 'Post 2: Hoofdentree', badge: 'Onboarding week 3', needAuth: 'begeleid', needCh: 'kan1', hasBaseInstr: false },
+          { id: 'sanne', slot: 'nood', staff: 'Sanne de Vries (TD-01)', short: 'Sanne', post: 'Post 3: Nooduitgang Oost', badge: 'Senior · BHV · MK', needAuth: 'volledig', needCh: 'kan1', hasBaseInstr: true },
+          { id: 'nadia', slot: 'ronde', staff: 'Nadia Ouali (TD-04)', short: 'Nadia', post: 'Post 4: Mobiele ronde', badge: 'Ervaren · EHBO', needAuth: 'basis', needCh: 'kan1', hasBaseInstr: true }
         ],
         reportFrom: 'Jayden Koster (TD-05 · Hoofdentree)',
+        reportPostSlot: 'entree',
+        reportShort: 'Weigering bij entree + scheve hekken West',
         reportMsg: '“Er staat een boze bezoeker zonder geldig ticket bij de entree én Nadia meldt scheve hekken bij Uitgang West.”',
         reportOptions: [
           { id: 'ok', label: 'Achtervang Sanne naar de entree sturen, Nadia hekken laten checken en beide acties loggen.', feedback: 'Volledig en veilig verwerkt: bevoegdheidsgrens van Jayden bewaakt én vluchtroute hersteld en gelogd.' },
@@ -1761,7 +1776,7 @@ body.embed-mode .rules-accordion summary {
       }
     ];
 
-    // Concrete instructies om aan de Hoofdentree-medewerker te koppelen (gelijke lengte, geen spoilers)
+    // Concrete instructies (gebalanceerde lengte, geen vooraf-spoilers)
     const INSTRUCTIONS = [
       { id: 'instr_self', label: 'Bezoekers zelfstandig screenen, weigering zelf afhandelen en achteraf op CH-2 melden.' },
       { id: 'instr_guided', label: 'Bezoekers screenen met Sanne als achtervang en bij weerstand direct overdragen op CH-1.' },
@@ -1775,7 +1790,7 @@ body.embed-mode .rules-accordion summary {
       const r = ROSTERS[rIdx];
       state = {
         rosterIdx: rIdx,
-        phase: 1, // 1=agenda, 2=bevoegdheden/portofoon, 3=concrete instructie koppelen, 4=terugmelding verwerken
+        phase: 1, // 1=agenda op taakbord, 2=ploeg verdelen (bevoegdheid+kanaal), 3=ontbrekende instructie bijstellen aan werkplek, 4=terugmelding verwerken
         errors: 0,
         agendaOrder: [],
         agendaChoices: K.shuffle(AGENDA_ITEMS),
@@ -1783,6 +1798,8 @@ body.embed-mode .rules-accordion summary {
         reportChoices: K.shuffle(r.reportOptions),
         auth: { sanne: '', bilal: '', nadia: '', jayden: '' },
         channel: { sanne: '', bilal: '', nadia: '', jayden: '' },
+        selectedPostId: r.posts[0].id,
+        instrWrongTried: false,
         linkedInstrText: '',
         done: false,
         feedback: null,
@@ -1794,100 +1811,214 @@ body.embed-mode .rules-accordion summary {
       return ROSTERS[state.rosterIdx];
     }
 
+    function renderWorkstationScene(slot, x, y, hasCh, chTxt, isAlert, isOk) {
+      if (slot === 'mk') {
+        // Meldkamer console met 2 monitoren + antenne
+        return (
+          '<rect x="' + (x + 10) + '" y="' + (y + 30) + '" width="56" height="26" rx="4" fill="#1E293B"/>' +
+          '<rect x="' + (x + 14) + '" y="' + (y + 34) + '" width="22" height="14" rx="2" fill="' + (isOk ? '#38BDF8' : '#475569') + '"/>' +
+          '<rect x="' + (x + 40) + '" y="' + (y + 34) + '" width="22" height="14" rx="2" fill="' + (isOk ? '#22C55E' : '#475569') + '"/>' +
+          '<rect x="' + (x + 18) + '" y="' + (y + 58) + '" width="40" height="6" rx="2" fill="#64748B"/>'
+        );
+      }
+      if (slot === 'entree') {
+        // Hoofdentree draaikruis + scannerbalie + pion
+        return (
+          '<rect x="' + (x + 10) + '" y="' + (y + 34) + '" width="42" height="24" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2"/>' +
+          '<line x1="' + (x + 14) + '" y1="' + (y + 46) + '" x2="' + (x + 48) + '" y2="' + (y + 46) + '" stroke="#0369A1" stroke-width="2.2" stroke-dasharray="4 3"/>' +
+          '<rect x="' + (x + 54) + '" y="' + (y + 32) + '" width="12" height="26" rx="3" fill="#334155"/>' +
+          '<circle cx="' + (x + 60) + '" cy="' + (y + 39) + '" r="3" fill="' + (isAlert ? '#F97316' : (isOk ? '#22C55E' : '#94A3B8')) + '"/>'
+        );
+      }
+      if (slot === 'nood') {
+        // Nooduitgang deur met groen EXIT-bord & duwbalk
+        return (
+          '<rect x="' + (x + 14) + '" y="' + (y + 35) + '" width="46" height="29" rx="3" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>' +
+          '<line x1="' + (x + 37) + '" y1="' + (y + 35) + '" x2="' + (x + 37) + '" y2="' + (y + 64) + '" stroke="#94A3B8" stroke-width="1"/>' +
+          '<rect x="' + (x + 21) + '" y="' + (y + 27) + '" width="32" height="10" rx="2" fill="#15803D"/>' +
+          '<text x="' + (x + 37) + '" y="' + (y + 34.5) + '" text-anchor="middle" font-size="6.8" font-weight="800" fill="#FFFFFF">EXIT</text>' +
+          '<rect x="' + (x + 20) + '" y="' + (y + 48) + '" width="34" height="3.5" rx="1.5" fill="#CBD5E1"/>'
+        );
+      }
+      // Mobiele ronde: patrouilleroute met checkpoints
+      return (
+        '<rect x="' + (x + 10) + '" y="' + (y + 30) + '" width="56" height="34" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>' +
+        '<path class="' + (isOk ? 'svg-flow' : '') + '" d="M' + (x + 18) + ' ' + (y + 56) + ' L' + (x + 32) + ' ' + (y + 39) + ' L' + (x + 48) + ' ' + (y + 52) + ' L' + (x + 58) + ' ' + (y + 38) + '" fill="none" stroke="' + (isOk ? '#0369A1' : '#94A3B8') + '" stroke-width="2" stroke-linecap="round"/>' +
+        '<circle cx="' + (x + 18) + '" cy="' + (y + 56) + '" r="3" fill="#0369A1"/>' +
+        '<circle cx="' + (x + 58) + '" cy="' + (y + 38) + '" r="3" fill="' + (isOk ? '#15803D' : '#94A3B8') + '"/>'
+      );
+    }
+
     function renderSVG() {
       const r = curRoster();
       const agendaLines = [0, 1, 2, 3].map((idx) => {
         const id = state.agendaOrder[idx];
         const obj = AGENDA_ITEMS.find((a) => a.id === id);
-        const y = 82 + idx * 32;
+        const y = 84 + idx * 27;
         const magCol = obj ? '#15803D' : '#94A3B8';
         return (
-          '<rect x="24" y="' + (y - 17) + '" width="272" height="26" rx="6" fill="' + (obj ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + (obj ? '#15803D' : '#CBD5E1') + '" stroke-width="1.5"></rect>' +
-          '<circle cx="38" cy="' + (y - 4) + '" r="7" fill="' + magCol + '"/>' +
-          '<text x="38" y="' + (y - 0.5) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#FFFFFF">' + (idx + 1) + '</text>' +
-          '<text x="51" y="' + (y - 0.5) + '" font-size="9.8" font-weight="700" fill="#36404D">' +
-            K.esc(obj ? obj.short : ('Magneetstrook ' + (idx + 1) + ' — nog plaatsen')) +
+          '<rect x="24" y="' + (y - 15) + '" width="266" height="23" rx="5" fill="' + (obj ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + (obj ? '#15803D' : '#CBD5E1') + '" stroke-width="1.3"></rect>' +
+          '<circle cx="37" cy="' + (y - 3.5) + '" r="6.5" fill="' + magCol + '"/>' +
+          '<text x="37" y="' + (y - 0.5) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="#FFFFFF">' + (idx + 1) + '</text>' +
+          '<text x="49" y="' + (y - 0.5) + '" font-size="9.4" font-weight="700" fill="#36404D">' +
+            K.esc(obj ? obj.short : ('Agendastrip ' + (idx + 1) + ' — open')) +
           '</text>'
         );
       }).join('');
 
+      const allAssigned = r.posts.every((bp) => state.auth[bp.id] && state.channel[bp.id]);
+      const entreeMissing = !state.linkedInstrText;
+
       const postCards = r.posts.map((bp, i) => {
         const col = i % 2;
         const row = Math.floor(i / 2);
-        const x = 314 + col * 258;
-        const y = 64 + row * 78;
+        const x = 312 + col * 264;
+        const y = 66 + row * 116;
         const aVal = state.auth[bp.id];
         const cVal = state.channel[bp.id];
-        const isSet = aVal && cVal;
+        const isSet = Boolean(aVal && cVal);
         const isEntree = bp.id === r.entreeId;
-        const authTxt = { '': 'Bevoegdheid: open', volledig: 'Volledige escalatie', basis: 'Standaard post', begeleid: 'Met achtervang (onb.)' }[aVal];
+        const showMissingInstr = isEntree && entreeMissing && state.phase >= 2;
+        const showReportAlert = state.phase === 4 && !state.done && bp.slot === r.reportPostSlot;
+        const isSel = state.selectedPostId === bp.id && state.phase === 2;
+
+        const authTxt = { '': 'Bevoegdheid open', volledig: 'Volledige escalatie', basis: 'Standaard post', begeleid: 'Met achtervang' }[aVal];
         const chDisp = { '': '--', kan1: 'CH-1', kan2: 'CH-2' }[cVal];
-        const chBg = cVal === 'kan2' ? '#F59E0B' : (cVal === 'kan1' ? '#38BDF8' : '#475569');
-        const authCol = aVal === 'volledig' ? '#0369A1' : (aVal === 'begeleid' ? '#A16207' : (aVal === 'basis' ? '#15803D' : '#64748B'));
+        const chBg = cVal === 'kan2' ? '#F59E0B' : (cVal === 'kan1' ? '#0284C7' : '#64748B');
+
+        let strokeCol = '#CBD5E1';
+        let fillCol = '#FFFFFF';
+        if (showMissingInstr || showReportAlert) {
+          strokeCol = '#EA580C';
+          fillCol = '#FFF7ED';
+        } else if (isSel) {
+          strokeCol = '#0369A1';
+          fillCol = '#F0F9FF';
+        } else if (isSet && (!isEntree || !entreeMissing)) {
+          strokeCol = '#15803D';
+          fillCol = '#F0FDF4';
+        }
+
+        // Werkplek-instructiestatus onderaan de werkplekkaart
+        let instrBadgeBg = '#EDF0F4';
+        let instrBadgeCol = '#475569';
+        let instrBadgeTxt = 'Basisinstructie: wacht op verdeling';
+        if (isEntree) {
+          if (state.linkedInstrText) {
+            instrBadgeBg = '#DCFCE7';
+            instrBadgeCol = '#14532D';
+            instrBadgeTxt = '✓ Instructie: ' + r.instrSummary;
+          } else if (state.phase >= 2) {
+            instrBadgeBg = '#FFEDD5';
+            instrBadgeCol = '#9A3412';
+            instrBadgeTxt = state.instrWrongTried ? '! INSTRUCTIE ONVOLLEDIG — BIJSTELLEN' : '! INSTRUCTIE ONTBREEKT OP WERKPLEK';
+          } else {
+            instrBadgeBg = '#FEF3C7';
+            instrBadgeCol = '#92400E';
+            instrBadgeTxt = '! Instructie Hoofdentree nog open';
+          }
+        } else if (isSet) {
+          instrBadgeBg = '#DCFCE7';
+          instrBadgeCol = '#14532D';
+          instrBadgeTxt = '✓ Postinstructie & kanaal ' + chDisp + ' actief';
+        }
+
+        const clickable = (state.phase === 2) || (state.phase === 3 && isEntree);
 
         return (
-          '<g>' +
-            '<rect x="' + x + '" y="' + y + '" width="248" height="68" rx="9" fill="' + (isEntree && state.phase === 3 ? '#FFF7ED' : (isSet ? '#F0F9FF' : '#FFFFFF')) + '" stroke="' + (isEntree && state.phase === 3 ? '#F97316' : (isSet ? '#0369A1' : '#CBD5E1')) + '" stroke-width="1.8"></rect>' +
-            '<rect x="' + (x + 14) + '" y="' + (y + 7) + '" width="4" height="11" rx="2" fill="#334155"/>' +
-            '<rect x="' + (x + 10) + '" y="' + (y + 16) + '" width="32" height="42" rx="6" fill="#1E293B"/>' +
-            '<rect x="' + (x + 13) + '" y="' + (y + 21) + '" width="26" height="14" rx="2.5" fill="' + chBg + '"/>' +
-            '<text x="' + (x + 26) + '" y="' + (y + 31.5) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#0F172A">' + chDisp + '</text>' +
-            '<text x="' + (x + 50) + '" y="' + (y + 20) + '" font-size="11.2" font-weight="800" fill="#36404D">' + K.esc(bp.staff) + '</text>' +
-            '<text x="' + (x + 50) + '" y="' + (y + 35) + '" font-size="9.8" fill="#5C6775">' + K.esc(bp.post) + '</text>' +
-            '<rect x="' + (x + 50) + '" y="' + (y + 42) + '" width="186" height="17" rx="4" fill="#EDF0F4"/>' +
-            '<text x="' + (x + 57) + '" y="' + (y + 53.5) + '" font-size="9.4" font-weight="800" fill="' + authCol + '">' + K.esc(authTxt) + '</text>' +
+          '<g class="' + (clickable ? 'svg-clickable' : '') + '" ' + (clickable ? 'tabindex="0" role="button"' : '') + ' data-svg-post="' + bp.id + '" aria-label="' + K.esc(bp.post + ' - ' + bp.staff + ' - ' + instrBadgeTxt) + '">' +
+            '<rect class="slot-bg" x="' + x + '" y="' + y + '" width="252" height="106" rx="10" fill="' + fillCol + '" stroke="' + strokeCol + '" stroke-width="' + (showMissingInstr || isSel ? 2.4 : 1.6) + '"></rect>' +
+            // Titelbalk werkplek
+            '<text x="' + (x + 10) + '" y="' + (y + 18) + '" font-size="10.2" font-weight="800" fill="#36404D">' + K.esc(bp.post.toUpperCase()) + '</text>' +
+            // Portofoonkanaal pil rechtsboven
+            '<rect x="' + (x + 202) + '" y="' + (y + 7) + '" width="40" height="16" rx="4" fill="' + chBg + '"/>' +
+            '<text x="' + (x + 222) + '" y="' + (y + 18.2) + '" text-anchor="middle" font-size="8.4" font-weight="800" fill="#FFFFFF">' + chDisp + '</text>' +
+            // Herkenbare 2D werkplek-illustratie links
+            renderWorkstationScene(bp.slot, x, y, Boolean(cVal), chDisp, showMissingInstr || showReportAlert, isSet && !showMissingInstr) +
+            // Medewerker-token + bevoegdheid rechts
+            '<circle cx="' + (x + 92) + '" cy="' + (y + 42) + '" r="10" fill="#36404D"/>' +
+            '<text x="' + (x + 92) + '" y="' + (y + 45.5) + '" text-anchor="middle" font-size="8.4" font-weight="800" fill="#FFFFFF">' + K.esc(bp.short.slice(0, 2).toUpperCase()) + '</text>' +
+            '<text x="' + (x + 108) + '" y="' + (y + 40) + '" font-size="10.8" font-weight="800" fill="#36404D">' + K.esc(bp.staff) + '</text>' +
+            '<text x="' + (x + 108) + '" y="' + (y + 53) + '" font-size="8.8" fill="#5C6775">' + K.esc(bp.badge) + '</text>' +
+            '<rect x="' + (x + 82) + '" y="' + (y + 59) + '" width="160" height="15" rx="3.5" fill="#EDF0F4"/>' +
+            '<text x="' + (x + 88) + '" y="' + (y + 69.5) + '" font-size="8.6" font-weight="800" fill="' + (isSet ? '#0369A1' : '#64748B') + '">' + K.esc(authTxt) + '</text>' +
+            // Instructiestrook onderaan werkplek (zichtbare ontbrekende instructie!)
+            '<rect x="' + (x + 10) + '" y="' + (y + 80) + '" width="232" height="19" rx="4" fill="' + instrBadgeBg + '"/>' +
+            (showMissingInstr ? '<circle class="svg-pulse" cx="' + (x + 21) + '" cy="' + (y + 89.5) + '" r="4.5" fill="#EA580C"/>' : '') +
+            '<text x="' + (x + (showMissingInstr ? 31 : 17)) + '" y="' + (y + 92.5) + '" font-size="8.5" font-weight="800" fill="' + instrBadgeCol + '">' + K.esc(instrBadgeTxt) + '</text>' +
           '</g>'
         );
       }).join('');
 
-      const instrBar = state.linkedInstrText
-        ? 'INSTRUCTIE ' + r.entreeStaff.split(' ')[0].toUpperCase() + ': ' + state.linkedInstrText.slice(0, 88)
-        : 'Stap 3: Koppel een passende concrete instructie aan ' + r.entreeStaff + ' (Post 2: Hoofdentree).';
+      // Verbindingslijnen (portofoon-netwerk) tussen Meldkamer en veldposten zodra verdeeld
+      const radioFlow = allAssigned
+        ? '<path class="svg-flow" d="M564 118 L576 118 M438 172 L438 182 M564 234 L576 234" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/>'
+        : '';
 
-      const logStatus = state.done
-        ? 'TERUGMELDING VERWERKT & GELOGD: ' + r.reportFrom + ' afgehandeld in briefingverslag.'
-        : (state.phase === 4 ? 'LIVE TERUGMELDING BINNEN VAN ' + r.reportFrom.toUpperCase() + ' — verwerk hieronder!' : 'Stap 4: Terugmelding verwerken in verslag.');
+      const reportBannerBg = state.done ? '#DCFCE7' : (state.phase === 4 ? '#FFEDD5' : '#FFFFFF');
+      const reportBannerStroke = state.done ? '#15803D' : (state.phase === 4 ? '#EA580C' : '#CBD5E1');
+      const reportTitle = state.done
+        ? 'VERSLAG & TERUGMELDING GELOGD ✓'
+        : (state.phase === 4 ? 'LIVE TERUGMELDING BINNEN!' : 'BRIEFINGVERSLAG & TERUGMELDING');
+      const reportSub1 = state.done
+        ? r.reportFrom + ' afgehandeld'
+        : (state.phase === 4 ? r.reportShort : 'Wacht op taakverdeling & instructie');
+      const reportSub2 = state.done
+        ? 'Alle 4 posten + instructies akkoord'
+        : (state.phase === 4 ? 'Verwerk hieronder in Stap 4' : 'Post 2 mist nog gerichte instructie');
 
       return (
-        '<svg viewBox="0 0 850 292" role="img" aria-label="Briefingruimte whiteboard, portofoons en instructiebord Team Delta">' +
-          '<rect x="0" y="0" width="850" height="292" rx="12" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.5"></rect>' +
-          '<rect x="14" y="12" width="822" height="34" rx="8" fill="#36404D"></rect>' +
-          '<text x="28" y="34" font-size="13" font-weight="800" fill="#FFFFFF">BRIEFINGRUIMTE · ' + K.esc(r.name.toUpperCase()) + '</text>' +
-          '<text x="24" y="58" font-size="10.2" font-weight="800" fill="#36404D">WHITEBOARD-AGENDA (1–4)</text>' +
+        '<svg viewBox="0 0 850 302" role="img" aria-label="Briefing taakbord en ArenaPark werkplekken met instructiestatus Team Delta">' +
+          '<rect x="0" y="0" width="850" height="302" rx="12" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.5"></rect>' +
+          '<rect x="14" y="10" width="822" height="34" rx="8" fill="#36404D"></rect>' +
+          '<text x="26" y="31.5" font-size="12.6" font-weight="800" fill="#FFFFFF">TAAKBORD &amp; WERKPLEK · ' + K.esc(r.name.toUpperCase()) + '</text>' +
+          '<rect x="572" y="16" width="252" height="22" rx="5" fill="' + (entreeMissing ? '#9A3412' : '#14532D') + '"/>' +
+          '<text x="698" y="30.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">' + (entreeMissing ? 'WERKPLEK-ALARM: INSTRUCTIE POST 2 OPEN' : 'ALLE 4 WERKPLEKKEN GEÏNSTRUEERD ✓') + '</text>' +
+
+          // Links: Magneet-Taakbord (Agenda + Live verslagklembord)
+          '<rect x="16" y="52" width="282" height="238" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>' +
+          '<text x="26" y="67" font-size="9.8" font-weight="800" fill="#36404D">BRIEFING-TAAKBORD (1–4)</text>' +
           agendaLines +
-          '<text x="314" y="58" font-size="10.2" font-weight="800" fill="#36404D">PORTOFOON- &amp; BEVOEGDHEIDSSTATION</text>' +
+
+          // Klembord terugmelding onderaan taakbord
+          '<rect x="24" y="186" width="266" height="94" rx="8" fill="' + reportBannerBg + '" stroke="' + reportBannerStroke + '" stroke-width="1.8"/>' +
+          '<rect x="116" y="180" width="82" height="10" rx="3" fill="#475569"/>' +
+          (state.phase === 4 && !state.done ? '<circle class="svg-pulse" cx="38" cy="205" r="5" fill="#EA580C"/>' : '') +
+          '<text x="' + (state.phase === 4 && !state.done ? 48 : 34) + '" y="208" font-size="9.4" font-weight="800" fill="' + (state.done ? '#14532D' : (state.phase === 4 ? '#9A3412' : '#36404D')) + '">' + K.esc(reportTitle) + '</text>' +
+          '<text x="34" y="227" font-size="9.2" font-weight="700" fill="#36404D">' + K.esc(reportSub1) + '</text>' +
+          '<text x="34" y="244" font-size="8.6" fill="#5C6775">' + K.esc(reportSub2) + '</text>' +
+          '<rect x="34" y="254" width="246" height="18" rx="4" fill="' + (state.linkedInstrText ? '#DCFCE7' : '#FFF7ED') + '"/>' +
+          '<text x="42" y="266" font-size="8.4" font-weight="800" fill="' + (state.linkedInstrText ? '#14532D' : '#9A3412') + '">' + K.esc(state.linkedInstrText ? ('INSTRUCTIE ' + r.entreeShort.toUpperCase() + ': ' + r.instrSummary) : ('Post 2 (' + r.entreeShort + '): instructie ontbreekt')) + '</text>' +
+
+          // Rechts: Werkplekken ArenaPark (4 fysieke posten)
+          '<text x="314" y="60" font-size="9.8" font-weight="800" fill="#36404D">WERKPLEKKEN ARENAPARK (BEZETTING, PORTOFOON &amp; INSTRUCTIESTATUS)</text>' +
+          radioFlow +
           postCards +
-          // Instructiestrook
-          '<rect x="24" y="218" width="802" height="28" rx="6" fill="' + (state.linkedInstrText ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + (state.linkedInstrText ? '#15803D' : '#CBD5E1') + '" stroke-width="1.5"></rect>' +
-          '<text x="36" y="236" font-size="10.2" font-weight="700" fill="' + (state.linkedInstrText ? '#14532D' : '#36404D') + '">' + K.esc(instrBar) + '</text>' +
-          // Terugmeldingsstrook
-          '<rect x="24" y="252" width="802" height="28" rx="6" fill="' + (state.done ? '#DCFCE7' : (state.phase === 4 ? '#FFEDD5' : '#FFFFFF')) + '" stroke="' + (state.done ? '#15803D' : (state.phase === 4 ? '#C2410C' : '#CBD5E1')) + '" stroke-width="1.5"></rect>' +
-          '<text x="36" y="270" font-size="10.2" font-weight="700" fill="' + (state.done ? '#14532D' : (state.phase === 4 ? '#9A3412' : '#475569')) + '">' + K.esc(logStatus) + '</text>' +
         '</svg>'
       );
     }
 
     function render() {
       const r = curRoster();
-      const pct = state.done ? 100 : (state.phase === 1 ? 15 : (state.phase === 2 ? 40 : (state.phase === 3 ? 68 : 88)));
+      const pct = state.done ? 100 : (state.phase === 1 ? 15 : (state.phase === 2 ? 42 : (state.phase === 3 ? 70 : 88)));
       const stepLbl = state.done ? 'Voltooid' : ('Stap ' + state.phase + ' van 4');
       const nowDo = state.done
-        ? 'Briefing, taakinstructie en terugmelding zijn voor ' + r.name + ' volledig afgerond.'
+        ? 'Taakbord, werkplekinstructie en terugmelding zijn voor ' + r.name + ' volledig afgerond.'
         : (state.phase === 1
-          ? 'Klik de 4 agendapunten in logische volgorde (1 t/m 4) op het whiteboard.'
+          ? 'Plaats de 4 agendapunten in logische volgorde (1 t/m 4) op het taakbord.'
           : (state.phase === 2
-            ? 'Stel voor ' + r.name + ' per medewerker bevoegdheid en portofoonkanaal in.'
+            ? 'Verdeel de ploeg op het taakbord (' + r.name + '): stel bevoegdheid en portofoonkanaal in per werkplek.'
             : (state.phase === 3
-              ? 'Koppel één passende, concrete taakinstructie aan ' + r.entreeStaff + ' op Post 2 (Hoofdentree).'
-              : 'Verwerk de live terugmelding van ' + r.reportFrom + ' en leg de vervolgactie vast.')));
+              ? 'Op Post 2 (Hoofdentree) ontbreekt een passende instructie voor ' + r.entreeStaff + '. Stel deze gericht bij.'
+              : 'Verwerk de live terugmelding van ' + r.reportFrom + ' en log de actie op het taakbord.')));
 
       const tipText = state.phase === 1
-        ? 'Start met actuele veiligheid (1), dan taken/prioriteiten (2), daarna bevoegdheden/vragen (3) en sluit af met vastleggen (4).'
+        ? 'Start met actuele veiligheid (1), dan postverdeling (2), daarna bevoegdheden/portofoons (3) en sluit af met vastleggen (4).'
         : (state.phase === 2
-          ? 'Let goed op wie er in ' + r.name + ' op de Meldkamer staat (CH-2) en wie er in onboarding week 3 zit (alleen met achtervang).'
+          ? 'Klik eventueel op een werkplek in de tekening. Meldkamer werkt op CH-2; veldposten op CH-1; onboarding week 3 alleen met achtervang.'
           : (state.phase === 3
-            ? 'Stem de instructie voor Post 2 (Hoofdentree) exact af op het ervarings- en bevoegdheidsniveau van ' + r.entreeStaff + '.'
-            : 'Zorg bij een terugmelding voor directe veiligheidsactie, juiste bevoegdheden en schriftelijke vastlegging.'));
+            ? 'Kijk op het taakbord wie er nu op Post 2 (Hoofdentree) staat (' + r.entreeStaff + ') en stem de instructie af op die bevoegdheid.'
+            : 'Kies voor directe veiligheidsactie, bewaking van bevoegdheidsgrenzen en vastlegging in het verslag.'));
 
       const letters = ['A', 'B', 'C', 'D'];
       let bodySection = '';
@@ -1909,7 +2040,7 @@ body.embed-mode .rules-accordion summary {
         bodySection = (
           '<div class="post-controls">' +
             r.posts.map((bp) =>
-              '<div class="post-control-card">' +
+              '<div class="post-control-card' + (state.selectedPostId === bp.id ? ' selected' : '') + '">' +
                 '<label for="ex2-auth-' + bp.id + '">' + K.esc(bp.staff) + '</label>' +
                 '<div class="req-note">' + K.esc(bp.post + ' · ' + bp.badge) + '</div>' +
                 '<select id="ex2-auth-' + bp.id + '" data-auth="' + bp.id + '" style="margin-bottom:8px;">' +
@@ -1927,12 +2058,12 @@ body.embed-mode .rules-accordion summary {
               '</div>'
             ).join('') +
           '</div>' +
-          '<button type="button" class="btn btn-primary" data-check-p2 style="margin-top:8px;">' + K.icon('check', 'ui-ico-sm') + ' Controleer taak- en bevoegdheidsverdeling</button>'
+          '<button type="button" class="btn btn-primary" data-check-p2 style="margin-top:8px;">' + K.icon('check', 'ui-ico-sm') + ' Controleer ploegverdeling op taakbord</button>'
         );
       } else if (state.phase === 3) {
         bodySection = (
-          '<div class="surface-card" style="background:#F8FAFC;margin-top:8px;">' +
-            '<div class="step-prompt"><span>Stap 3 · Koppel concrete taakinstructie aan ' + K.esc(r.entreeStaff) + ' (Post 2: Hoofdentree)</span><span class="step-tag">B1-K1-W5</span></div>' +
+          '<div class="surface-card" id="ex2-instr-panel" style="background:#FFF7ED;border:1.5px dashed #F97316;margin-top:8px;">' +
+            '<div class="step-prompt"><span>Stap 3 · Gericht bijstellen op Post 2: Hoofdentree (' + K.esc(r.entreeStaff) + ')</span><span class="badge badge-alarm">Instructie ontbreekt</span></div>' +
             '<div class="choice-grid">' +
               state.instrChoices.map((ins, idx) =>
                 '<button type="button" class="choice-card" data-instr="' + ins.id + '">' +
@@ -1962,7 +2093,7 @@ body.embed-mode .rules-accordion summary {
         K.makeHudHTML('ex2', 'B1-K1-W5 & W3 · Taken & briefing', 'PDF p. 8–10', stepLbl, pct, state.errors) +
         '<section class="surface-card">' +
           '<div class="ex-heading-row">' +
-            '<h2>Oefening 2 · Taken verdelen, instructie koppelen &amp; terugmelding</h2>' +
+            '<h2>Oefening 2 · Taken verdelen via taakbord &amp; werkplekinstructie</h2>' +
             '<button type="button" class="btn btn-secondary btn-sm" data-switch-roster>Wissel bezetting (' + (state.rosterIdx === 0 ? 'naar Bezetting B' : 'naar Bezetting A') + ')</button>' +
           '</div>' +
           '<p class="ex-lead"><strong>Nu doen:</strong> ' + K.esc(nowDo) + '</p>' +
@@ -1971,7 +2102,7 @@ body.embed-mode .rules-accordion summary {
             [
               'De meldkamerpost werkt primair op CH-2 (BHV/coördinatie); veldposten werken op CH-1.',
               'Medewerkers in onboarding (Jayden, week 3) krijgen géén zelfstandige escalatiebevoegdheid en altijd een instructie met vaste achtervang.',
-              'Concrete postinstructies sluiten aan bij het bevoegdheidsniveau van de medewerker op die post.',
+              'Op werkplekken waar instructie ontbreekt stel je gericht bij op basis van de daadwerkelijke bezetting.',
               'Terugmeldingen uit het team worden direct omgezet in concrete actie en vastgelegd in het verslag.'
             ],
             [
@@ -1984,8 +2115,8 @@ body.embed-mode .rules-accordion summary {
           bodySection +
           (!state.done ? K.tipBoxHTML(tipText) : '') +
           K.glossaryHTML([
-            ['Werkbespreking (briefing)', 'Gestructureerd kort teamoverleg vóór of tijdens de dienst om veiligheid, prioriteiten en afspraken te delen.'],
-            ['Postinstructie op maat', 'Concrete taak- en handelingsinstructie afgestemd op zowel de post als de bevoegdheid van de medewerker.'],
+            ['Taakbord & werkbespreking', 'Visueel overzicht van posten, kanalen en instructies waarmee de ploeg eenduidig aan het werk gaat.'],
+            ['Werkplekinstructie op maat', 'Concrete handelingsinstructie afgestemd op zowel de risico’s van de post als de bevoegdheid van de medewerker.'],
             ['Terugmelding verwerken', 'Signalen van medewerkers op de werkvloer serieus oppakken, vertalen naar actie en vastleggen.']
           ]) +
         '</section>';
@@ -2009,6 +2140,22 @@ body.embed-mode .rules-accordion summary {
 
       const r = curRoster();
 
+      // Direct klikken op werkplekkaart in de SVG (focus op bijbehorende instelling of instructiepaneel)
+      root.querySelectorAll('[data-svg-post]').forEach((el) => {
+        const focusPost = () => {
+          const pid = el.getAttribute('data-svg-post');
+          if (state.phase === 2) {
+            state.selectedPostId = pid;
+            render();
+            K.focusSection(root, '[data-auth="' + pid + '"]');
+          } else if (state.phase === 3 && pid === r.entreeId) {
+            K.focusSection(root, '[data-instr]');
+          }
+        };
+        el.addEventListener('click', focusPost);
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusPost(); } });
+      });
+
       root.querySelectorAll('[data-agenda]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-agenda');
@@ -2027,7 +2174,7 @@ body.embed-mode .rules-accordion summary {
           K.playTone('ok');
           if (state.agendaOrder.length === 4) {
             state.phase = 2;
-            state.feedback = { kind: 'ok', title: 'Agenda staat in logische volgorde!', text: 'Stel nu voor ' + r.name + ' per medewerker het bevoegdheidsniveau en portofoonkanaal in.' };
+            state.feedback = { kind: 'ok', title: 'Agenda op taakbord compleet!', text: 'Verdeel nu voor ' + r.name + ' per werkplek de bevoegdheid en het portofoonkanaal.' };
           } else {
             state.feedback = { kind: 'info', title: 'Punt ' + expectedStep + ' geplaatst', text: 'Kies nu agendapunt ' + (expectedStep + 1) + '.' };
           }
@@ -2040,6 +2187,7 @@ body.embed-mode .rules-accordion summary {
       root.querySelectorAll('[data-auth]').forEach((sel) => {
         sel.addEventListener('change', () => {
           const id = sel.getAttribute('data-auth');
+          state.selectedPostId = id;
           state.auth[id] = sel.value;
           state.fbAnim = '';
           render();
@@ -2049,6 +2197,7 @@ body.embed-mode .rules-accordion summary {
       root.querySelectorAll('[data-ch]').forEach((sel) => {
         sel.addEventListener('change', () => {
           const id = sel.getAttribute('data-ch');
+          state.selectedPostId = id;
           state.channel[id] = sel.value;
           state.fbAnim = '';
           render();
@@ -2062,7 +2211,8 @@ body.embed-mode .rules-accordion summary {
           for (const bp of r.posts) {
             if (!state.auth[bp.id] || !state.channel[bp.id]) {
               state.errors += 1;
-              state.feedback = { kind: 'warn', title: 'Nog niet alle portofoonkaarten ingevuld', text: 'Kies voor elke medewerker zowel bevoegdheid als kanaal.' };
+              state.selectedPostId = bp.id;
+              state.feedback = { kind: 'warn', title: 'Nog niet alle werkplekken op het taakbord ingevuld', text: 'Kies voor elke medewerker zowel bevoegdheid als portofoonkanaal.' };
               state.fbAnim = 'shake';
               K.playTone('err');
               render();
@@ -2072,11 +2222,11 @@ body.embed-mode .rules-accordion summary {
           }
           for (const bp of r.posts) {
             if (state.auth[bp.id] !== bp.needAuth) {
-              // Nadia mag ook 'volledig' of 'basis' als ze op Nooduitgang of Ronde staat (niet 'begeleid')
               if (bp.id === 'nadia' && (state.auth[bp.id] === 'basis' || state.auth[bp.id] === 'volledig')) {
                 continue;
               }
               state.errors += 1;
+              state.selectedPostId = bp.id;
               const msg = bp.id === 'jayden'
                 ? 'Jayden zit in onboarding week 3 en krijgt altijd “Uitvoering met achtervang”, ook als hij op de Hoofdentree staat.'
                 : (bp.staff + ' op ' + bp.post + ' past niet bij dit bevoegdheidsniveau. Controleer post-eis en ervaring.');
@@ -2089,6 +2239,7 @@ body.embed-mode .rules-accordion summary {
             }
             if (state.channel[bp.id] !== bp.needCh) {
               state.errors += 1;
+              state.selectedPostId = bp.id;
               state.feedback = { kind: 'warn', title: 'Portofoonkanaal klopt niet voor ' + bp.staff, text: 'In ' + r.name + ' staat ' + r.posts[0].staff + ' op de Meldkamer (CH-2) en werken de veldposten op CH-1.' };
               state.fbAnim = 'shake';
               K.playTone('err');
@@ -2098,7 +2249,7 @@ body.embed-mode .rules-accordion summary {
             }
           }
           state.phase = 3;
-          state.feedback = { kind: 'ok', title: 'Portofoons en bevoegdheden voor ' + r.name + ' kloppen!', text: 'Koppel nu in Stap 3 een concrete instructie aan ' + r.entreeStaff + ' op Post 2 (Hoofdentree).' };
+          state.feedback = { kind: 'ok', title: 'Ploegverdeling akkoord — werkplek Post 2 mist nog instructie!', text: 'Kijk op het taakbord bij Post 2 (Hoofdentree): stel nu de ontbrekende instructie gericht bij voor ' + r.entreeStaff + '.' };
           state.fbAnim = 'in';
           K.playTone('ok');
           render();
@@ -2106,26 +2257,28 @@ body.embed-mode .rules-accordion summary {
         });
       }
 
-      // Stap 3: concrete instructie koppelen (uitkomst verschilt bij gewisselde bezetting!)
+      // Stap 3: ontbrekende instructie gericht bijstellen aan werkplek
       root.querySelectorAll('[data-instr]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const insId = btn.getAttribute('data-instr');
           const insObj = INSTRUCTIONS.find((x) => x.id === insId);
           if (insId === r.expectedInstr) {
             state.linkedInstrText = insObj.label;
+            state.instrWrongTried = false;
             state.phase = 4;
             state.feedback = {
               kind: 'ok',
-              title: 'Concrete instructie gekoppeld aan ' + r.entreeStaff + '!',
-              text: 'De instructie sluit aan bij de bevoegdheid in ' + r.name + '. Verwerk nu de live terugmelding in Stap 4.'
+              title: 'Werkplekinstructie gekoppeld aan ' + r.entreeStaff + '!',
+              text: 'Het werkplek-alarm op Post 2 is opgelost voor ' + r.name + '. Verwerk nu de live terugmelding in Stap 4.'
             };
             state.fbAnim = 'in';
             K.playTone('ok');
           } else {
             state.errors += 1;
+            state.instrWrongTried = true;
             let errTxt = 'Deze instructie is te vaag en mist heldere afspraken over veiligheid en opvolging.';
             if (insId === 'instr_self' && r.entreeIsOnboarding) {
-              errTxt = 'Onvolledige en onveilige instructie voor deze gewisselde bezetting: Jayden (TD-05) zit in onboarding week 3 en mist zelfstandige weigeringsbevoegdheid én vaste achtervang. Koppel een instructie met vaste achtervang (Sanne).';
+              errTxt = 'Onvolledige en onveilige instructie voor deze gewisselde bezetting: Jayden (TD-05) zit in onboarding week 3 en mist zelfstandige weigeringsbevoegdheid én vaste achtervang. Stel bij met vaste achtervang (Sanne).';
             } else if (insId === 'instr_guided' && !r.entreeIsOnboarding) {
               errTxt = 'In ' + r.name + ' staat ervaren beveiliger Bilal (TD-02, BHV+EHBO) op Hoofdentree met volledige bevoegdheid; geef hem de zelfstandige postinstructie met CH-2 melding.';
             }
@@ -2144,7 +2297,7 @@ body.embed-mode .rules-accordion summary {
           const opt = r.reportOptions.find((o) => o.id === btn.getAttribute('data-p4'));
           if (opt.id === 'ok') {
             state.done = true;
-            state.feedback = { kind: 'ok', title: 'Oefening 2 voltooid (' + r.name + ')!', text: opt.feedback + ' Tip: wissel rechtsboven naar de andere bezetting om te zien hoe de instructie en terugmelding meeveranderen.' };
+            state.feedback = { kind: 'ok', title: 'Oefening 2 voltooid (' + r.name + ')!', text: opt.feedback + ' Tip: wissel rechtsboven naar de andere bezetting om te zien hoe de werkplekinstructie meeverandert.' };
             state.fbAnim = 'in';
             K.markExerciseDone(2, Math.max(70, 100 - state.errors * 5));
             K.playTone('win');
